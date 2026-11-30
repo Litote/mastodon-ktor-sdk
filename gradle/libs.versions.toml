@@ -1,5 +1,5 @@
 [versions]
-clikt = "5.2.0"
+clikt = "5.2.1"
 dokka = "2.3.0"
 generator = "0.10.0"
 kotlinx-io = "0.9.3"
