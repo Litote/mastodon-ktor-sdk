@@ -4,7 +4,7 @@ Command-line tools to post statuses to Mastodon, built on top of `sdk:send`.
 
 ## Using the CLI outside this project
 
-Download the native binary for your platform from the [latest release](https://github.com/Litote/mastodon-ktor-sdk/releases/latest). It needs nothing else installed:
+Download the native binary for your platform from the [latest release](https://github.com/Litote/mastodon-ktor-sdk/releases/latest). It needs no Java runtime:
 
 | Platform | Release asset |
 |---|---|
@@ -12,6 +12,9 @@ Download the native binary for your platform from the [latest release](https://g
 | Linux ARM64 | `mastodon-cli-linux-arm64` |
 | macOS (Apple Silicon) | `mastodon-cli-macos-arm64` |
 | Windows x64 | `mastodon-cli-windows-x64.exe` |
+
+The Linux native binaries use the CA certificates of the system (`ca-certificates` package on Debian and Ubuntu) to
+check the certificate of the Mastodon server.
 
 On Linux and macOS, make it executable and put it on your `PATH` under the name `mastodon-cli`:
 
