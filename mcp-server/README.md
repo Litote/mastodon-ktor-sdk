@@ -2,7 +2,8 @@
 
 Exposes Mastodon operations as [MCP](https://modelcontextprotocol.io/) tools, usable from any MCP client such as Claude Desktop or Claude Code.
 
-Communication happens over STDIO — the server is launched as a child process by the MCP client.
+Communication happens over STDIO — the server is launched as a child process by the MCP client. stdout only carries
+the MCP messages: the logs go to stderr.
 
 ## Distribution
 

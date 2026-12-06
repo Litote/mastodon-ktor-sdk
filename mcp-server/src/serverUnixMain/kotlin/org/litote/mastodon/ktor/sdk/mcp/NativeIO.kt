@@ -9,14 +9,13 @@ import kotlinx.io.RawSink
 import kotlinx.io.RawSource
 import kotlinx.io.readByteArray
 import platform.posix.STDIN_FILENO
-import platform.posix.STDOUT_FILENO
 import platform.posix.read
 
 @OptIn(ExperimentalForeignApi::class)
 internal actual fun nativeStdinSource(): RawSource = PosixStdinSource()
 
 @OptIn(ExperimentalForeignApi::class)
-internal actual fun nativeStdoutSink(): RawSink = PosixStdoutSink()
+internal actual fun nativeStdoutSink(): RawSink = PosixStdoutSink(takeStdout())
 
 @OptIn(ExperimentalForeignApi::class)
 private class PosixStdinSource : RawSource {
@@ -42,7 +41,9 @@ private class PosixStdinSource : RawSource {
 }
 
 @OptIn(ExperimentalForeignApi::class)
-private class PosixStdoutSink : RawSink {
+private class PosixStdoutSink(
+    private val fd: Int,
+) : RawSink {
     override fun write(
         source: Buffer,
         byteCount: Long,
@@ -52,7 +53,7 @@ private class PosixStdoutSink : RawSink {
             val chunk = remaining.coerceAtMost(8192)
             val bytes = source.readByteArray(chunk.toInt())
             bytes.usePinned { pinned ->
-                platform.posix.write(STDOUT_FILENO, pinned.addressOf(0), chunk.convert())
+                platform.posix.write(fd, pinned.addressOf(0), chunk.convert())
             }
             remaining -= chunk
         }
