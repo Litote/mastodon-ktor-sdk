@@ -64,6 +64,7 @@ Maven Central limits files / size / releases per month and per organization. Hen
 - `:client:*` modules are not published (publish + sign tasks disabled in root `build.gradle.kts`); they only validate the spec.
   Published modules must depend on `:sdk:api`, never on `:client:*`.
 - `:cli` and `:mcp-server` are not published to Maven Central either (same mechanism) — GitHub releases only (fat jars + native binaries).
+  `:mcp-server` is also a Docker image (`ghcr.io/litote/mastodon-mcp-server`, from the fat jar, `:mcp-server:dockerContext`) listed in the MCP registry by `server.json` (`docker` and `mcp-registry` jobs of `release-please.yml`).
 - `:sdk:api` is generated (single module, no split) with `allowedPaths` = operations used by the SDKs: clients are per tag
   (`StatusesClient`, `MediaClient`, `TimelinesClient`, `NotificationsClient`, `SearchClient`), models in `org.litote.mastodon.ktor.sdk.api.model`.
   To use a new operation in an SDK, add its path there.
@@ -131,7 +132,7 @@ MCP (Model Context Protocol) server exposing Mastodon operations as MCP tools, u
 
 - **Transport:** STDIO (`StdioServerTransport` from `io.modelcontextprotocol:kotlin-sdk-server`)
 - **Tools exposed:** `send_text_status`, `send_media_status` (local files, 1–4), `delete_status`, `get_home_timeline`, `get_notifications`, `search`. Registration is in `MastodonMcpServer.kt`; each tool delegates to an `internal suspend fun handleX(args, fn)` in `ToolHandlers.kt` (testable without transport); plain-text rendering of statuses/notifications/search (HTML → text) is in `TextRendering.kt`. Read tools ignore simulate mode.
-- **Distribution:** fat-jar (JVM, universal) via `shadowJar` + native binaries (linuxX64, linuxArm64, macosArm64, mingwX64)
+- **Distribution:** fat-jar (JVM, universal) via `shadowJar` + native binaries (linuxX64, linuxArm64, macosArm64, mingwX64) + Docker image of the fat jar (`mcp-server/docker/`, smoke-tested by `smoke-test.sh`), listed in the MCP registry (`server.json` at the root, version set by the release). The image runs the JVM: the CIO engine of Ktor has no TLS on Kotlin/Native. It sets `-Dkotlin-logging.logStartupMessage=false`, as kotlin-logging prints its startup message on stdout, the MCP channel
 - **Simulate mode:** set `MASTODON_SIMULATE=true` env var (or `SdkConfiguration.simulate = true`) to return `SendResult.Simulated` without calling the server. Each caller renders the `SimulateInfo` with its own format (`[simulate] ...` lines).
 - **Source sets:** custom intermediate sets: `mcpMain` scopes the MCP SDK dependency to the server targets (JVM and desktop native), and `ssize_t` width differs between Unix (64-bit) and Windows (32-bit):
   - `mcpMain` (depends on `commonMain`) — server logic, MCP SDK dependency

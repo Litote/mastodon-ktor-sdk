@@ -33,6 +33,38 @@ jobs:
       GRADLE_ENCRYPTION_KEY: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
+  # The image and the entry of the MCP registry are otherwise only checked by the release
+  mcp-server-image:
+    name: MCP server image and server.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: Litote/ci/.github/actions/install-mcp-publisher@6e47ac3fc8ad79a0a3c272b0f8c1f7dcdc56ff54 # feat/install-mcp-publisher (Litote/ci#73): pin the release once published
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate server.json
+
+      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        with:
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - name: Build the Docker context
+        run: ./gradlew :mcp-server:dockerContext -PappleTargets=false
+
+      # one platform, loaded in the local Docker for the smoke test: the release builds linux/amd64 and linux/arm64
+      - name: Build the image
+        run: docker build --tag mastodon-mcp-server:ci mcp-server/build/docker
+
+      - name: Smoke test
+        run: mcp-server/docker/smoke-test.sh mastodon-mcp-server:ci
+
   # Called on every pull request: a required check of a job skipped here would stay pending
   commit-guard:
     if: github.event_name == 'pull_request'

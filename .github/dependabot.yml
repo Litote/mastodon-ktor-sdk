@@ -20,3 +20,11 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+
+  # base image of the MCP server (mcp-server/docker/Dockerfile)
+  - package-ecosystem: "docker"
+    directory: "/mcp-server/docker"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

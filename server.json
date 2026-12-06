@@ -1,0 +1,59 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.litote/mastodon-mcp-server",
+  "title": "Mastodon",
+  "description": "Post, read and search Mastodon statuses: home timeline, notifications, text and media posts",
+  "version": "0.3.0",
+  "websiteUrl": "https://github.com/Litote/mastodon-ktor-sdk/tree/main/mcp-server",
+  "repository": {
+    "url": "https://github.com/Litote/mastodon-ktor-sdk",
+    "source": "github",
+    "subfolder": "mcp-server"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/litote/mastodon-mcp-server:0.3.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MASTODON_SERVER",
+          "description": "Hostname of the Mastodon instance, such as mastodon.social",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "MASTODON_TOKEN",
+          "description": "OAuth access token of the account",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "MASTODON_SIMULATE",
+          "description": "true by default: the write tools only simulate. Set to false to post and delete for real",
+          "isRequired": false,
+          "format": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "MASTODON_VISIBILITY",
+          "description": "Default visibility of the statuses: public, unlisted, private or direct",
+          "isRequired": false,
+          "format": "string",
+          "default": "unlisted",
+          "choices": ["public", "unlisted", "private", "direct"]
+        },
+        {
+          "name": "MASTODON_LANGUAGE",
+          "description": "Default ISO 639-1 language code of the statuses",
+          "isRequired": false,
+          "format": "string",
+          "default": "en"
+        }
+      ]
+    }
+  ]
+}

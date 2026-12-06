@@ -27,6 +27,9 @@ or if the native binary does not work on your system.
 The Linux native binaries use the CA certificates of the system (`ca-certificates` package on Debian and Ubuntu) to
 check the certificate of the Mastodon server.
 
+**Docker image:** `ghcr.io/litote/mastodon-mcp-server:<version>` (linux/amd64 and linux/arm64). The server is listed
+in the [MCP registry](https://registry.modelcontextprotocol.io) as `org.litote/mastodon-mcp-server`, with this image.
+
 ## Environment variables
 
 | Variable | Required | Default | Description |
@@ -75,6 +78,26 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
   }
 }
 ```
+
+**With the Docker image:**
+
+```json
+{
+  "mcpServers": {
+    "mastodon": {
+      "command": "docker",
+      "args": ["run", "--rm", "-i", "-e", "MASTODON_SERVER", "-e", "MASTODON_TOKEN", "ghcr.io/litote/mastodon-mcp-server"],
+      "env": {
+        "MASTODON_SERVER": "mastodon.social",
+        "MASTODON_TOKEN": "your-access-token"
+      }
+    }
+  }
+}
+```
+
+`send_media_status` reads files of the container: mount their directory at the same path, for example
+`"-v", "/home/me/Pictures:/home/me/Pictures:ro"` before the image name.
 
 ### Claude Code
 
