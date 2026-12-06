@@ -4,24 +4,31 @@ Command-line tools to post statuses to Mastodon, built on top of `sdk:send`.
 
 ## Using the CLI outside this project
 
-Download from the [latest release](https://github.com/Litote/mastodon-ktor-sdk/releases/latest):
+Download the native binary for your platform from the [latest release](https://github.com/Litote/mastodon-ktor-sdk/releases/latest). It needs nothing else installed:
 
-| Distribution | Requires | Release asset |
-|---|---|---|
-| Fat JAR | Java 17+ | `mastodon-cli-<version>.jar` |
-| Native binary (Linux x64) | nothing | `mastodon-cli-linux-x64` |
-| Native binary (Linux ARM64) | nothing | `mastodon-cli-linux-arm64` |
-| Native binary (macOS ARM64) | nothing | `mastodon-cli-macos-arm64` |
-| Native binary (Windows x64) | nothing | `mastodon-cli-windows-x64.exe` |
+| Platform | Release asset |
+|---|---|
+| Linux x64 | `mastodon-cli-linux-x64` |
+| Linux ARM64 | `mastodon-cli-linux-arm64` |
+| macOS (Apple Silicon) | `mastodon-cli-macos-arm64` |
+| Windows x64 | `mastodon-cli-windows-x64.exe` |
 
-**Run it:**
+On Linux and macOS, make it executable and put it on your `PATH` under the name `mastodon-cli`:
 
 ```bash
-# Native binary
-mastodon-cli-linux-x64 send-text \
-  --server mastodon.social --token <token> "Hello from the terminal!"
+chmod +x mastodon-cli-linux-x64
+mv mastodon-cli-linux-x64 ~/bin/mastodon-cli
+mastodon-cli send-text --server mastodon.social --token <token> "Hello from the terminal!"
+```
 
-# Fat JAR
+The macOS binary is not signed: if macOS blocks it, remove the quarantine attribute with
+`xattr -d com.apple.quarantine mastodon-cli-macos-arm64`.
+
+**Fat JAR (fallback):** `mastodon-cli-<version>.jar` runs on any platform with Java 17+.
+Use it on platforms without a native binary (Intel Mac, Windows ARM64, other OSes or architectures),
+or if the native binary does not work on your system:
+
+```bash
 java -jar mastodon-cli-<version>.jar send-text \
   --server mastodon.social --token <token> "Hello from the terminal!"
 ```
@@ -43,12 +50,12 @@ java -jar mastodon-cli-<version>.jar send-text \
 ## Building from source
 
 ```bash
+# Native binary (Linux x64) → cli/build/bin/linuxX64/releaseExecutable/mastodon-cli.kexe
+./gradlew :cli:linkReleaseExecutableLinuxX64
+
 # Fat JAR → cli/build/libs/mastodon-cli-<version>.jar
 ./gradlew :cli:shadowJar
 java -jar cli/build/libs/mastodon-cli-<version>.jar send-text --server mastodon.social --token <token> "Hello!"
-
-# Native binary (Linux x64) → cli/build/bin/linuxX64/releaseExecutable/mastodon-cli.kexe
-./gradlew :cli:linkReleaseExecutableLinuxX64
 ```
 
 The examples below use `mastodon-cli` for any of these distributions.
