@@ -46,10 +46,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: Litote/ci/.github/actions/install-mcp-publisher@6e47ac3fc8ad79a0a3c272b0f8c1f7dcdc56ff54 # feat/install-mcp-publisher (Litote/ci#73): pin the release once published
+      - uses: Litote/ci/.github/actions/install-mcp-publisher@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
 
       - name: Validate server.json
-        run: ./mcp-publisher validate server.json
+        run: mcp-publisher validate server.json
 
       - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
         with:
