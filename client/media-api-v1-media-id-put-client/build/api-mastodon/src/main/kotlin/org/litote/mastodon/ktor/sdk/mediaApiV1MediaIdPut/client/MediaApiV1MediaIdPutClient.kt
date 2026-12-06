@@ -119,7 +119,7 @@ public class DefaultMediaApiV1MediaIdPutClient(
         form.thumbnail?.let { value ->
           append("thumbnail", value.bytes, Headers.build {
             append(HttpHeaders.ContentType, value.contentType.toString())
-            append(HttpHeaders.ContentDisposition, "form-data; name=\"thumbnail\"; filename=\"" + value.filename + "\"")
+            append(HttpHeaders.ContentDisposition, "form-data; name=\"thumbnail\"; filename=\"" + value.filename.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
           })
         }
         }))

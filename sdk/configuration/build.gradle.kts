@@ -8,6 +8,11 @@ kotlin {
             // ClientConfiguration is part of the public API (toClientConfiguration()).
             api(project(":sdk:api"))
         }
+
+        jvmTest.dependencies {
+            implementation(openapi.ktor.client.mock)
+            implementation(openapi.coroutines.test)
+        }
     }
 }
 
