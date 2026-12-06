@@ -6,15 +6,22 @@ Communication happens over STDIO — the server is launched as a child process b
 
 ## Distribution
 
-Two distributions are available from the [latest release](https://github.com/Litote/mastodon-ktor-sdk/releases/latest):
+Download the native binary for your platform from the [latest release](https://github.com/Litote/mastodon-ktor-sdk/releases/latest). It needs nothing else installed:
 
-| Distribution | Requires | Release asset |
-|---|---|---|
-| Fat JAR | Java 17+ | `mastodon-mcp-server-<version>.jar` |
-| Native binary (Linux x64) | nothing | `mastodon-mcp-server-linux-x64` |
-| Native binary (Linux ARM64) | nothing | `mastodon-mcp-server-linux-arm64` |
-| Native binary (macOS ARM64) | nothing | `mastodon-mcp-server-macos-arm64` |
-| Native binary (Windows x64) | nothing | `mastodon-mcp-server-windows-x64.exe` |
+| Platform | Release asset |
+|---|---|
+| Linux x64 | `mastodon-mcp-server-linux-x64` |
+| Linux ARM64 | `mastodon-mcp-server-linux-arm64` |
+| macOS (Apple Silicon) | `mastodon-mcp-server-macos-arm64` |
+| Windows x64 | `mastodon-mcp-server-windows-x64.exe` |
+
+On Linux and macOS, make it executable after downloading (`chmod +x mastodon-mcp-server-*`).
+The macOS binary is not signed: if macOS blocks it, remove the quarantine attribute with
+`xattr -d com.apple.quarantine mastodon-mcp-server-macos-arm64`.
+
+**Fat JAR (fallback):** `mastodon-mcp-server-<version>.jar` runs on any platform with Java 17+.
+Use it on platforms without a native binary (Intel Mac, Windows ARM64, other OSes or architectures),
+or if the native binary does not work on your system.
 
 ## Environment variables
 
@@ -31,6 +38,22 @@ Two distributions are available from the [latest release](https://github.com/Lit
 ### Claude Desktop
 
 Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows).
+
+**With the native binary:**
+
+```json
+{
+  "mcpServers": {
+    "mastodon": {
+      "command": "/path/to/mastodon-mcp-server",
+      "env": {
+        "MASTODON_SERVER": "mastodon.social",
+        "MASTODON_TOKEN": "your-access-token"
+      }
+    }
+  }
+}
+```
 
 **With the fat JAR:**
 
@@ -49,7 +72,19 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
 }
 ```
 
-**With the native binary:**
+### Claude Code
+
+Register the server for all your projects (stored in `~/.claude.json`):
+
+```bash
+claude mcp add --scope user \
+  --env MASTODON_SERVER=mastodon.social \
+  --env MASTODON_TOKEN=your-access-token \
+  mastodon -- /path/to/mastodon-mcp-server
+```
+
+Or declare it in the `.mcp.json` file at the root of a project. This file is meant to be committed:
+do not write your token there unless the file stays local.
 
 ```json
 {
@@ -65,24 +100,8 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
 }
 ```
 
-### Claude Code
-
-Add to your project's `.mcp.json` or to `~/.claude/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "mastodon": {
-      "command": "java",
-      "args": ["-jar", "/path/to/mastodon-mcp-server-<version>.jar"],
-      "env": {
-        "MASTODON_SERVER": "mastodon.social",
-        "MASTODON_TOKEN": "your-access-token"
-      }
-    }
-  }
-}
-```
+With the fat JAR, replace `/path/to/mastodon-mcp-server` with `java -jar /path/to/mastodon-mcp-server-<version>.jar`
+on the command line, or use `"command": "java"` and `"args": ["-jar", "/path/to/mastodon-mcp-server-<version>.jar"]` in `.mcp.json`.
 
 ## Available tools
 
@@ -154,11 +173,11 @@ Search accounts, statuses and hashtags.
 ## Building from source
 
 ```bash
-# Fat JAR (JVM)
-./gradlew :mcp-server:shadowJar
-# → mcp-server/build/libs/mastodon-mcp-server-<version>.jar
-
 # Native binary (Linux x64)
 ./gradlew :mcp-server:linkReleaseExecutableLinuxX64
 # → mcp-server/build/bin/linuxX64/releaseExecutable/mcp-server.kexe
+
+# Fat JAR (JVM)
+./gradlew :mcp-server:shadowJar
+# → mcp-server/build/libs/mastodon-mcp-server-<version>.jar
 ```
