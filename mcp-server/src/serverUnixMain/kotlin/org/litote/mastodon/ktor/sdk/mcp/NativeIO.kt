@@ -7,7 +7,6 @@ import kotlinx.cinterop.usePinned
 import kotlinx.io.Buffer
 import kotlinx.io.RawSink
 import kotlinx.io.RawSource
-import kotlinx.io.readByteArray
 import platform.posix.STDIN_FILENO
 import platform.posix.read
 
@@ -15,7 +14,10 @@ import platform.posix.read
 internal actual fun nativeStdinSource(): RawSource = PosixStdinSource()
 
 @OptIn(ExperimentalForeignApi::class)
-internal actual fun nativeStdoutSink(): RawSink = PosixStdoutSink(takeStdout())
+internal actual fun nativeStdoutSink(): RawSink {
+    val fd = takeStdout()
+    return ChunkedSink { bytes -> bytes.usePinned { platform.posix.write(fd, it.addressOf(0), bytes.size.convert()) } }
+}
 
 @OptIn(ExperimentalForeignApi::class)
 private class PosixStdinSource : RawSource {
@@ -36,30 +38,6 @@ private class PosixStdinSource : RawSource {
             bytesRead.toLong()
         }
     }
-
-    override fun close() = Unit
-}
-
-@OptIn(ExperimentalForeignApi::class)
-private class PosixStdoutSink(
-    private val fd: Int,
-) : RawSink {
-    override fun write(
-        source: Buffer,
-        byteCount: Long,
-    ) {
-        var remaining = byteCount
-        while (remaining > 0L) {
-            val chunk = remaining.coerceAtMost(8192)
-            val bytes = source.readByteArray(chunk.toInt())
-            bytes.usePinned { pinned ->
-                platform.posix.write(fd, pinned.addressOf(0), chunk.convert())
-            }
-            remaining -= chunk
-        }
-    }
-
-    override fun flush() = Unit
 
     override fun close() = Unit
 }

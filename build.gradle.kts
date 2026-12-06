@@ -205,9 +205,11 @@ sonar {
         property("sonar.exclusions", "**/build/api-mastodon/**")
         // Gradle plugin and convention modules are build tooling — no unit tests expected.
         // Native I/O source sets contain platform-specific stdin/stdout wrappers — untestable from the JVM.
+        // The entry point of the MCP server only reads the environment and wires stdio (its parts are tested).
         property(
             "sonar.coverage.exclusions",
-            "**/gradle-plugin/**,**/convention/**,**/serverNativeMain/**,**/serverUnixMain/**,**/mingwX64Main/**",
+            "**/gradle-plugin/**,**/convention/**,**/serverNativeMain/**,**/serverUnixMain/**,**/mingwX64Main/**," +
+                "**/mcp-server/src/jvmMain/**/Main.kt",
         )
     }
 }
