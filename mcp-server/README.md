@@ -74,7 +74,17 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
 
 ### Claude Code
 
-Add to your project's `.mcp.json` or to `~/.claude/mcp.json`:
+Register the server for all your projects (stored in `~/.claude.json`):
+
+```bash
+claude mcp add --scope user \
+  --env MASTODON_SERVER=mastodon.social \
+  --env MASTODON_TOKEN=your-access-token \
+  mastodon -- /path/to/mastodon-mcp-server
+```
+
+Or declare it in the `.mcp.json` file at the root of a project. This file is meant to be committed:
+do not write your token there unless the file stays local.
 
 ```json
 {
@@ -90,7 +100,8 @@ Add to your project's `.mcp.json` or to `~/.claude/mcp.json`:
 }
 ```
 
-With the fat JAR, use `"command": "java"` and `"args": ["-jar", "/path/to/mastodon-mcp-server-<version>.jar"]`.
+With the fat JAR, replace `/path/to/mastodon-mcp-server` with `java -jar /path/to/mastodon-mcp-server-<version>.jar`
+on the command line, or use `"command": "java"` and `"args": ["-jar", "/path/to/mastodon-mcp-server-<version>.jar"]` in `.mcp.json`.
 
 ## Available tools
 
