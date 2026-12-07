@@ -6,6 +6,8 @@ import kotlinx.io.buffered
 import org.litote.mastodon.ktor.sdk.configuration.SdkConfiguration
 
 public suspend fun main() {
+    // first: nothing else may write to the MCP output
+    val output = takeStdout()
     val config =
         SdkConfiguration(
             server = System.getenv("MASTODON_SERVER") ?: error("MASTODON_SERVER env var not set"),
@@ -16,6 +18,6 @@ public suspend fun main() {
         )
     MastodonMcpServer(config).start(
         input = System.`in`.asSource().buffered(),
-        output = System.out.asSink().buffered(),
+        output = output.asSink().buffered(),
     )
 }

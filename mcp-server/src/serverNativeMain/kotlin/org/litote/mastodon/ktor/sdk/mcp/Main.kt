@@ -11,12 +11,14 @@ import platform.posix.getenv
 
 internal expect fun nativeStdinSource(): RawSource
 
+/** Sink of the MCP messages: [takeStdout], called before anything else may write to stdout. */
 internal expect fun nativeStdoutSink(): RawSink
 
 // runBlocking is required here: Kotlin/Native does not support `suspend fun main()`.
 @OptIn(ExperimentalForeignApi::class)
 public fun main(): Unit =
     runBlocking {
+        val output = nativeStdoutSink().buffered()
         val config =
             SdkConfiguration(
                 server = getenv("MASTODON_SERVER")?.toKString() ?: error("MASTODON_SERVER env var not set"),
@@ -27,6 +29,6 @@ public fun main(): Unit =
             )
         MastodonMcpServer(config).start(
             input = nativeStdinSource().buffered(),
-            output = nativeStdoutSink().buffered(),
+            output = output,
         )
     }

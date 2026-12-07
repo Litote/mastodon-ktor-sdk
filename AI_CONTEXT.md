@@ -140,6 +140,7 @@ MCP (Model Context Protocol) server exposing Mastodon operations as MCP tools, u
   - `mingwX64Main` provides its own `actual` impls using Windows `_read`/`_write` (return `Int`)
   - `jvmMain` depends on `mcpMain`
 - **`gradle.properties`:** `kotlin.mpp.applyDefaultHierarchyTemplate=false` (custom `dependsOn()` calls)
+- **stdout:** only the MCP messages. `main` first calls `takeStdout()`, which keeps the original stdout for the MCP sink and points stdout to stderr (JVM: `System.setOut(System.err)`; native: `dup` + `dup2`, and `SetStdHandle` on Windows), so that what libraries print there (kotlin-logging startup message, Ktor `Logging` plugin which uses `println` on Kotlin/Native) goes to stderr. Tested in `jvmTest` and `linuxX64Test`
 - **Entry point:** `org.litote.mastodon.ktor.sdk.mcp.main` (reads `MASTODON_SERVER`, `MASTODON_TOKEN`, `MASTODON_VISIBILITY`, `MASTODON_LANGUAGE` env vars)
 
 ```json
