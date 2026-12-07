@@ -132,9 +132,14 @@ on the command line, or use `"command": "java"` and `"args": ["-jar", "/path/to/
 
 ## Available tools
 
+Each tool declares a title and [annotations](https://modelcontextprotocol.io/specification/2025-06-18/server/tools#tool-annotations)
+(read tools are read-only and idempotent, `delete_status` is destructive), and the server sends instructions at
+initialization explaining how the tools chain together (the `(id: ...)` shown by read tools is the `in_reply_to_id`
+or the `id` of `delete_status`).
+
 ### `send_text_status`
 
-Post a plain-text status to Mastodon. Returns the URL of the posted status.
+Post a plain-text status to Mastodon. Returns the URL of the posted status. Not idempotent: each call posts a new status.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
@@ -165,7 +170,7 @@ Waits until Mastodon has processed the media (up to 60 seconds) before posting. 
 
 ### `delete_status`
 
-Delete a status posted by the authenticated user.
+Permanently delete a status posted by the authenticated user (destructive, cannot be undone).
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
