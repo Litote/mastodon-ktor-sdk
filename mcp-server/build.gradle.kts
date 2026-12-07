@@ -74,3 +74,12 @@ tasks.named<ShadowJar>("shadowJar") {
     }
     mergeServiceFiles()
 }
+
+// Build context of the Docker image (docker/Dockerfile): the Dockerfile and the fat jar, under a name without version
+val dockerContext by tasks.registering(Sync::class) {
+    group = "build"
+    description = "Prepares the build context of the Docker image of the MCP server in build/docker."
+    from(layout.projectDirectory.dir("docker")) { include("Dockerfile") }
+    from(tasks.named<ShadowJar>("shadowJar")) { rename { "mastodon-mcp-server.jar" } }
+    into(layout.buildDirectory.dir("docker"))
+}

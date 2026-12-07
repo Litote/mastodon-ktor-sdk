@@ -22,6 +22,9 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  IMAGE: ghcr.io/litote/mastodon-mcp-server
+
 jobs:
   release-please:
     name: Release Please
@@ -210,12 +213,63 @@ jobs:
           cp mcp-server/build/bin/macosArm64/releaseExecutable/mcp-server.kexe mastodon-mcp-server-macos-arm64
           gh release upload "$TAG" mastodon-cli-macos-arm64 mastodon-mcp-server-macos-arm64 --clobber
 
+  docker:
+    name: Publish MCP server Docker image ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # after the tests of the publish job
+    needs: [release-please, publish]
+    if: (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') && !inputs.docs_only
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: refs/tags/${{ needs.release-please.outputs.tag_name || inputs.tag }}
+
+      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        with:
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+
+      - uses: Litote/ci/.github/actions/set-release-version@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        with:
+          tag: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+
+      - name: Extract release version
+        id: version
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+        run: echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Build the Docker context
+        run: ./gradlew :mcp-server:dockerContext -PappleTargets=false
+
+      # the image only copies the jar (see mcp-server/docker/Dockerfile): no QEMU needed for arm64
+      - uses: Litote/ci/.github/actions/docker-publish@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+        with:
+          image: ${{ env.IMAGE }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+          context: mcp-server/build/docker
+          build-args: VERSION_NAME=${{ steps.version.outputs.version }}
+          tags: |
+            type=semver,pattern={{version}},value=${{ steps.version.outputs.version }}
+            type=semver,pattern={{major}}.{{minor}},value=${{ steps.version.outputs.version }}
+            type=raw,value=latest
+
+      - name: Smoke test
+        env:
+          IMAGE_TAG: ${{ env.IMAGE }}:${{ steps.version.outputs.version }}
+        run: mcp-server/docker/smoke-test.sh "$IMAGE_TAG"
+
   finalize-release:
     name: Publish GitHub Release ${{ needs.release-please.outputs.tag_name || inputs.tag }}
     runs-on: ubuntu-latest
     # Releases are created as drafts (see release-please-config.json) because the repository
     # enforces immutable releases: assets can only be uploaded before the release is published.
-    needs: [release-please, publish, publish-macos]
+    needs: [release-please, publish, publish-macos, docker]
     if: (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') && !inputs.docs_only
     permissions:
       contents: write
@@ -225,6 +279,83 @@ jobs:
         with:
           tag: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
           token: ${{ secrets.GITHUB_TOKEN }}
+
+  mcp-registry:
+    name: Publish to the MCP registry ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # the registry checks the io.modelcontextprotocol.server.name label of the pushed image (see
+    # mcp-server/docker/Dockerfile). A version can't be removed from the registry: it is published once the GitHub
+    # release is, never for a draft release.
+    needs: [release-please, docker, finalize-release]
+    if: (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') && !inputs.docs_only
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: refs/tags/${{ needs.release-please.outputs.tag_name || inputs.tag }}
+
+      # Skipped when server.json is missing at the tag (the older tags), or when its version is already in the
+      # registry (a release run again with workflow_dispatch), which refuses to publish a version twice.
+      - name: Check the entry
+        id: check
+        env:
+          TAG: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+        run: |
+          version="${TAG#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ ! -f server.json ]; then
+            echo "::notice::no server.json at $TAG: not published to the MCP registry"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          name="$(jq -r .name server.json)"
+          status="$(curl --proto =https --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            "https://registry.modelcontextprotocol.io/v0/servers/${name//\//%2F}/versions/${version}")"
+          case "$status" in
+            200)
+              echo "::notice::$name $version is already in the MCP registry"
+              echo "publish=false" >> "$GITHUB_OUTPUT" ;;
+            404) echo "publish=true" >> "$GITHUB_OUTPUT" ;;
+            *)
+              echo "::error::unexpected status $status of the MCP registry for $name"
+              exit 1 ;;
+          esac
+
+      # the image of the release in the OCI package
+      - name: Set the release version in server.json
+        if: steps.check.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: |
+          jq --arg v "$VERSION" --arg image "${IMAGE}:${VERSION}" \
+            '.version = $v | (.packages[] | select(.registryType == "oci")).identifier = $image' \
+            server.json > server.json.tmp
+          mv server.json.tmp server.json
+          cat server.json
+
+      - uses: Litote/ci/.github/actions/install-mcp-publisher@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
+        if: steps.check.outputs.publish == 'true'
+
+      - name: Validate server.json
+        if: steps.check.outputs.publish == 'true'
+        run: mcp-publisher validate server.json
+
+      # proof of ownership of org.litote/*: Ed25519 key whose public key is in a TXT record on litote.org.
+      # mcp-publisher only takes an in-process key as the --private-key argument (or a cloud KMS): the runner is
+      # ephemeral and GitHub masks the secret in the logs.
+      - name: Log in to the MCP registry
+        if: steps.check.outputs.publish == 'true'
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: mcp-publisher login dns --domain litote.org --private-key "$MCP_PRIVATE_KEY"
+
+      - name: Publish
+        if: steps.check.outputs.publish == 'true'
+        run: mcp-publisher publish server.json
 
   docs:
     name: Publish KDoc to GitHub Pages

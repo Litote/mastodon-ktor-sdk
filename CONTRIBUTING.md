@@ -135,7 +135,10 @@ published per month and per organization. To stay within them:
 - modules under `client/` are **not published**: their publish and signing tasks are disabled in the root
   `build.gradle.kts`. Published modules must not depend on them — use `:sdk:api` instead;
 - `cli` and `mcp-server` are **not published** to Maven Central either (same mechanism): they are distributed as
-  fat jars and native binaries on GitHub releases;
+  fat jars and native binaries on GitHub releases. The MCP server is also a Docker image on GitHub Container Registry
+  (`mcp-server/docker/Dockerfile`, built from the fat jar by `:mcp-server:dockerContext`), listed in the MCP registry
+  with `server.json`: the release sets its version, and publishes it once the GitHub release is published. The
+  `MCP_PRIVATE_KEY` secret proves the ownership of `org.litote/*` (DNS record on `litote.org`);
 - only `md5`/`sha1` checksums are published, and none for `.asc` signatures (`gradle.properties`);
 - `iosX64`, tvOS and watchOS targets are not built (`kotlin-convention`).
 
