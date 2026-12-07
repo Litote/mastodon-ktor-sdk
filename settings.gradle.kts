@@ -23,6 +23,8 @@ dependencyResolutionManagement {
             from("org.litote.openapi.ktor.client.generator:version-catalog:$generatorVersion")
             // Test libraries aligned on the Ktor / coroutines versions of the generated clients
             library("ktor-client-mock", "io.ktor", "ktor-client-mock").versionRef("ktor")
+            // HTTP engine of each platform (Curl, WinHttp, Darwin, OkHttp, Js): CIO has no TLS on Kotlin/Native
+            library("ktor-client-engine-defaults", "io.ktor", "ktor-client-engine-defaults").versionRef("ktor")
             library("coroutines-test", "org.jetbrains.kotlinx", "kotlinx-coroutines-test").versionRef("coroutines")
         }
     }

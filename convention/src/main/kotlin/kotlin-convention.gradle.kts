@@ -51,7 +51,16 @@ kotlin {
             api(lib("serialization"))
             api(lib("coroutines"))
             api(lib("logging"))
-            api(bundle("ktor"))
+            api(lib("ktor-core"))
+            api(lib("ktor-contentnegotiation"))
+            api(lib("ktor-json"))
+            api(lib("ktor-log"))
+            // CIO only for the clients generated with its default engine: the other modules use the engine of each
+            // platform (ktor-client-engine-defaults of :sdk:api), as CIO has no TLS on Kotlin/Native and would be
+            // chosen on JS without a better engine
+            if (path.startsWith(":client:")) {
+                api(lib("ktor-cio"))
+            }
         }
     }
 

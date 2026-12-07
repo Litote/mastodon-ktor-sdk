@@ -72,6 +72,14 @@ Maven Central limits files / size / releases per month and per organization. Hen
 - Only md5/sha1 checksums, none for `.asc` (`gradle.properties`). No `iosX64` / tvOS / watchOS targets.
 - Release/snapshot workflows publish explicit module lists (Apple job: `:sdk:*` only).
 
+## HTTP engine
+
+`:sdk:api` is generated with `engine = "platform"` and depends on `io.ktor:ktor-client-engine-defaults`: `ClientConfiguration`
+has no default engine and Ktor takes the one of each platform (OkHttp on the JVM, Curl on Linux, WinHttp on Windows, Darwin
+on Apple, Js on JS/Wasm). CIO has no TLS on Kotlin/Native ("TLS sessions are not supported on Native platform"): only the
+`:client:*` modules, generated with the default CIO engine, depend on it (`kotlin-convention`). The Linux binaries link
+libcurl statically and read the CA certificates of the system.
+
 ## KDoc (GitHub Pages)
 
 Dokka (+ `versioning-plugin`) is applied in the root `build.gradle.kts` to the hand-written modules only and aggregated at the root.

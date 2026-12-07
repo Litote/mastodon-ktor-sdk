@@ -2,6 +2,7 @@ package org.litote.mastodon.ktor.sdk.configuration
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
 
 class SdkConfigurationTest {
     @Test
@@ -36,5 +37,15 @@ class SdkConfigurationTest {
         val clientConfig = config.toClientConfiguration()
 
         assertEquals("https://fosstodon.org/", clientConfig.baseUrl)
+    }
+
+    // CIO has no TLS on Kotlin/Native: the engine of each platform is used instead (Curl, WinHttp, Darwin, OkHttp, Js)
+    @Test
+    fun `GIVEN SdkConfiguration WHEN toClientConfiguration THEN the client does not use the CIO engine`() {
+        val clientConfig = SdkConfiguration(server = "mastodon.social", token = "mytoken").toClientConfiguration()
+
+        clientConfig.client.use { client ->
+            assertNotEquals("CIOEngine", client.engine::class.simpleName)
+        }
     }
 }

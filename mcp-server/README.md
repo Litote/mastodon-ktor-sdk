@@ -6,7 +6,7 @@ Communication happens over STDIO — the server is launched as a child process b
 
 ## Distribution
 
-Download the native binary for your platform from the [latest release](https://github.com/Litote/mastodon-ktor-sdk/releases/latest). It needs nothing else installed:
+Download the native binary for your platform from the [latest release](https://github.com/Litote/mastodon-ktor-sdk/releases/latest). It needs no Java runtime:
 
 | Platform | Release asset |
 |---|---|
@@ -22,6 +22,9 @@ The macOS binary is not signed: if macOS blocks it, remove the quarantine attrib
 **Fat JAR (fallback):** `mastodon-mcp-server-<version>.jar` runs on any platform with Java 17+.
 Use it on platforms without a native binary (Intel Mac, Windows ARM64, other OSes or architectures),
 or if the native binary does not work on your system.
+
+The Linux native binaries use the CA certificates of the system (`ca-certificates` package on Debian and Ubuntu) to
+check the certificate of the Mastodon server.
 
 ## Environment variables
 
