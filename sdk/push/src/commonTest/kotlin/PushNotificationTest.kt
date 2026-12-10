@@ -1,4 +1,4 @@
-package org.litote.mastodon.ktor.sdk.read
+package org.litote.mastodon.ktor.sdk.push
 
 import org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum
 import kotlin.test.Test

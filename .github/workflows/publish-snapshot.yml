@@ -41,6 +41,7 @@ jobs:
             :sdk:configuration:publishToMavenCentral
             :sdk:send:publishToMavenCentral
             :sdk:read:publishToMavenCentral
+            :sdk:push:publishToMavenCentral
             --max-workers=2
           maven-central-username: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           maven-central-password: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}

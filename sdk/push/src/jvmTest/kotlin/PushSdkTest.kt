@@ -1,4 +1,4 @@
-package org.litote.mastodon.ktor.sdk.read
+package org.litote.mastodon.ktor.sdk.push
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
@@ -24,6 +24,7 @@ import org.litote.mastodon.ktor.sdk.api.client.ClientConfiguration
 import org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum
 import org.litote.mastodon.ktor.sdk.api.model.WebPushSubscription
 import org.litote.mastodon.ktor.sdk.configuration.SdkConfiguration
+import org.litote.mastodon.ktor.sdk.read.ReadResult
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

@@ -81,6 +81,7 @@ sdk/
   configuration/ # SdkConfiguration — shared auth/server config
   send/          # SendSdk — high-level SDK to post text and media statuses
   read/          # ReadSdk — home timeline, notifications, search
+  push/          # PushSdk — Web Push subscription, decryption and VAPID check (cryptography-kotlin)
 openapi/         # Publishes src/main/openapi/mastodon.json (artifact `openapi`)
 samples/
   custom-client/ # Not published — example of generating only the clients you need
