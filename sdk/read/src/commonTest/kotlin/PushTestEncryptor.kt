@@ -40,7 +40,7 @@ internal suspend fun encryptPushMessage(
     val records =
         chunks.mapIndexed { index, chunk ->
             val delimiter: Byte = if (index == chunks.lastIndex) 2 else 1
-            cipher.encryptWithIv(nonce(nonceBase, index), chunk + delimiter)
+            cipher.encryptWithIv(recordNonce(nonceBase, index), chunk + delimiter)
         }
     val recordSizeBytes = ByteArray(4) { (recordSize shr (8 * (3 - it))).toByte() }
     val header = salt + recordSizeBytes + senderPublic.size.toByte() + senderPublic
