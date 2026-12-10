@@ -29,7 +29,8 @@ mastodon-ktor-sdk/
 │   ├── api/                   → Generated clients used by the SDKs (allowedPaths filter, package `org.litote.mastodon.ktor.sdk.api`)
 │   ├── configuration/         → SdkConfiguration + toClientConfiguration()
 │   ├── send/                  → SendSdk — high-level SDK to post text and media statuses, delete statuses
-│   └── read/                  → ReadSdk — home timeline, notifications, search
+│   ├── read/                  → ReadSdk — home timeline, notifications, search
+│   └── push/                  → PushSdk — Web Push subscription, decryption (cryptography-kotlin), VAPID check
 ├── cli/                       → `mastodon-cli` command (send-text, send-media) — fat jar + native binaries
 ├── mcp-server/                → MCP server exposing Mastodon tools via STDIO transport
 ├── gradle-plugin/             → Gradle plugin (sendText / sendMedia tasks)
@@ -106,7 +107,7 @@ Returns a sealed `SendResult` (`Success`, `PostFailure`, `UploadFailure`, `Media
 
 `sendMedia` waits for asynchronous media processing: when `POST /api/v2/media` returns an attachment with `url == null`, it polls `GET /api/v1/media/{id}` (`MediaClient` from `:sdk:api`) every `mediaPollInterval` (default 1s) until 200, within `mediaProcessingTimeout` (default 60s) using `withTimeoutOrNull`. Any other response or timeout → `MediaProcessingFailure(mediaId, response?)` (`null` = timeout) and the status is not posted. Tests driving this use a `MockEngine` whose `dispatcher` is a `StandardTestDispatcher(testScheduler)` so delays and timeouts run in virtual time.
 
-`deleteStatus(id)` returns a sealed `DeleteResult` (`Success`, `Failure` with `errorMessage`, `Simulated`). `mediaContentType(fileName)` is the shared extension → MIME mapping used by the CLI, the Gradle plugin and the MCP server.
+`deleteStatus(id)` returns a sealed `DeleteResult` (`Success`, `Failure` with `errorMessage`, `Simulated`); `dismissNotification(id)` a sealed `DismissResult` (same shape, `Success(id)`). `mediaContentType(fileName)` is the shared extension → MIME mapping used by the CLI, the Gradle plugin and the MCP server.
 
 ### `sdk/read`
 
@@ -115,6 +116,16 @@ Provides `ReadSdk` (built from `SdkConfiguration` or `ClientConfiguration`):
 - `search(query, type: SearchType?, limit)`
 
 Returns a sealed `ReadResult<T>` (`Success(value)`, `Failure(errorMessage)`). A 206 on the home timeline (feed being regenerated) is a `Failure`. Generated clients are declared with `api()` since their `Status` / `Notification` / `Search` types are part of the public API. Reads never honour `simulate`.
+- `notifications(filter: NotificationFilter, limit)` — `sinceId`, `maxId`, `types`, `excludeTypes` (the `notifications(limit)` overload is kept for binary compatibility); `notification(id)`; `verifyCredentials()` (`CredentialAccount`)
+
+### `sdk/push`
+
+Web Push, package `org.litote.mastodon.ktor.sdk.push`. A separate module so that `sdk:read` users (and the native
+`mcp-server`) do not pull cryptography-kotlin (OpenSSL linked in the native binaries, CryptoKit / Swift on Apple).
+Depends on `sdk:read` with `api()` (`ReadResult`, `sdk:api` models).
+- `PushSdk` (commonMain) — `subscribe(endpoint, PushKeys, alerts, PushPolicy, standard = true)`, `subscription()`, `update(alerts, policy)`, `unsubscribe()`, all returning `ReadResult`. Always contacts the server (no `simulate`).
+- `PushNotification.parse(json)` (commonMain) — decrypted Mastodon payload (`notification_id` sent as a number, read as a string); the `access_token` of the payload is deliberately dropped.
+- commonMain, with [cryptography-kotlin](https://github.com/whyoleg/cryptography-kotlin) (`cryptography-core` + `cryptography-provider-optimal`: JDK, WebCrypto on JS/Wasm, OpenSSL3 prebuilt on Linux/Windows, CryptoKit + CommonCrypto on Apple; internal helpers in `WebPushCrypto.kt`). All the crypto functions are `suspend` (WebCrypto has no blocking API). Provider errors are not `Exception`s on JS/Wasm: catch them with `catchingCryptoError`. `WebPushKeys` (P-256 key pair + 16-byte auth secret, `suspend generate()`, `suspend of(privateKey, publicKeys)` which also checks the public key with an ECDH agreement, as the JDK decodes points outside the curve, `toString()` hides the private key), `WebPushDecryptor` (RFC 8291 / RFC 8188 `aes128gcm`, multi-record, throws `WebPushException`; the legacy `aesgcm` draft is not supported), `VapidVerifier` (`suspend verify`, `now: kotlin.time.Instant`; RFC 8292 ES256 JWT of `Authorization: vapid t=…, k=…` against the subscription `server_key`). Tests in `commonTest` (run on JVM, JS, Wasm and native): RFC 8291 appendix A vector, and a test-side sender (`PushTestEncryptor.kt`).
 
 ### `cli`
 

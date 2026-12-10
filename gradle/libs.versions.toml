@@ -1,5 +1,6 @@
 [versions]
 clikt = "5.2.1"
+cryptography = "0.6.0"
 dokka = "2.3.0"
 generator = "0.10.1"
 kotlinx-io = "0.9.3"
@@ -15,6 +16,8 @@ shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 
 [libraries]
 clikt = { module = "com.github.ajalt.clikt:clikt-core", version.ref = "clikt" }
+cryptography-core = { module = "dev.whyoleg.cryptography:cryptography-core", version.ref = "cryptography" }
+cryptography-provider-optimal = { module = "dev.whyoleg.cryptography:cryptography-provider-optimal", version.ref = "cryptography" }
 dokka-versioning = { module = "org.jetbrains.dokka:versioning-plugin", version.ref = "dokka" }
 mordant = { module = "com.github.ajalt.mordant:mordant", version.ref = "mordant" }
 kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinx-io" }

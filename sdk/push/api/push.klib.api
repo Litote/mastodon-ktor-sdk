@@ -1,0 +1,106 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, js, linuxArm64, linuxX64, macosArm64, mingwX64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.litote.mastodon.ktor.sdk:push>
+final enum class org.litote.mastodon.ktor.sdk.push/PushPolicy : kotlin/Enum<org.litote.mastodon.ktor.sdk.push/PushPolicy> { // org.litote.mastodon.ktor.sdk.push/PushPolicy|null[0]
+    enum entry ALL // org.litote.mastodon.ktor.sdk.push/PushPolicy.ALL|null[0]
+    enum entry FOLLOWED // org.litote.mastodon.ktor.sdk.push/PushPolicy.FOLLOWED|null[0]
+    enum entry FOLLOWER // org.litote.mastodon.ktor.sdk.push/PushPolicy.FOLLOWER|null[0]
+    enum entry NONE // org.litote.mastodon.ktor.sdk.push/PushPolicy.NONE|null[0]
+
+    final val entries // org.litote.mastodon.ktor.sdk.push/PushPolicy.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<org.litote.mastodon.ktor.sdk.push/PushPolicy> // org.litote.mastodon.ktor.sdk.push/PushPolicy.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): org.litote.mastodon.ktor.sdk.push/PushPolicy // org.litote.mastodon.ktor.sdk.push/PushPolicy.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<org.litote.mastodon.ktor.sdk.push/PushPolicy> // org.litote.mastodon.ktor.sdk.push/PushPolicy.values|values#static(){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.push/PushKeys { // org.litote.mastodon.ktor.sdk.push/PushKeys|null[0]
+    constructor <init>(kotlin/String, kotlin/String) // org.litote.mastodon.ktor.sdk.push/PushKeys.<init>|<init>(kotlin.String;kotlin.String){}[0]
+
+    final val auth // org.litote.mastodon.ktor.sdk.push/PushKeys.auth|{}auth[0]
+        final fun <get-auth>(): kotlin/String // org.litote.mastodon.ktor.sdk.push/PushKeys.auth.<get-auth>|<get-auth>(){}[0]
+    final val p256dh // org.litote.mastodon.ktor.sdk.push/PushKeys.p256dh|{}p256dh[0]
+        final fun <get-p256dh>(): kotlin/String // org.litote.mastodon.ktor.sdk.push/PushKeys.p256dh.<get-p256dh>|<get-p256dh>(){}[0]
+
+    final fun component1(): kotlin/String // org.litote.mastodon.ktor.sdk.push/PushKeys.component1|component1(){}[0]
+    final fun component2(): kotlin/String // org.litote.mastodon.ktor.sdk.push/PushKeys.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String = ...): org.litote.mastodon.ktor.sdk.push/PushKeys // org.litote.mastodon.ktor.sdk.push/PushKeys.copy|copy(kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // org.litote.mastodon.ktor.sdk.push/PushKeys.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // org.litote.mastodon.ktor.sdk.push/PushKeys.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.push/PushKeys.toString|toString(){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.push/PushNotification { // org.litote.mastodon.ktor.sdk.push/PushNotification|null[0]
+    constructor <init>(kotlin/String, org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum, kotlin/String?, kotlin/String?, kotlin/String?) // org.litote.mastodon.ktor.sdk.push/PushNotification.<init>|<init>(kotlin.String;org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum;kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+
+    final val body // org.litote.mastodon.ktor.sdk.push/PushNotification.body|{}body[0]
+        final fun <get-body>(): kotlin/String? // org.litote.mastodon.ktor.sdk.push/PushNotification.body.<get-body>|<get-body>(){}[0]
+    final val notificationId // org.litote.mastodon.ktor.sdk.push/PushNotification.notificationId|{}notificationId[0]
+        final fun <get-notificationId>(): kotlin/String // org.litote.mastodon.ktor.sdk.push/PushNotification.notificationId.<get-notificationId>|<get-notificationId>(){}[0]
+    final val notificationType // org.litote.mastodon.ktor.sdk.push/PushNotification.notificationType|{}notificationType[0]
+        final fun <get-notificationType>(): org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum // org.litote.mastodon.ktor.sdk.push/PushNotification.notificationType.<get-notificationType>|<get-notificationType>(){}[0]
+    final val preferredLocale // org.litote.mastodon.ktor.sdk.push/PushNotification.preferredLocale|{}preferredLocale[0]
+        final fun <get-preferredLocale>(): kotlin/String? // org.litote.mastodon.ktor.sdk.push/PushNotification.preferredLocale.<get-preferredLocale>|<get-preferredLocale>(){}[0]
+    final val title // org.litote.mastodon.ktor.sdk.push/PushNotification.title|{}title[0]
+        final fun <get-title>(): kotlin/String? // org.litote.mastodon.ktor.sdk.push/PushNotification.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): kotlin/String // org.litote.mastodon.ktor.sdk.push/PushNotification.component1|component1(){}[0]
+    final fun component2(): org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum // org.litote.mastodon.ktor.sdk.push/PushNotification.component2|component2(){}[0]
+    final fun component3(): kotlin/String? // org.litote.mastodon.ktor.sdk.push/PushNotification.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // org.litote.mastodon.ktor.sdk.push/PushNotification.component4|component4(){}[0]
+    final fun component5(): kotlin/String? // org.litote.mastodon.ktor.sdk.push/PushNotification.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum = ..., kotlin/String? = ..., kotlin/String? = ..., kotlin/String? = ...): org.litote.mastodon.ktor.sdk.push/PushNotification // org.litote.mastodon.ktor.sdk.push/PushNotification.copy|copy(kotlin.String;org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum;kotlin.String?;kotlin.String?;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // org.litote.mastodon.ktor.sdk.push/PushNotification.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // org.litote.mastodon.ktor.sdk.push/PushNotification.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.push/PushNotification.toString|toString(){}[0]
+
+    final object Companion { // org.litote.mastodon.ktor.sdk.push/PushNotification.Companion|null[0]
+        final fun parse(kotlin/String): org.litote.mastodon.ktor.sdk.push/PushNotification // org.litote.mastodon.ktor.sdk.push/PushNotification.Companion.parse|parse(kotlin.String){}[0]
+    }
+}
+
+final class org.litote.mastodon.ktor.sdk.push/PushSdk { // org.litote.mastodon.ktor.sdk.push/PushSdk|null[0]
+    constructor <init>(org.litote.mastodon.ktor.sdk.api.client/ClientConfiguration) // org.litote.mastodon.ktor.sdk.push/PushSdk.<init>|<init>(org.litote.mastodon.ktor.sdk.api.client.ClientConfiguration){}[0]
+    constructor <init>(org.litote.mastodon.ktor.sdk.configuration/SdkConfiguration) // org.litote.mastodon.ktor.sdk.push/PushSdk.<init>|<init>(org.litote.mastodon.ktor.sdk.configuration.SdkConfiguration){}[0]
+
+    final suspend fun subscribe(kotlin/String, org.litote.mastodon.ktor.sdk.push/PushKeys, kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum>, org.litote.mastodon.ktor.sdk.push/PushPolicy = ..., kotlin/Boolean = ...): org.litote.mastodon.ktor.sdk.read/ReadResult<org.litote.mastodon.ktor.sdk.api.model/WebPushSubscription> // org.litote.mastodon.ktor.sdk.push/PushSdk.subscribe|subscribe(kotlin.String;org.litote.mastodon.ktor.sdk.push.PushKeys;kotlin.collections.Set<org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum>;org.litote.mastodon.ktor.sdk.push.PushPolicy;kotlin.Boolean){}[0]
+    final suspend fun subscription(): org.litote.mastodon.ktor.sdk.read/ReadResult<org.litote.mastodon.ktor.sdk.api.model/WebPushSubscription> // org.litote.mastodon.ktor.sdk.push/PushSdk.subscription|subscription(){}[0]
+    final suspend fun unsubscribe(): org.litote.mastodon.ktor.sdk.read/ReadResult<kotlin/Unit> // org.litote.mastodon.ktor.sdk.push/PushSdk.unsubscribe|unsubscribe(){}[0]
+    final suspend fun update(kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum>, org.litote.mastodon.ktor.sdk.push/PushPolicy = ...): org.litote.mastodon.ktor.sdk.read/ReadResult<org.litote.mastodon.ktor.sdk.api.model/WebPushSubscription> // org.litote.mastodon.ktor.sdk.push/PushSdk.update|update(kotlin.collections.Set<org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum>;org.litote.mastodon.ktor.sdk.push.PushPolicy){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.push/VapidVerifier { // org.litote.mastodon.ktor.sdk.push/VapidVerifier|null[0]
+    constructor <init>(kotlin/String) // org.litote.mastodon.ktor.sdk.push/VapidVerifier.<init>|<init>(kotlin.String){}[0]
+
+    final suspend fun verify(kotlin/String?, kotlin/String, kotlin.time/Instant = ...): kotlin/Boolean // org.litote.mastodon.ktor.sdk.push/VapidVerifier.verify|verify(kotlin.String?;kotlin.String;kotlin.time.Instant){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.push/WebPushDecryptor { // org.litote.mastodon.ktor.sdk.push/WebPushDecryptor|null[0]
+    constructor <init>(org.litote.mastodon.ktor.sdk.push/WebPushKeys) // org.litote.mastodon.ktor.sdk.push/WebPushDecryptor.<init>|<init>(org.litote.mastodon.ktor.sdk.push.WebPushKeys){}[0]
+
+    final suspend fun decrypt(kotlin/ByteArray): kotlin/ByteArray // org.litote.mastodon.ktor.sdk.push/WebPushDecryptor.decrypt|decrypt(kotlin.ByteArray){}[0]
+    final suspend fun decryptNotification(kotlin/ByteArray): org.litote.mastodon.ktor.sdk.push/PushNotification // org.litote.mastodon.ktor.sdk.push/WebPushDecryptor.decryptNotification|decryptNotification(kotlin.ByteArray){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.push/WebPushException : kotlin/Exception { // org.litote.mastodon.ktor.sdk.push/WebPushException|null[0]
+    constructor <init>(kotlin/String, kotlin/Throwable? = ...) // org.litote.mastodon.ktor.sdk.push/WebPushException.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.push/WebPushKeys { // org.litote.mastodon.ktor.sdk.push/WebPushKeys|null[0]
+    final val privateKey // org.litote.mastodon.ktor.sdk.push/WebPushKeys.privateKey|{}privateKey[0]
+        final fun <get-privateKey>(): kotlin/String // org.litote.mastodon.ktor.sdk.push/WebPushKeys.privateKey.<get-privateKey>|<get-privateKey>(){}[0]
+    final val publicKeys // org.litote.mastodon.ktor.sdk.push/WebPushKeys.publicKeys|{}publicKeys[0]
+        final fun <get-publicKeys>(): org.litote.mastodon.ktor.sdk.push/PushKeys // org.litote.mastodon.ktor.sdk.push/WebPushKeys.publicKeys.<get-publicKeys>|<get-publicKeys>(){}[0]
+
+    final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.push/WebPushKeys.toString|toString(){}[0]
+
+    final object Companion { // org.litote.mastodon.ktor.sdk.push/WebPushKeys.Companion|null[0]
+        final suspend fun generate(): org.litote.mastodon.ktor.sdk.push/WebPushKeys // org.litote.mastodon.ktor.sdk.push/WebPushKeys.Companion.generate|generate(){}[0]
+        final suspend fun of(kotlin/String, org.litote.mastodon.ktor.sdk.push/PushKeys): org.litote.mastodon.ktor.sdk.push/WebPushKeys // org.litote.mastodon.ktor.sdk.push/WebPushKeys.Companion.of|of(kotlin.String;org.litote.mastodon.ktor.sdk.push.PushKeys){}[0]
+    }
+}

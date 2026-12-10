@@ -1,3 +1,149 @@
+public abstract interface class org/litote/mastodon/ktor/sdk/api/client/AccountsClient {
+	public abstract fun getAccountsVerifyCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public abstract fun getHeaders ()Lio/ktor/http/Headers;
+	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/ktor/http/Headers;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lkotlin/Unit;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401 : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseSuccess {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public final fun getXRateLimitLimit ()Ljava/lang/Integer;
+	public final fun getXRateLimitRemaining ()Ljava/lang/Integer;
+	public final fun getXRateLimitReset ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure$Companion;
+	public fun <init> (ILio/ktor/http/Headers;)V
+	public synthetic fun <init> (ILio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (ILio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;ILio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClientKt {
+	public static final fun AccountsClient (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient;
+	public static synthetic fun AccountsClient$default (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient;
+}
+
 public final class org/litote/mastodon/ktor/sdk/api/client/ClientConfiguration {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration$Companion;
 	public fun <init> ()V
@@ -21,6 +167,13 @@ public final class org/litote/mastodon/ktor/sdk/api/client/ClientConfiguration$C
 	public final fun getDefaultClientConfiguration ()Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;
 }
 
+public final class org/litote/mastodon/ktor/sdk/api/client/DefaultAccountsClient : org/litote/mastodon/ktor/sdk/api/client/AccountsClient {
+	public fun <init> ()V
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getAccountsVerifyCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
 public final class org/litote/mastodon/ktor/sdk/api/client/DefaultMediaClient : org/litote/mastodon/ktor/sdk/api/client/MediaClient {
 	public fun <init> ()V
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)V
@@ -35,7 +188,19 @@ public final class org/litote/mastodon/ktor/sdk/api/client/DefaultNotificationsC
 	public fun <init> ()V
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)V
 	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getNotification (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun getNotifications (Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun postNotificationDismiss (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/DefaultPushClient : org/litote/mastodon/ktor/sdk/api/client/PushClient {
+	public fun <init> ()V
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun createPushSubscription (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun deletePushSubscription (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getPushSubscription (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun putPushSubscription (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/client/DefaultSearchClient : org/litote/mastodon/ktor/sdk/api/client/SearchClient {
@@ -756,12 +921,182 @@ public final class org/litote/mastodon/ktor/sdk/api/client/MediaClientKt {
 }
 
 public abstract interface class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient {
+	public abstract fun getNotification (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getNotifications (Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getNotifications$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun postNotificationDismiss (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$DefaultImpls {
 	public static synthetic fun getNotifications$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public abstract fun getHeaders ()Lio/ktor/http/Headers;
+	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure;Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401 : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401;Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure401$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410 : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/ktor/http/Headers;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lkotlin/Unit;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseFailure410$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseSuccess {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Notification;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Notification;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Notification;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Notification;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess;Lorg/litote/mastodon/ktor/sdk/api/model/Notification;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/Notification;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public final fun getXRateLimitLimit ()Ljava/lang/Integer;
+	public final fun getXRateLimitRemaining ()Ljava/lang/Integer;
+	public final fun getXRateLimitReset ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseSuccess$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure$Companion;
+	public fun <init> (ILio/ktor/http/Headers;)V
+	public synthetic fun <init> (ILio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (ILio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure;ILio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponseUnknownFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
 public abstract class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationsResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
@@ -933,6 +1268,174 @@ public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$G
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public abstract class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public abstract fun getHeaders ()Lio/ktor/http/Headers;
+	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure;Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401 : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401;Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure401$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410 : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/ktor/http/Headers;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lkotlin/Unit;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseFailure410$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseSuccess {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/ktor/http/Headers;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lkotlin/Unit;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public final fun getXRateLimitLimit ()Ljava/lang/Integer;
+	public final fun getXRateLimitRemaining ()Ljava/lang/Integer;
+	public final fun getXRateLimitReset ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseSuccess$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure : org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure$Companion;
+	public fun <init> (ILio/ktor/http/Headers;)V
+	public synthetic fun <init> (ILio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (ILio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure;ILio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponseUnknownFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClientKt {
 	public static final fun NotificationsClient (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;
 	public static synthetic fun NotificationsClient$default (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;
@@ -952,6 +1455,973 @@ public abstract interface class org/litote/mastodon/ktor/sdk/api/client/Operatio
 
 public abstract interface class org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
 	public abstract fun getStatusCode ()I
+}
+
+public abstract interface class org/litote/mastodon/ktor/sdk/api/client/PushClient {
+	public abstract fun createPushSubscription (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun deletePushSubscription (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getPushSubscription (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun putPushSubscription (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;
+	public final fun component2 ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;
+	public final fun getSubscription ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Companion;
+	public fun <init> ()V
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;Ljava/lang/String;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlerts ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;
+	public final fun getPolicy ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Boolean;
+	public final fun component10 ()Ljava/lang/Boolean;
+	public final fun component11 ()Ljava/lang/Boolean;
+	public final fun component12 ()Ljava/lang/Boolean;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun component4 ()Ljava/lang/Boolean;
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun component6 ()Ljava/lang/Boolean;
+	public final fun component7 ()Ljava/lang/Boolean;
+	public final fun component8 ()Ljava/lang/Boolean;
+	public final fun component9 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdminReport ()Ljava/lang/Boolean;
+	public final fun getAdminSignUp ()Ljava/lang/Boolean;
+	public final fun getFavourite ()Ljava/lang/Boolean;
+	public final fun getFollow ()Ljava/lang/Boolean;
+	public final fun getFollowRequest ()Ljava/lang/Boolean;
+	public final fun getMention ()Ljava/lang/Boolean;
+	public final fun getPoll ()Ljava/lang/Boolean;
+	public final fun getQuote ()Ljava/lang/Boolean;
+	public final fun getQuotedUpdate ()Ljava/lang/Boolean;
+	public final fun getReblog ()Ljava/lang/Boolean;
+	public final fun getStatus ()Ljava/lang/Boolean;
+	public final fun getUpdate ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Alerts$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Data$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;Ljava/lang/Boolean;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;Ljava/lang/Boolean;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEndpoint ()Ljava/lang/String;
+	public final fun getKeys ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;
+	public final fun getStandard ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuth ()Ljava/lang/String;
+	public final fun getP256dh ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest$Subscription$Keys$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponse$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public abstract fun getHeaders ()Lio/ktor/http/Headers;
+	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure : org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure;Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401 : org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401;Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure401$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410 : org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/ktor/http/Headers;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lkotlin/Unit;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseFailure410$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess : org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseSuccess {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess;Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public final fun getXRateLimitLimit ()Ljava/lang/Integer;
+	public final fun getXRateLimitRemaining ()Ljava/lang/Integer;
+	public final fun getXRateLimitReset ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseSuccess$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure : org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure$Companion;
+	public fun <init> (ILio/ktor/http/Headers;)V
+	public synthetic fun <init> (ILio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (ILio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure;ILio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public abstract fun getHeaders ()Lio/ktor/http/Headers;
+	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure : org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure;Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401 : org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401;Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure401$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410 : org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/ktor/http/Headers;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lkotlin/Unit;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseFailure410$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess : org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseSuccess {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/ktor/http/Headers;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lkotlin/Unit;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public final fun getXRateLimitLimit ()Ljava/lang/Integer;
+	public final fun getXRateLimitRemaining ()Ljava/lang/Integer;
+	public final fun getXRateLimitReset ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseSuccess$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure : org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure$Companion;
+	public fun <init> (ILio/ktor/http/Headers;)V
+	public synthetic fun <init> (ILio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (ILio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure;ILio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponseUnknownFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponse$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public abstract fun getHeaders ()Lio/ktor/http/Headers;
+	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure : org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure;Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401 : org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401;Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure401$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410 : org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/ktor/http/Headers;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lkotlin/Unit;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseFailure410$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess : org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseSuccess {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess;Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public final fun getXRateLimitLimit ()Ljava/lang/Integer;
+	public final fun getXRateLimitRemaining ()Ljava/lang/Integer;
+	public final fun getXRateLimitReset ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseSuccess$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure : org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure$Companion;
+	public fun <init> (ILio/ktor/http/Headers;)V
+	public synthetic fun <init> (ILio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (ILio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure;ILio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$GetPushSubscriptionResponseUnknownFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Companion;
+	public fun <init> ()V
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;Ljava/lang/String;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;
+	public final fun getPolicy ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Companion;
+	public fun <init> ()V
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlerts ()Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Boolean;
+	public final fun component10 ()Ljava/lang/Boolean;
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun component3 ()Ljava/lang/Boolean;
+	public final fun component4 ()Ljava/lang/Boolean;
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun component6 ()Ljava/lang/Boolean;
+	public final fun component7 ()Ljava/lang/Boolean;
+	public final fun component8 ()Ljava/lang/Boolean;
+	public final fun component9 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdminReport ()Ljava/lang/Boolean;
+	public final fun getAdminSignUp ()Ljava/lang/Boolean;
+	public final fun getFavourite ()Ljava/lang/Boolean;
+	public final fun getFollow ()Ljava/lang/Boolean;
+	public final fun getFollowRequest ()Ljava/lang/Boolean;
+	public final fun getMention ()Ljava/lang/Boolean;
+	public final fun getPoll ()Ljava/lang/Boolean;
+	public final fun getReblog ()Ljava/lang/Boolean;
+	public final fun getStatus ()Ljava/lang/Boolean;
+	public final fun getUpdate ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Alerts$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest$Data$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponse$Companion;
+	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
+	public abstract fun getHeaders ()Lio/ktor/http/Headers;
+	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponse$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure : org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure;Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/ValidationError;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401 : org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401;Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure401$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410 : org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410$Companion;
+	public fun <init> ()V
+	public fun <init> (Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lio/ktor/http/Headers;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lkotlin/Unit;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseFailure410$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess : org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseSuccess {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess;Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess;
+	public fun equals (Ljava/lang/Object;)Z
+	public synthetic fun getBody ()Ljava/lang/Object;
+	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public final fun getXRateLimitLimit ()Ljava/lang/Integer;
+	public final fun getXRateLimitRemaining ()Ljava/lang/Integer;
+	public final fun getXRateLimitReset ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseSuccess$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure : org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure$Companion;
+	public fun <init> (ILio/ktor/http/Headers;)V
+	public synthetic fun <init> (ILio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Lio/ktor/http/Headers;
+	public final fun copy (ILio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure;ILio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getHeaders ()Lio/ktor/http/Headers;
+	public fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionResponseUnknownFailure$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClientKt {
+	public static final fun PushClient (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient;
+	public static synthetic fun PushClient$default (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/PushClient;
 }
 
 public abstract interface class org/litote/mastodon/ktor/sdk/api/client/SearchClient {
@@ -2485,6 +3955,160 @@ public final class org/litote/mastodon/ktor/sdk/api/model/CreateStatusResponse$C
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()J
+	public final fun component11 ()J
+	public final fun component12 ()Z
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()Ljava/lang/Boolean;
+	public final fun component16 ()Ljava/lang/String;
+	public final fun component17 ()Ljava/lang/Boolean;
+	public final fun component18 ()Ljava/lang/String;
+	public final fun component19 ()Ljava/lang/Boolean;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component20 ()Z
+	public final fun component21 ()Ljava/lang/Boolean;
+	public final fun component22 ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
+	public final fun component23 ()Ljava/lang/Boolean;
+	public final fun component24 ()Ljava/lang/String;
+	public final fun component25 ()Lorg/litote/mastodon/ktor/sdk/api/model/Role;
+	public final fun component26 ()Ljava/util/List;
+	public final fun component27 ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
+	public final fun component28 ()J
+	public final fun component29 ()Ljava/lang/Boolean;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component30 ()Ljava/lang/String;
+	public final fun component31 ()Ljava/lang/String;
+	public final fun component32 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/Boolean;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/util/List;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAcct ()Ljava/lang/String;
+	public final fun getAvatar ()Ljava/lang/String;
+	public final fun getAvatarStatic ()Ljava/lang/String;
+	public final fun getBot ()Z
+	public final fun getCreatedAt ()Ljava/lang/String;
+	public final fun getDiscoverable ()Ljava/lang/Boolean;
+	public final fun getDisplayName ()Ljava/lang/String;
+	public final fun getEmojis ()Ljava/util/List;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getFollowersCount ()J
+	public final fun getFollowingCount ()J
+	public final fun getGroup ()Z
+	public final fun getHeader ()Ljava/lang/String;
+	public final fun getHeaderStatic ()Ljava/lang/String;
+	public final fun getHideCollections ()Ljava/lang/Boolean;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getIndexable ()Ljava/lang/Boolean;
+	public final fun getLastStatusAt ()Ljava/lang/String;
+	public final fun getLimited ()Ljava/lang/Boolean;
+	public final fun getLocked ()Z
+	public final fun getMemorial ()Ljava/lang/Boolean;
+	public final fun getMoved ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
+	public final fun getNoindex ()Ljava/lang/Boolean;
+	public final fun getNote ()Ljava/lang/String;
+	public final fun getRole ()Lorg/litote/mastodon/ktor/sdk/api/model/Role;
+	public final fun getRoles ()Ljava/util/List;
+	public final fun getSource ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
+	public final fun getStatusesCount ()J
+	public final fun getSuspended ()Ljava/lang/Boolean;
+	public final fun getUri ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source$Companion;
+	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;Z)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component10 ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+	public final fun component11 ()Z
+	public final fun component2 ()Ljava/lang/Boolean;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun component6 ()Ljava/lang/Boolean;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;
+	public final fun copy (Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;Z)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;ZILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributionDomains ()Ljava/util/List;
+	public final fun getDiscoverable ()Ljava/lang/Boolean;
+	public final fun getFields ()Ljava/util/List;
+	public final fun getFollowRequestsCount ()J
+	public final fun getHideCollections ()Ljava/lang/Boolean;
+	public final fun getIndexable ()Ljava/lang/Boolean;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getNote ()Ljava/lang/String;
+	public final fun getPrivacy ()Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;
+	public final fun getQuotePolicy ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+	public final fun getSensitive ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum : java/lang/Enum {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum$Companion;
+	public static final field FOLLOWERS Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+	public static final field NOBODY Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+	public static final field PUBLIC Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+	public static final field UNKNOWN_ Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun serialName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+	public static fun values ()[Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class org/litote/mastodon/ktor/sdk/api/model/CustomEmoji {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CustomEmoji$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Z)V
@@ -3512,6 +5136,41 @@ public final class org/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum$Com
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class org/litote/mastodon/ktor/sdk/api/model/Role {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/Role$Companion;
+	public fun <init> (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/Role;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Role;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()Ljava/lang/String;
+	public final fun getHighlighted ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getPermissions ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/Role$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/Role$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/Role;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/Role;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/Role$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class org/litote/mastodon/ktor/sdk/api/model/ScheduledStatus : org/litote/mastodon/ktor/sdk/api/model/CreateStatusResponse {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params;Ljava/lang/String;)V
@@ -4045,6 +5704,87 @@ public final synthetic class org/litote/mastodon/ktor/sdk/api/model/ValidationEr
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/model/ValidationError$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/WebPushSubscription {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Companion;
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/Boolean;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAlerts ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;
+	public final fun getEndpoint ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getServerKey ()Ljava/lang/String;
+	public final fun getStandard ()Ljava/lang/Boolean;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts$Companion;
+	public fun <init> (ZZZZZZZZZZ)V
+	public final fun component1 ()Z
+	public final fun component10 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun component7 ()Z
+	public final fun component8 ()Z
+	public final fun component9 ()Z
+	public final fun copy (ZZZZZZZZZZ)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;ZZZZZZZZZZILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdminReport ()Z
+	public final fun getAdminSignUp ()Z
+	public final fun getFavourite ()Z
+	public final fun getFollow ()Z
+	public final fun getFollowRequest ()Z
+	public final fun getMention ()Z
+	public final fun getPoll ()Z
+	public final fun getReblog ()Z
+	public final fun getStatus ()Z
+	public final fun getUpdate ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 

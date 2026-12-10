@@ -186,6 +186,7 @@ jobs:
             :sdk:configuration:publishAndReleaseToMavenCentral
             :sdk:send:publishAndReleaseToMavenCentral
             :sdk:read:publishAndReleaseToMavenCentral
+            :sdk:push:publishAndReleaseToMavenCentral
             --no-configuration-cache
             --max-workers=4
             -x publishJvmPublicationToMavenCentralRepository
