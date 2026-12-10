@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.4.0](https://github.com/Litote/mastodon-ktor-sdk/compare/v0.3.0...v0.4.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* HTTPS on Kotlin/Native, with the HTTP engine of each platform ([#119](https://github.com/Litote/mastodon-ktor-sdk/issues/119))
+* do not publish all sub modules and upgrade openapi-ktor-client-generator to 0.9.0
+
+### Features
+
+* do not publish all sub modules and upgrade openapi-ktor-client-generator to 0.9.0 ([037f637](https://github.com/Litote/mastodon-ktor-sdk/commit/037f6371615acc6c6eed1e9202fd7a05404ad6f5))
+* richer MCP tool definitions (titles, annotations, enums, usage and output descriptions) ([#126](https://github.com/Litote/mastodon-ktor-sdk/issues/126)) ([4c6bfdf](https://github.com/Litote/mastodon-ktor-sdk/commit/4c6bfdf87bace401a1aaf584c0ca70e53c68291a))
+* the MCP server as a Docker image, listed in the MCP registry ([#118](https://github.com/Litote/mastodon-ktor-sdk/issues/118)) ([483f279](https://github.com/Litote/mastodon-ktor-sdk/commit/483f279574ee54d31ca245bffba29304715a2d84))
+* validate the ABI of the published SDKs ([#115](https://github.com/Litote/mastodon-ktor-sdk/issues/115)) ([283f1f9](https://github.com/Litote/mastodon-ktor-sdk/commit/283f1f93dabe02eef46c5428c39cd7f5f31a91ae))
+
+
+### Bug Fixes
+
+* **ci:** replace deprecated cache cleanup ([#70](https://github.com/Litote/mastodon-ktor-sdk/issues/70)) ([2a9cd6f](https://github.com/Litote/mastodon-ktor-sdk/commit/2a9cd6fa36776c1c52d273a7c34f917d3b31db71))
+* HTTPS on Kotlin/Native, with the HTTP engine of each platform ([#119](https://github.com/Litote/mastodon-ktor-sdk/issues/119)) ([c6b9ade](https://github.com/Litote/mastodon-ktor-sdk/commit/c6b9adea1a951166aca445baac29d544ab64285a))
+* kotlinter runs after the client generation when both are in the same build ([#128](https://github.com/Litote/mastodon-ktor-sdk/issues/128)) ([ea0c56f](https://github.com/Litote/mastodon-ktor-sdk/commit/ea0c56fbacabc624f5f84eafeedbaf761013f56b))
+* the access token masked in the HTTP logs (generator 0.10.1) ([#121](https://github.com/Litote/mastodon-ktor-sdk/issues/121)) ([1574f5d](https://github.com/Litote/mastodon-ktor-sdk/commit/1574f5dbc63e236196f936d74121a5cbe679cfed))
+* the MCP server writes only the MCP messages on stdout, the logs on stderr ([#120](https://github.com/Litote/mastodon-ktor-sdk/issues/120)) ([a3fa27c](https://github.com/Litote/mastodon-ktor-sdk/commit/a3fa27c860715e766917118e58d30d527f2047ab))
+
 ## [0.3.0](https://github.com/Litote/mastodon-ktor-sdk/compare/v0.2.0...v0.3.0) (2026-09-30)
 
 
