@@ -107,14 +107,19 @@ public class WebPushDecryptor(
                 .keyDecoder()
                 .decodeFromByteArray(AES.Key.Format.RAW, key)
                 .cipher()
-        val records = ciphertext.asList().chunked(recordSize).map { it.toByteArray() }
-        val plaintext = ArrayList<Byte>(ciphertext.size)
-        records.forEachIndexed { index, record ->
-            if (record.size <= TAG_SIZE) throw WebPushException("Truncated record $index")
-            val padded = cipher.decryptWithIv(nonce(nonceBase, index), record)
-            plaintext.addAll(unpad(padded, index == records.lastIndex, index).asList())
-        }
-        return plaintext.toByteArray()
+        // not (size + recordSize - 1) / recordSize, which overflows for a large record size
+        val recordCount = ciphertext.size / recordSize + if (ciphertext.size % recordSize == 0) 0 else 1
+        val plaintexts =
+            (0 until recordCount).map { index ->
+                val start = index * recordSize
+                val record = ciphertext.copyOfRange(start, start + minOf(recordSize, ciphertext.size - start))
+                if (record.size <= TAG_SIZE) throw WebPushException("Truncated record $index")
+                val padded = cipher.decryptWithIv(recordNonce(nonceBase, index), record)
+                unpad(padded, index == recordCount - 1, index)
+            }
+        val plaintext = ByteArray(plaintexts.sumOf { it.size })
+        plaintexts.fold(0) { offset, record -> record.copyInto(plaintext, offset).let { offset + record.size } }
+        return plaintext
     }
 
     /** Removes the delimiter and the zero padding at the end of a record (RFC 8188 section 2). */
@@ -133,7 +138,7 @@ public class WebPushDecryptor(
 }
 
 /** Nonce of a record: the nonce base XOR the record sequence number, big-endian. */
-internal fun nonce(
+internal fun recordNonce(
     base: ByteArray,
     index: Int,
 ): ByteArray {

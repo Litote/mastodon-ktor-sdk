@@ -84,6 +84,16 @@ class WebPushDecryptorTest {
         }
 
     @Test
+    fun `GIVEN largest record size WHEN decrypt THEN returns the plaintext of its single record`() =
+        runTest {
+            val keys = WebPushKeys.generate()
+
+            val body = encryptPushMessage(keys.publicKeys, "hello".encodeToByteArray(), recordSize = Int.MAX_VALUE)
+
+            assertEquals("hello", WebPushDecryptor(keys).decrypt(body).decodeToString())
+        }
+
+    @Test
     fun `GIVEN Mastodon push message WHEN decryptNotification THEN returns the notification`() =
         runTest {
             val keys = WebPushKeys.generate()

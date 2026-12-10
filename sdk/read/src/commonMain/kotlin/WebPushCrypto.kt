@@ -18,6 +18,8 @@ internal const val P256_POINT_SIZE = 1 + 2 * P256_FIELD_SIZE
 
 private const val UNCOMPRESSED_POINT = 0x04.toByte()
 
+private const val PUBLIC_KEY = "public key"
+
 /** The best provider of each target: JDK, WebCrypto, OpenSSL3, or CryptoKit and CommonCrypto on Apple targets. */
 internal val crypto: CryptographyProvider get() = CryptographyProvider.Default
 
@@ -36,13 +38,13 @@ internal fun ByteArray.requireUncompressedP256Point(): ByteArray {
 
 /** Decodes an uncompressed P-256 point as an ECDH public key. */
 internal suspend fun ByteArray.toEcdhPublicKey(): ECDH.PublicKey =
-    decodingKey("public key") {
+    decodingKey(PUBLIC_KEY) {
         crypto.get(ECDH).publicKeyDecoder(EC.Curve.P256).decodeFromByteArray(EC.PublicKey.Format.RAW, requireUncompressedP256Point())
     }
 
 /** Decodes an uncompressed P-256 point as an ECDSA public key. */
 internal suspend fun ByteArray.toEcdsaPublicKey(): ECDSA.PublicKey =
-    decodingKey("public key") {
+    decodingKey(PUBLIC_KEY) {
         crypto.get(ECDSA).publicKeyDecoder(EC.Curve.P256).decodeFromByteArray(EC.PublicKey.Format.RAW, requireUncompressedP256Point())
     }
 
@@ -94,5 +96,5 @@ private suspend fun <T> decodingKey(
 
 /** Checks that [publicKey] is a point of the curve: the JDK decodes any point, but its key agreement checks it. */
 internal suspend fun ECDH.PrivateKey.requireValidPublicKey(publicKey: ECDH.PublicKey) {
-    decodingKey("public key") { sharedSecretGenerator().generateSharedSecretToByteArray(publicKey) }
+    decodingKey(PUBLIC_KEY) { sharedSecretGenerator().generateSharedSecretToByteArray(publicKey) }
 }
