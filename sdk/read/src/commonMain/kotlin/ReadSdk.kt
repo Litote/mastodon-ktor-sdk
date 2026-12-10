@@ -253,4 +253,4 @@ private fun failure(
     detail: String,
 ): ReadResult.Failure = ReadResult.Failure("$prefix: $detail")
 
-internal fun Error.describe(): String = errorDescription?.let { "$error ($it)" } ?: error
+private fun Error.describe(): String = errorDescription?.let { "$error ($it)" } ?: error

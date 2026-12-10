@@ -1,4 +1,4 @@
-package org.litote.mastodon.ktor.sdk.read
+package org.litote.mastodon.ktor.sdk.push
 
 import org.litote.mastodon.ktor.sdk.api.client.ClientConfiguration
 import org.litote.mastodon.ktor.sdk.api.client.PushClient
@@ -24,10 +24,13 @@ import org.litote.mastodon.ktor.sdk.api.client.PushClient.PutPushSubscriptionRes
 import org.litote.mastodon.ktor.sdk.api.client.PushClient.PutPushSubscriptionResponseFailure410
 import org.litote.mastodon.ktor.sdk.api.client.PushClient.PutPushSubscriptionResponseSuccess
 import org.litote.mastodon.ktor.sdk.api.client.PushClient.PutPushSubscriptionResponseUnknownFailure
+import org.litote.mastodon.ktor.sdk.api.model.Error
 import org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum
 import org.litote.mastodon.ktor.sdk.api.model.WebPushSubscription
 import org.litote.mastodon.ktor.sdk.configuration.SdkConfiguration
 import org.litote.mastodon.ktor.sdk.configuration.toClientConfiguration
+import org.litote.mastodon.ktor.sdk.read.ReadResult
+import org.litote.mastodon.ktor.sdk.read.ReadSdk
 
 /**
  * Public keys of a Web Push subscription, given to the server so that it encrypts the push messages for their owner.
@@ -208,3 +211,5 @@ private fun Set<NotificationTypeEnum>.toPutAlerts(): PutPushSubscriptionRequest.
         status = alert(NotificationTypeEnum.STATUS),
         update = alert(NotificationTypeEnum.UPDATE),
     )
+
+private fun Error.describe(): String = errorDescription?.let { "$error ($it)" } ?: error

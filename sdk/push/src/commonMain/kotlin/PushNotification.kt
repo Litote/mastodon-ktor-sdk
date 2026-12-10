@@ -1,4 +1,4 @@
-package org.litote.mastodon.ktor.sdk.read
+package org.litote.mastodon.ktor.sdk.push
 
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
@@ -6,6 +6,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum
+import org.litote.mastodon.ktor.sdk.read.ReadSdk
 
 /**
  * Decrypted content of a Web Push message sent by Mastodon.

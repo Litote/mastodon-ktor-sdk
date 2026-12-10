@@ -1,4 +1,4 @@
-package org.litote.mastodon.ktor.sdk.read
+package org.litote.mastodon.ktor.sdk.push
 
 import dev.whyoleg.cryptography.algorithms.EC
 import dev.whyoleg.cryptography.algorithms.ECDSA

@@ -10,7 +10,8 @@ Both `sendText` and `sendMedia` are suspend functions — call them from a corou
 | `sdk:api` | Generated clients and models used by the SDKs (`org.litote.mastodon.ktor.sdk.api.*`) |
 | `sdk:configuration` | `SdkConfiguration` — shared auth/server config |
 | `sdk:send` | `SendSdk` — post text and media statuses, delete statuses |
-| `sdk:read` | `ReadSdk` — read the home timeline and notifications, search; `PushSdk` — Web Push subscription and decryption |
+| `sdk:read` | `ReadSdk` — read the home timeline and notifications, search |
+| `sdk:push` | `PushSdk` — Web Push subscription; decryption and VAPID check of the push messages |
 
 ## Setup
 
@@ -19,6 +20,7 @@ Both `sendText` and `sendMedia` are suspend functions — call them from a corou
 dependencies {
     implementation("org.litote.mastodon.ktor.sdk:send:<version>")
     implementation("org.litote.mastodon.ktor.sdk:read:<version>") // optional, for ReadSdk
+    implementation("org.litote.mastodon.ktor.sdk:push:<version>") // optional, for Web Push (includes read)
 }
 ```
 
@@ -163,7 +165,7 @@ when (val result = sdk.dismissNotification("109876")) {
 }
 ```
 
-### 8. Receive notifications with Web Push (`sdk:read`)
+### 8. Receive notifications with Web Push (`sdk:push`)
 
 Instead of polling, Mastodon can send an HTTP request to an endpoint of yours for each notification. The token needs
 the `push` scope, and has at most one subscription. Keys, decryption and VAPID check work on every target, with the
@@ -171,10 +173,10 @@ cryptography of the platform ([cryptography-kotlin](https://github.com/whyoleg/c
 OpenSSL, CryptoKit); their functions are `suspend`.
 
 ```kotlin
-import org.litote.mastodon.ktor.sdk.read.PushSdk
-import org.litote.mastodon.ktor.sdk.read.VapidVerifier
-import org.litote.mastodon.ktor.sdk.read.WebPushDecryptor
-import org.litote.mastodon.ktor.sdk.read.WebPushKeys
+import org.litote.mastodon.ktor.sdk.push.PushSdk
+import org.litote.mastodon.ktor.sdk.push.VapidVerifier
+import org.litote.mastodon.ktor.sdk.push.WebPushDecryptor
+import org.litote.mastodon.ktor.sdk.push.WebPushKeys
 
 // once: generate the keys, keep them in a secret store (keys.privateKey and keys.publicKeys), and subscribe
 val keys = WebPushKeys.generate()

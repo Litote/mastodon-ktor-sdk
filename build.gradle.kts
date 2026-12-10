@@ -38,6 +38,7 @@ configure(
         project(":sdk:configuration"),
         project(":sdk:send"),
         project(":sdk:read"),
+        project(":sdk:push"),
         project(":cli"),
         project(":mcp-server"),
         project(":gradle-plugin"),
@@ -68,6 +69,7 @@ dependencies {
     dokka(project(":sdk:configuration"))
     dokka(project(":sdk:send"))
     dokka(project(":sdk:read"))
+    dokka(project(":sdk:push"))
     dokka(project(":cli"))
     dokka(project(":mcp-server"))
     dokka(project(":gradle-plugin"))
