@@ -12,6 +12,14 @@ plugins {
 plugin("vanniktech.maven.publish")
 plugin("ktlint")
 
+// kotlinter also reads the generated sources (build/api-mastodon): when the generation runs in the same build, it must
+// run first, or Gradle fails on the undeclared dependency. mustRunAfter only orders: formatting does not regenerate.
+tasks.configureEach {
+    if (name.startsWith("lintKotlin") || name.startsWith("formatKotlin")) {
+        mustRunAfter(tasks.named { it == "generateMastodon" })
+    }
+}
+
 kotlin {
     jvm {
         compilerOptions {
