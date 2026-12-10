@@ -106,7 +106,7 @@ Returns a sealed `SendResult` (`Success`, `PostFailure`, `UploadFailure`, `Media
 
 `sendMedia` waits for asynchronous media processing: when `POST /api/v2/media` returns an attachment with `url == null`, it polls `GET /api/v1/media/{id}` (`MediaClient` from `:sdk:api`) every `mediaPollInterval` (default 1s) until 200, within `mediaProcessingTimeout` (default 60s) using `withTimeoutOrNull`. Any other response or timeout → `MediaProcessingFailure(mediaId, response?)` (`null` = timeout) and the status is not posted. Tests driving this use a `MockEngine` whose `dispatcher` is a `StandardTestDispatcher(testScheduler)` so delays and timeouts run in virtual time.
 
-`deleteStatus(id)` returns a sealed `DeleteResult` (`Success`, `Failure` with `errorMessage`, `Simulated`). `mediaContentType(fileName)` is the shared extension → MIME mapping used by the CLI, the Gradle plugin and the MCP server.
+`deleteStatus(id)` returns a sealed `DeleteResult` (`Success`, `Failure` with `errorMessage`, `Simulated`); `dismissNotification(id)` a sealed `DismissResult` (same shape, `Success(id)`). `mediaContentType(fileName)` is the shared extension → MIME mapping used by the CLI, the Gradle plugin and the MCP server.
 
 ### `sdk/read`
 
@@ -115,6 +115,12 @@ Provides `ReadSdk` (built from `SdkConfiguration` or `ClientConfiguration`):
 - `search(query, type: SearchType?, limit)`
 
 Returns a sealed `ReadResult<T>` (`Success(value)`, `Failure(errorMessage)`). A 206 on the home timeline (feed being regenerated) is a `Failure`. Generated clients are declared with `api()` since their `Status` / `Notification` / `Search` types are part of the public API. Reads never honour `simulate`.
+- `notifications(filter: NotificationFilter, limit)` — `sinceId`, `maxId`, `types`, `excludeTypes` (the `notifications(limit)` overload is kept for binary compatibility); `notification(id)`; `verifyCredentials()` (`CredentialAccount`)
+
+Web Push is also in `sdk/read` (not a separate module: each published module costs ~20 Maven Central files per target):
+- `PushSdk` (commonMain) — `subscribe(endpoint, PushKeys, alerts, PushPolicy, standard = true)`, `subscription()`, `update(alerts, policy)`, `unsubscribe()`, all returning `ReadResult`. Always contacts the server (no `simulate`).
+- `PushNotification.parse(json)` (commonMain) — decrypted Mastodon payload (`notification_id` sent as a number, read as a string); the `access_token` of the payload is deliberately dropped.
+- jvmMain only, JDK crypto (no dependency; KMP has no common crypto): `WebPushKeys` (P-256 key pair + 16-byte auth secret, `generate()`, `of(privateKey, publicKeys)`, `toString()` hides the private key), `WebPushDecryptor` (RFC 8291 / RFC 8188 `aes128gcm`, multi-record, throws `WebPushException`; the legacy `aesgcm` draft is not supported), `VapidVerifier` (RFC 8292 ES256 JWT of `Authorization: vapid t=…, k=…` against the subscription `server_key`). Tests: RFC 8291 appendix A vector, and a test-side sender (`PushTestEncryptor.kt`).
 
 ### `cli`
 

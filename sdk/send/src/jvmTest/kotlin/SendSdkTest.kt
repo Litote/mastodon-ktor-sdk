@@ -817,6 +817,57 @@ class SendSdkTest {
         }
 
     @Test
+    fun `GIVEN notification WHEN dismissNotification THEN returns Success and sends POST request`() =
+        runTest {
+            val requests = mutableListOf<HttpRequestData>()
+            val sdk =
+                SendSdk(
+                    configWith { request ->
+                        requests += request
+                        respondJson("{}", HttpStatusCode.OK)
+                    },
+                )
+
+            val result = sdk.dismissNotification("42")
+
+            assertEquals(DismissResult.Success("42"), result)
+            assertEquals(HttpMethod.Post, requests.single().method)
+            assertEquals("/api/v1/notifications/42/dismiss", requests.single().url.encodedPath)
+        }
+
+    @Test
+    fun `GIVEN simulate=true WHEN dismissNotification THEN returns Simulated without calling server`() =
+        runTest {
+            val result = SendSdk(simulateConfig(), simulate = true).dismissNotification("42")
+
+            assertEquals(DismissResult.Simulated("42"), result)
+        }
+
+    @Test
+    fun `GIVEN blank id WHEN dismissNotification THEN throws IllegalArgumentException`() =
+        runTest {
+            assertFailsWith<IllegalArgumentException> { SendSdk(simulateConfig()).dismissNotification("") }
+        }
+
+    @Test
+    fun `GIVEN server errors WHEN dismissNotification THEN errorMessage contains server message or HTTP status`() =
+        runTest {
+            val cases =
+                listOf(
+                    Triple(HttpStatusCode.NotFound, """{"error": "Record not found"}""", "Record not found"),
+                    Triple(HttpStatusCode.UnprocessableEntity, """{"error": "Validation failed", "details": {}}""", "Validation failed"),
+                    Triple(HttpStatusCode.Gone, "", "HTTP 410"),
+                    Triple(HttpStatusCode.InternalServerError, "", "HTTP 500"),
+                )
+            cases.forEach { (status, body, expected) ->
+                val result = SendSdk(configWith { respondJson(body, status) }).dismissNotification("42")
+
+                assertIs<DismissResult.Failure>(result)
+                assertEquals("Failed to dismiss notification 42: $expected", result.errorMessage)
+            }
+        }
+
+    @Test
     fun `GIVEN file names WHEN mediaContentType THEN returns content type from extension`() {
         assertEquals(ContentType.Image.JPEG, mediaContentType("photo.JPG"))
         assertEquals(ContentType.Image.JPEG, mediaContentType("photo.jpeg"))
