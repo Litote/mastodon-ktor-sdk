@@ -1,20 +1,21 @@
 package org.litote.mastodon.ktor.sdk.read
 
+import dev.whyoleg.cryptography.algorithms.ECDSA
+import dev.whyoleg.cryptography.algorithms.SHA256
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.longOrNull
-import java.security.GeneralSecurityException
-import java.security.Signature
-import java.time.Duration
-import java.time.Instant
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Instant
 
 private const val JWT_PARTS = 3
 
 /** Longest validity RFC 8292 allows for a VAPID token. */
-private val MAX_VALIDITY: Duration = Duration.ofHours(24)
+private val MAX_VALIDITY = 24.hours
 
 /**
  * Checks that a Web Push request comes from the Mastodon server of a subscription (VAPID, RFC 8292).
@@ -26,13 +27,12 @@ private val MAX_VALIDITY: Duration = Duration.ofHours(24)
  * rejects requests before decrypting them, e.g. from an endpoint URL that leaked.
  *
  * @param serverKey VAPID public key of the server, base64url-encoded (`WebPushSubscription.serverKey`).
- * @throws IllegalArgumentException if [serverKey] is not a P-256 public key.
+ * @throws IllegalArgumentException if [serverKey] is not an uncompressed P-256 public key.
  */
 public class VapidVerifier(
     serverKey: String,
 ) {
-    private val serverKeyBytes = serverKey.decodeBase64Url()
-    private val publicKey = serverKeyBytes.toP256PublicKey()
+    private val serverKeyBytes = serverKey.decodeBase64Url().requireUncompressedP256Point()
 
     /**
      * Returns `true` if [authorization] is a valid VAPID authorization of the server for [audience].
@@ -41,10 +41,10 @@ public class VapidVerifier(
      * @param audience Origin of the push endpoint, e.g. `https://bot.example.com`.
      * @param now Current time, to check the expiry of the token.
      */
-    public fun verify(
+    public suspend fun verify(
         authorization: String?,
         audience: String,
-        now: Instant = Instant.now(),
+        now: Instant = Clock.System.now(),
     ): Boolean {
         val parameters = authorization?.vapidParameters() ?: return false
         val token = parameters["t"] ?: return false
@@ -53,22 +53,18 @@ public class VapidVerifier(
         val parts = token.split('.')
         return parts.size == JWT_PARTS &&
             parts[0].claims()?.string("alg") == "ES256" &&
-            signatureIsValid(parts) &&
-            parts[1].claims()?.let { it.string("aud") == audience.trimEnd('/') && it.notExpired(now) } == true
+            parts[1].claims()?.let { it.string("aud") == audience.trimEnd('/') && it.notExpired(now) } == true &&
+            signatureIsValid(parts)
     }
 
-    private fun signatureIsValid(parts: List<String>): Boolean =
-        try {
-            Signature.getInstance("SHA256withECDSAinP1363Format").run {
-                initVerify(publicKey)
-                update("${parts[0]}.${parts[1]}".encodeToByteArray())
-                verify(parts[2].decodeBase64Url())
-            }
-        } catch (_: GeneralSecurityException) {
-            false
-        } catch (_: IllegalArgumentException) {
-            false
-        }
+    // false for a key outside the curve, a signature that is not base64url or not 64 bytes long
+    private suspend fun signatureIsValid(parts: List<String>): Boolean =
+        catchingCryptoError {
+            serverKeyBytes
+                .toEcdsaPublicKey()
+                .signatureVerifier(SHA256, ECDSA.SignatureFormat.RAW)
+                .tryVerifySignature("${parts[0]}.${parts[1]}".encodeToByteArray(), parts[2].decodeBase64Url())
+        }.getOrDefault(false)
 }
 
 /** Parameters of `vapid t=…, k=…`, or `null` if it is another scheme. */
@@ -96,6 +92,6 @@ private fun String.claims(): JsonObject? =
 private fun JsonObject.string(name: String): String? = (this[name] as? JsonPrimitive)?.contentOrNull
 
 private fun JsonObject.notExpired(now: Instant): Boolean {
-    val expiry = (this["exp"] as? JsonPrimitive)?.longOrNull?.let { Instant.ofEpochSecond(it) } ?: return false
-    return expiry.isAfter(now) && !expiry.isAfter(now.plus(MAX_VALIDITY))
+    val expiry = (this["exp"] as? JsonPrimitive)?.longOrNull?.let { Instant.fromEpochSeconds(it) } ?: return false
+    return expiry > now && expiry <= now + MAX_VALIDITY
 }

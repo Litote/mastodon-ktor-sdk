@@ -32,7 +32,7 @@ import org.litote.mastodon.ktor.sdk.configuration.toClientConfiguration
 /**
  * Public keys of a Web Push subscription, given to the server so that it encrypts the push messages for their owner.
  *
- * On the JVM, `WebPushKeys.generate()` creates the key pair and `WebPushKeys.publicKeys` returns this object.
+ * `WebPushKeys.generate()` creates the key pair and `WebPushKeys.publicKeys` returns this object.
  *
  * @property p256dh Base64url-encoded public key of an ECDH key pair on the P-256 curve (uncompressed point).
  * @property auth Base64url-encoded authentication secret of 16 random bytes.
@@ -64,7 +64,7 @@ public enum class PushPolicy(
  * HTTP request to an endpoint for each notification, instead of being polled.
  *
  * A token has at most one subscription: subscribing again replaces it. The token needs the `push` scope.
- * Decrypting the push messages is done on the JVM by `WebPushDecryptor`.
+ * Decrypting the push messages is done by `WebPushDecryptor`.
  *
  * ```kotlin
  * val keys = WebPushKeys.generate() // keep them: they decrypt the messages

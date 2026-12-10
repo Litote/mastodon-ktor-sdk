@@ -166,7 +166,9 @@ when (val result = sdk.dismissNotification("109876")) {
 ### 8. Receive notifications with Web Push (`sdk:read`)
 
 Instead of polling, Mastodon can send an HTTP request to an endpoint of yours for each notification. The token needs
-the `push` scope, and has at most one subscription. Decryption is available on the JVM.
+the `push` scope, and has at most one subscription. Keys, decryption and VAPID check work on every target, with the
+cryptography of the platform ([cryptography-kotlin](https://github.com/whyoleg/cryptography-kotlin): JDK, WebCrypto,
+OpenSSL, CryptoKit); their functions are `suspend`.
 
 ```kotlin
 import org.litote.mastodon.ktor.sdk.read.PushSdk
