@@ -1,3 +1,80 @@
+public final class org/litote/mastodon/ktor/sdk/read/NotificationFilter {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Set;
+	public final fun component4 ()Ljava/util/Set;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;)Lorg/litote/mastodon/ktor/sdk/read/NotificationFilter;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/read/NotificationFilter;Ljava/lang/String;Ljava/lang/String;Ljava/util/Set;Ljava/util/Set;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/read/NotificationFilter;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getExcludeTypes ()Ljava/util/Set;
+	public final fun getMaxId ()Ljava/lang/String;
+	public final fun getSinceId ()Ljava/lang/String;
+	public final fun getTypes ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/PushKeys {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/read/PushKeys;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/read/PushKeys;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/read/PushKeys;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuth ()Ljava/lang/String;
+	public final fun getP256dh ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/PushNotification {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/read/PushNotification$Companion;
+	public fun <init> (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/read/PushNotification;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/read/PushNotification;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/read/PushNotification;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()Ljava/lang/String;
+	public final fun getNotificationId ()Ljava/lang/String;
+	public final fun getNotificationType ()Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
+	public final fun getPreferredLocale ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/PushNotification$Companion {
+	public final fun parse (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/read/PushNotification;
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/PushPolicy : java/lang/Enum {
+	public static final field ALL Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;
+	public static final field FOLLOWED Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;
+	public static final field FOLLOWER Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;
+	public static final field NONE Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;
+	public static fun values ()[Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/PushSdk {
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)V
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/configuration/SdkConfiguration;)V
+	public final fun subscribe (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/read/PushKeys;Ljava/util/Set;Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun subscribe$default (Lorg/litote/mastodon/ktor/sdk/read/PushSdk;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/read/PushKeys;Ljava/util/Set;Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun subscription (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun unsubscribe (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun update (Ljava/util/Set;Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun update$default (Lorg/litote/mastodon/ktor/sdk/read/PushSdk;Ljava/util/Set;Lorg/litote/mastodon/ktor/sdk/read/PushPolicy;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
 public abstract class org/litote/mastodon/ktor/sdk/read/ReadResult {
 }
 
@@ -28,10 +105,14 @@ public final class org/litote/mastodon/ktor/sdk/read/ReadSdk {
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/configuration/SdkConfiguration;)V
 	public final fun homeTimeline (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun homeTimeline$default (Lorg/litote/mastodon/ktor/sdk/read/ReadSdk;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun notification (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun notifications (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun notifications (Lorg/litote/mastodon/ktor/sdk/read/NotificationFilter;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun notifications$default (Lorg/litote/mastodon/ktor/sdk/read/ReadSdk;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun notifications$default (Lorg/litote/mastodon/ktor/sdk/read/ReadSdk;Lorg/litote/mastodon/ktor/sdk/read/NotificationFilter;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun search (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/read/SearchType;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun search$default (Lorg/litote/mastodon/ktor/sdk/read/ReadSdk;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/read/SearchType;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun verifyCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class org/litote/mastodon/ktor/sdk/read/ReadSdkKt {
@@ -46,5 +127,35 @@ public final class org/litote/mastodon/ktor/sdk/read/SearchType : java/lang/Enum
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/read/SearchType;
 	public static fun values ()[Lorg/litote/mastodon/ktor/sdk/read/SearchType;
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/VapidVerifier {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun verify (Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;)Z
+	public static synthetic fun verify$default (Lorg/litote/mastodon/ktor/sdk/read/VapidVerifier;Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;ILjava/lang/Object;)Z
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/WebPushDecryptor {
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys;)V
+	public final fun decrypt ([B)[B
+	public final fun decryptNotification ([B)Lorg/litote/mastodon/ktor/sdk/read/PushNotification;
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/WebPushException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/WebPushKeys {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys$Companion;
+	public final fun getPrivateKey ()Ljava/lang/String;
+	public final fun getPublicKeys ()Lorg/litote/mastodon/ktor/sdk/read/PushKeys;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/litote/mastodon/ktor/sdk/read/WebPushKeys$Companion {
+	public final fun generate (Ljava/security/SecureRandom;)Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys;
+	public static synthetic fun generate$default (Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys$Companion;Ljava/security/SecureRandom;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys;
+	public final fun of (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/read/PushKeys;)Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys;
 }
 

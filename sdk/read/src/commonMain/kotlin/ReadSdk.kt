@@ -1,7 +1,17 @@
 package org.litote.mastodon.ktor.sdk.read
 
+import org.litote.mastodon.ktor.sdk.api.client.AccountsClient
+import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountsVerifyCredentialsResponseFailure
+import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountsVerifyCredentialsResponseFailure401
+import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountsVerifyCredentialsResponseSuccess
+import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountsVerifyCredentialsResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.api.client.ClientConfiguration
 import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient
+import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.GetNotificationResponseFailure
+import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.GetNotificationResponseFailure401
+import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.GetNotificationResponseFailure410
+import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.GetNotificationResponseSuccess
+import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.GetNotificationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.GetNotificationsResponseFailure
 import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.GetNotificationsResponseFailure401
 import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.GetNotificationsResponseFailure410
@@ -20,8 +30,10 @@ import org.litote.mastodon.ktor.sdk.api.client.TimelinesClient.GetTimelineHomeRe
 import org.litote.mastodon.ktor.sdk.api.client.TimelinesClient.GetTimelineHomeResponseSuccess
 import org.litote.mastodon.ktor.sdk.api.client.TimelinesClient.GetTimelineHomeResponseSuccess200
 import org.litote.mastodon.ktor.sdk.api.client.TimelinesClient.GetTimelineHomeResponseUnknownFailure
+import org.litote.mastodon.ktor.sdk.api.model.CredentialAccount
 import org.litote.mastodon.ktor.sdk.api.model.Error
 import org.litote.mastodon.ktor.sdk.api.model.Notification
+import org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum
 import org.litote.mastodon.ktor.sdk.api.model.Search
 import org.litote.mastodon.ktor.sdk.api.model.Status
 import org.litote.mastodon.ktor.sdk.configuration.SdkConfiguration
@@ -43,6 +55,28 @@ public enum class SearchType(
     STATUSES("statuses"),
     HASHTAGS("hashtags"),
 }
+
+/**
+ * Filter of a [ReadSdk.notifications] call. Every property left `null` (or empty) does not filter.
+ *
+ * Polling the new notifications of a kind, e.g. the mentions received by a bot, is done with [sinceId] set to the
+ * most recent notification already handled:
+ *
+ * ```kotlin
+ * reader.notifications(NotificationFilter(sinceId = lastId, types = setOf(NotificationTypeEnum.MENTION)))
+ * ```
+ *
+ * @property sinceId Returns only notifications more recent than this notification ID.
+ * @property maxId Returns only notifications older than this notification ID.
+ * @property types Returns only notifications of these types.
+ * @property excludeTypes Leaves out notifications of these types.
+ */
+public data class NotificationFilter(
+    val sinceId: String? = null,
+    val maxId: String? = null,
+    val types: Set<NotificationTypeEnum> = emptySet(),
+    val excludeTypes: Set<NotificationTypeEnum> = emptySet(),
+)
 
 /**
  * Sealed result type returned by [ReadSdk] operations.
@@ -114,15 +148,67 @@ public class ReadSdk public constructor(
      * @param limit Number of notifications to return, between 1 and [MAX_READ_LIMIT].
      * @throws IllegalArgumentException if [limit] is out of range.
      */
-    public suspend fun notifications(limit: Int = DEFAULT_READ_LIMIT): ReadResult<List<Notification>> {
+    public suspend fun notifications(limit: Int = DEFAULT_READ_LIMIT): ReadResult<List<Notification>> =
+        notifications(NotificationFilter(), limit)
+
+    /**
+     * Returns the most recent notifications of the authenticated user that match [filter].
+     *
+     * @param filter Notifications to return (types, range of IDs).
+     * @param limit Number of notifications to return, between 1 and [MAX_READ_LIMIT].
+     * @throws IllegalArgumentException if [limit] is out of range.
+     */
+    public suspend fun notifications(
+        filter: NotificationFilter,
+        limit: Int = DEFAULT_READ_LIMIT,
+    ): ReadResult<List<Notification>> {
         requireLimit(limit)
         val prefix = "Failed to read notifications"
-        return when (val response = NotificationsClient(clientConfig).getNotifications(limit = limit.toLong())) {
+        val response =
+            NotificationsClient(clientConfig).getNotifications(
+                limit = limit.toLong(),
+                sinceId = filter.sinceId,
+                maxId = filter.maxId,
+                types = filter.types.takeIf { it.isNotEmpty() }?.toList(),
+                excludeTypes = filter.excludeTypes.takeIf { it.isNotEmpty() }?.toList(),
+            )
+        return when (response) {
             is GetNotificationsResponseSuccess -> ReadResult.Success(response.body)
             is GetNotificationsResponseFailure401 -> failure(prefix, response.body.describe())
             is GetNotificationsResponseFailure -> failure(prefix, response.body.error)
             is GetNotificationsResponseFailure410 -> failure(prefix, HTTP_GONE)
             is GetNotificationsResponseUnknownFailure -> failure(prefix, "HTTP ${response.statusCode}")
+        }
+    }
+
+    /**
+     * Returns a single notification of the authenticated user, e.g. the one a Web Push message refers to.
+     *
+     * @param id ID of the notification. Must not be blank.
+     * @throws IllegalArgumentException if [id] is blank.
+     */
+    public suspend fun notification(id: String): ReadResult<Notification> {
+        require(id.isNotBlank()) { "Notification id is required" }
+        val prefix = "Failed to read notification $id"
+        return when (val response = NotificationsClient(clientConfig).getNotification(id)) {
+            is GetNotificationResponseSuccess -> ReadResult.Success(response.body)
+            is GetNotificationResponseFailure401 -> failure(prefix, response.body.describe())
+            is GetNotificationResponseFailure -> failure(prefix, response.body.error)
+            is GetNotificationResponseFailure410 -> failure(prefix, HTTP_GONE)
+            is GetNotificationResponseUnknownFailure -> failure(prefix, "HTTP ${response.statusCode}")
+        }
+    }
+
+    /**
+     * Returns the account the token belongs to, e.g. to recognize its own mentions and statuses.
+     */
+    public suspend fun verifyCredentials(): ReadResult<CredentialAccount> {
+        val prefix = "Failed to verify credentials"
+        return when (val response = AccountsClient(clientConfig).getAccountsVerifyCredentials()) {
+            is GetAccountsVerifyCredentialsResponseSuccess -> ReadResult.Success(response.body)
+            is GetAccountsVerifyCredentialsResponseFailure401 -> failure(prefix, response.body.describe())
+            is GetAccountsVerifyCredentialsResponseFailure -> failure(prefix, HTTP_GONE)
+            is GetAccountsVerifyCredentialsResponseUnknownFailure -> failure(prefix, "HTTP ${response.statusCode}")
         }
     }
 
@@ -167,4 +253,4 @@ private fun failure(
     detail: String,
 ): ReadResult.Failure = ReadResult.Failure("$prefix: $detail")
 
-private fun Error.describe(): String = errorDescription?.let { "$error ($it)" } ?: error
+internal fun Error.describe(): String = errorDescription?.let { "$error ($it)" } ?: error

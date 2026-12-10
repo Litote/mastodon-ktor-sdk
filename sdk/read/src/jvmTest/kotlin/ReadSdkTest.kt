@@ -15,6 +15,9 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.litote.mastodon.ktor.sdk.api.client.ClientConfiguration
+import org.litote.mastodon.ktor.sdk.api.model.CredentialAccount
+import org.litote.mastodon.ktor.sdk.api.model.Notification
+import org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum
 import org.litote.mastodon.ktor.sdk.configuration.SdkConfiguration
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -70,6 +73,15 @@ class ReadSdkTest {
 
     private val notificationJson =
         """{"id": "n1", "type": "mention", "created_at": "2024-01-01T00:00:00Z", "account": $accountJson, "status": $statusJson}"""
+
+    private val credentialAccountJson =
+        accountJson.trimEnd().removeSuffix("}") +
+            """
+            ,
+              "role": {"id": "-99", "name": "", "color": "", "permissions": "0", "highlighted": false},
+              "source": {"fields": [], "follow_requests_count": 0, "note": "", "privacy": "public", "sensitive": false}
+            }
+            """.trimIndent()
 
     private val searchJson =
         """
@@ -142,6 +154,71 @@ class ReadSdkTest {
         }
 
     @Test
+    fun `GIVEN filter WHEN notifications THEN sends since_id and types`() =
+        runTest {
+            val filter =
+                NotificationFilter(
+                    sinceId = "n0",
+                    maxId = "n9",
+                    types = setOf(NotificationTypeEnum.MENTION),
+                    excludeTypes = setOf(NotificationTypeEnum.FOLLOW_REQUEST),
+                )
+
+            val result = sdkResponding("[$notificationJson]").notifications(filter, limit = 40)
+
+            assertIs<ReadResult.Success<*>>(result)
+            val parameters = requests.single().url.parameters
+            assertEquals("n0", parameters["since_id"])
+            assertEquals("n9", parameters["max_id"])
+            assertEquals(listOf("mention"), parameters.getAll("types[]") ?: parameters.getAll("types"))
+            assertEquals(
+                listOf("follow_request"),
+                parameters.getAll("exclude_types[]") ?: parameters.getAll("exclude_types"),
+            )
+            assertEquals("40", parameters["limit"])
+        }
+
+    @Test
+    fun `GIVEN empty filter WHEN notifications THEN no filter parameter is sent`() =
+        runTest {
+            sdkResponding("[]").notifications(NotificationFilter())
+
+            val names =
+                requests
+                    .single()
+                    .url.parameters
+                    .names()
+            assertEquals(setOf("limit", "include_filtered"), names)
+        }
+
+    @Test
+    fun `GIVEN notification WHEN notification THEN returns it`() =
+        runTest {
+            val result = sdkResponding(notificationJson).notification("n1")
+
+            val notification = assertIs<ReadResult.Success<*>>(result).value
+            assertEquals("n1", assertIs<Notification>(notification).id)
+            assertEquals(NotificationTypeEnum.MENTION, notification.type)
+            assertEquals("/api/v1/notifications/n1", requests.single().url.encodedPath)
+        }
+
+    @Test
+    fun `GIVEN blank id WHEN notification THEN throws IllegalArgumentException`() =
+        runTest {
+            assertFailsWith<IllegalArgumentException> { sdkResponding(notificationJson).notification(" ") }
+        }
+
+    @Test
+    fun `GIVEN credentials WHEN verifyCredentials THEN returns account`() =
+        runTest {
+            val result = sdkResponding(credentialAccountJson).verifyCredentials()
+
+            val account = assertIs<ReadResult.Success<*>>(result).value
+            assertEquals("test", assertIs<CredentialAccount>(account).acct)
+            assertEquals("/api/v1/accounts/verify_credentials", requests.single().url.encodedPath)
+        }
+
+    @Test
     fun `GIVEN search results WHEN search with type THEN returns results and sends query parameters`() =
         runTest {
             val result = sdkResponding(searchJson).search("kotlin", SearchType.HASHTAGS, limit = 10)
@@ -183,6 +260,8 @@ class ReadSdkTest {
                 assertEquals(ReadResult.Failure("Failed to read home timeline: $expected"), sdk.homeTimeline())
                 assertEquals(ReadResult.Failure("Failed to read notifications: $expected"), sdk.notifications())
                 assertEquals(ReadResult.Failure("Failed to search: $expected"), sdk.search("kotlin"))
+                assertEquals(ReadResult.Failure("Failed to read notification n1: $expected"), sdk.notification("n1"))
+                assertEquals(ReadResult.Failure("Failed to verify credentials: $expected"), sdk.verifyCredentials())
             }
         }
 
