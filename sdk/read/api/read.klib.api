@@ -120,6 +120,37 @@ final class org.litote.mastodon.ktor.sdk.read/ReadSdk { // org.litote.mastodon.k
     final suspend fun verifyCredentials(): org.litote.mastodon.ktor.sdk.read/ReadResult<org.litote.mastodon.ktor.sdk.api.model/CredentialAccount> // org.litote.mastodon.ktor.sdk.read/ReadSdk.verifyCredentials|verifyCredentials(){}[0]
 }
 
+final class org.litote.mastodon.ktor.sdk.read/VapidVerifier { // org.litote.mastodon.ktor.sdk.read/VapidVerifier|null[0]
+    constructor <init>(kotlin/String) // org.litote.mastodon.ktor.sdk.read/VapidVerifier.<init>|<init>(kotlin.String){}[0]
+
+    final suspend fun verify(kotlin/String?, kotlin/String, kotlin.time/Instant = ...): kotlin/Boolean // org.litote.mastodon.ktor.sdk.read/VapidVerifier.verify|verify(kotlin.String?;kotlin.String;kotlin.time.Instant){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.read/WebPushDecryptor { // org.litote.mastodon.ktor.sdk.read/WebPushDecryptor|null[0]
+    constructor <init>(org.litote.mastodon.ktor.sdk.read/WebPushKeys) // org.litote.mastodon.ktor.sdk.read/WebPushDecryptor.<init>|<init>(org.litote.mastodon.ktor.sdk.read.WebPushKeys){}[0]
+
+    final suspend fun decrypt(kotlin/ByteArray): kotlin/ByteArray // org.litote.mastodon.ktor.sdk.read/WebPushDecryptor.decrypt|decrypt(kotlin.ByteArray){}[0]
+    final suspend fun decryptNotification(kotlin/ByteArray): org.litote.mastodon.ktor.sdk.read/PushNotification // org.litote.mastodon.ktor.sdk.read/WebPushDecryptor.decryptNotification|decryptNotification(kotlin.ByteArray){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.read/WebPushException : kotlin/Exception { // org.litote.mastodon.ktor.sdk.read/WebPushException|null[0]
+    constructor <init>(kotlin/String, kotlin/Throwable? = ...) // org.litote.mastodon.ktor.sdk.read/WebPushException.<init>|<init>(kotlin.String;kotlin.Throwable?){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.read/WebPushKeys { // org.litote.mastodon.ktor.sdk.read/WebPushKeys|null[0]
+    final val privateKey // org.litote.mastodon.ktor.sdk.read/WebPushKeys.privateKey|{}privateKey[0]
+        final fun <get-privateKey>(): kotlin/String // org.litote.mastodon.ktor.sdk.read/WebPushKeys.privateKey.<get-privateKey>|<get-privateKey>(){}[0]
+    final val publicKeys // org.litote.mastodon.ktor.sdk.read/WebPushKeys.publicKeys|{}publicKeys[0]
+        final fun <get-publicKeys>(): org.litote.mastodon.ktor.sdk.read/PushKeys // org.litote.mastodon.ktor.sdk.read/WebPushKeys.publicKeys.<get-publicKeys>|<get-publicKeys>(){}[0]
+
+    final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.read/WebPushKeys.toString|toString(){}[0]
+
+    final object Companion { // org.litote.mastodon.ktor.sdk.read/WebPushKeys.Companion|null[0]
+        final suspend fun generate(): org.litote.mastodon.ktor.sdk.read/WebPushKeys // org.litote.mastodon.ktor.sdk.read/WebPushKeys.Companion.generate|generate(){}[0]
+        final suspend fun of(kotlin/String, org.litote.mastodon.ktor.sdk.read/PushKeys): org.litote.mastodon.ktor.sdk.read/WebPushKeys // org.litote.mastodon.ktor.sdk.read/WebPushKeys.Companion.of|of(kotlin.String;org.litote.mastodon.ktor.sdk.read.PushKeys){}[0]
+    }
+}
+
 sealed class <#A: out kotlin/Any?> org.litote.mastodon.ktor.sdk.read/ReadResult { // org.litote.mastodon.ktor.sdk.read/ReadResult|null[0]
     final class <#A1: out kotlin/Any?> Success : org.litote.mastodon.ktor.sdk.read/ReadResult<#A1> { // org.litote.mastodon.ktor.sdk.read/ReadResult.Success|null[0]
         constructor <init>(#A1) // org.litote.mastodon.ktor.sdk.read/ReadResult.Success.<init>|<init>(1:0){}[0]

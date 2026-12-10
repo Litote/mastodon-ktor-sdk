@@ -131,14 +131,14 @@ public final class org/litote/mastodon/ktor/sdk/read/SearchType : java/lang/Enum
 
 public final class org/litote/mastodon/ktor/sdk/read/VapidVerifier {
 	public fun <init> (Ljava/lang/String;)V
-	public final fun verify (Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;)Z
-	public static synthetic fun verify$default (Lorg/litote/mastodon/ktor/sdk/read/VapidVerifier;Ljava/lang/String;Ljava/lang/String;Ljava/time/Instant;ILjava/lang/Object;)Z
+	public final fun verify (Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun verify$default (Lorg/litote/mastodon/ktor/sdk/read/VapidVerifier;Ljava/lang/String;Ljava/lang/String;Lkotlin/time/Instant;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public final class org/litote/mastodon/ktor/sdk/read/WebPushDecryptor {
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys;)V
-	public final fun decrypt ([B)[B
-	public final fun decryptNotification ([B)Lorg/litote/mastodon/ktor/sdk/read/PushNotification;
+	public final fun decrypt ([BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun decryptNotification ([BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class org/litote/mastodon/ktor/sdk/read/WebPushException : java/lang/Exception {
@@ -154,8 +154,7 @@ public final class org/litote/mastodon/ktor/sdk/read/WebPushKeys {
 }
 
 public final class org/litote/mastodon/ktor/sdk/read/WebPushKeys$Companion {
-	public final fun generate (Ljava/security/SecureRandom;)Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys;
-	public static synthetic fun generate$default (Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys$Companion;Ljava/security/SecureRandom;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys;
-	public final fun of (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/read/PushKeys;)Lorg/litote/mastodon/ktor/sdk/read/WebPushKeys;
+	public final fun generate (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun of (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/read/PushKeys;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 

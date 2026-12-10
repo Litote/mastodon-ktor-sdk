@@ -1,9 +1,8 @@
 package org.litote.mastodon.ktor.sdk.read
 
-import java.security.KeyPairGenerator
-import java.security.SecureRandom
-import java.security.interfaces.ECPrivateKey
-import java.security.interfaces.ECPublicKey
+import dev.whyoleg.cryptography.algorithms.EC
+import dev.whyoleg.cryptography.algorithms.ECDH
+import dev.whyoleg.cryptography.random.CryptographyRandom
 
 private const val AUTH_SECRET_SIZE = 16
 
@@ -17,28 +16,31 @@ private const val AUTH_SECRET_SIZE = 16
  * @property publicKeys Public key and authentication secret, base64url-encoded, to give to [PushSdk.subscribe].
  */
 public class WebPushKeys private constructor(
-    internal val privateEcKey: ECPrivateKey,
-    internal val publicEcKey: ECPublicKey,
+    internal val privateEcKey: ECDH.PrivateKey,
+    private val rawPrivateKey: ByteArray,
+    internal val publicPoint: ByteArray,
     internal val authSecret: ByteArray,
 ) {
     public val publicKeys: PushKeys =
-        PushKeys(p256dh = publicEcKey.toUncompressedPoint().encodeBase64Url(), auth = authSecret.encodeBase64Url())
+        PushKeys(p256dh = publicPoint.encodeBase64Url(), auth = authSecret.encodeBase64Url())
 
     /** Private key, as the base64url-encoded raw P-256 scalar. Secret: never log it. */
     public val privateKey: String
-        get() = privateEcKey.toRawScalar().encodeBase64Url()
+        get() = rawPrivateKey.encodeBase64Url()
 
     /** Does not print the private key. */
     override fun toString(): String = "WebPushKeys(p256dh=${publicKeys.p256dh})"
 
     public companion object {
         /** Generates a new key pair and authentication secret. */
-        public fun generate(random: SecureRandom = SecureRandom()): WebPushKeys {
-            val generator = KeyPairGenerator.getInstance("EC")
-            generator.initialize(p256, random)
-            val pair = generator.generateKeyPair()
-            val auth = ByteArray(AUTH_SECRET_SIZE).also { random.nextBytes(it) }
-            return WebPushKeys(pair.private as ECPrivateKey, pair.public as ECPublicKey, auth)
+        public suspend fun generate(): WebPushKeys {
+            val pair = crypto.get(ECDH).keyPairGenerator(EC.Curve.P256).generateKey()
+            return WebPushKeys(
+                privateEcKey = pair.privateKey,
+                rawPrivateKey = pair.privateKey.encodeToByteArray(EC.PrivateKey.Format.RAW),
+                publicPoint = pair.publicKey.encodeToByteArray(EC.PublicKey.Format.RAW),
+                authSecret = CryptographyRandom.nextBytes(AUTH_SECRET_SIZE),
+            )
         }
 
         /**
@@ -46,17 +48,18 @@ public class WebPushKeys private constructor(
          *
          * @throws IllegalArgumentException if a key is not valid.
          */
-        public fun of(
+        public suspend fun of(
             privateKey: String,
             publicKeys: PushKeys,
         ): WebPushKeys {
             val auth = publicKeys.auth.decodeBase64Url()
             require(auth.size == AUTH_SECRET_SIZE) { "The authentication secret must have $AUTH_SECRET_SIZE bytes" }
-            return WebPushKeys(
-                privateKey.decodeBase64Url().toP256PrivateKey(),
-                publicKeys.p256dh.decodeBase64Url().toP256PublicKey(),
-                auth,
-            )
+            val publicPoint = publicKeys.p256dh.decodeBase64Url()
+            val publicEcKey = publicPoint.toEcdhPublicKey()
+            val rawPrivateKey = privateKey.decodeBase64Url()
+            val privateEcKey = rawPrivateKey.toEcdhPrivateKey()
+            privateEcKey.requireValidPublicKey(publicEcKey)
+            return WebPushKeys(privateEcKey, rawPrivateKey, publicPoint, auth)
         }
     }
 }
