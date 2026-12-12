@@ -1472,6 +1472,7 @@ public abstract interface class org/litote/mastodon/ktor/sdk/api/client/PushClie
 	public abstract fun deletePushSubscription (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getPushSubscription (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun putPushSubscription (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun putPushSubscription$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionRequest {
@@ -1816,6 +1817,10 @@ public final synthetic class org/litote/mastodon/ktor/sdk/api/client/PushClient$
 
 public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$CreatePushSubscriptionResponseUnknownFailure$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/PushClient$DefaultImpls {
+	public static synthetic fun putPushSubscription$default (Lorg/litote/mastodon/ktor/sdk/api/client/PushClient;Lorg/litote/mastodon/ktor/sdk/api/client/PushClient$PutPushSubscriptionRequest;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public abstract class org/litote/mastodon/ktor/sdk/api/client/PushClient$DeletePushSubscriptionResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
