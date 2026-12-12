@@ -48,7 +48,7 @@ public interface StatusesClient {
   /**
    * Edit a status
    */
-  public suspend fun updateStatus(request: UpdateStatusRequest, id: String): UpdateStatusResponse
+  public suspend fun updateStatus(request: UpdateStatusRequest? = null, id: String): UpdateStatusResponse
 
   /**
    * Delete a status
@@ -468,11 +468,13 @@ public class DefaultStatusesClient(
     }
   }
 
-  override suspend fun updateStatus(request: StatusesClient.UpdateStatusRequest, id: String): StatusesClient.UpdateStatusResponse {
+  override suspend fun updateStatus(request: StatusesClient.UpdateStatusRequest?, id: String): StatusesClient.UpdateStatusResponse {
     try {
       val response = configuration.client.put("api/v1/statuses/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> StatusesClient.UpdateStatusResponseSuccess(response.body<Status>(), response.headers)

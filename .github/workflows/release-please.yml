@@ -44,7 +44,7 @@ jobs:
           private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
 
   publish:
-    name: Publish ${{ needs.release-please.outputs.tag_name || inputs.tag }} (JVM / JS / Linux)
+    name: Publish ${{ needs.release-please.outputs.tag_name || inputs.tag }} (Maven Central, Linux / Windows binaries)
     runs-on: ubuntu-latest
     needs: release-please
     if: (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') && !inputs.docs_only
@@ -82,16 +82,13 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: ./gradlew sonar --no-configuration-cache
 
-      # Publishes JVM, JS, WASM, Linux, Windows, and KotlinMultiplatform metadata.
-      # Apple targets are excluded here and handled by the publish-macos job.
+      # Publishes every target, Apple included: the multiplatform modules are published as a Kotlin Archive (.kar)
+      # that holds all their targets but JVM, and Kotlin cross-compiles the Apple klibs on Linux.
       - uses: Litote/ci/.github/actions/maven-central-publish@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
         with:
           gradle-args: >
             publishAndReleaseToMavenCentral
             --max-workers=8
-            -x publishMacosArm64PublicationToMavenCentralRepository
-            -x publishIosArm64PublicationToMavenCentralRepository
-            -x publishIosSimulatorArm64PublicationToMavenCentralRepository
           maven-central-username: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           maven-central-password: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           signing-key: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
@@ -150,7 +147,7 @@ jobs:
             --clobber
 
   publish-macos:
-    name: Publish ${{ needs.release-please.outputs.tag_name || inputs.tag }} (Apple)
+    name: Build ${{ needs.release-please.outputs.tag_name || inputs.tag }} macOS binaries
     runs-on: macos-latest
     needs: [release-please, publish]
     if: (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') && !inputs.docs_only
@@ -175,31 +172,6 @@ jobs:
 
       - name: Warm up convention build
         run: ./gradlew :convention:assemble --no-configuration-cache
-
-      # Publishes only Apple targets (macOS, iOS) of the SDK modules.
-      # Generated clients under client/ are not published (Maven Central publishing limits).
-      # JVM / JS / WASM / Linux / Windows / KotlinMultiplatform metadata are handled by the publish job.
-      - uses: Litote/ci/.github/actions/maven-central-publish@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
-        with:
-          gradle-args: >
-            :sdk:api:publishAndReleaseToMavenCentral
-            :sdk:configuration:publishAndReleaseToMavenCentral
-            :sdk:send:publishAndReleaseToMavenCentral
-            :sdk:read:publishAndReleaseToMavenCentral
-            --no-configuration-cache
-            --max-workers=4
-            -x publishJvmPublicationToMavenCentralRepository
-            -x publishJsPublicationToMavenCentralRepository
-            -x publishWasmJsPublicationToMavenCentralRepository
-            -x publishLinuxX64PublicationToMavenCentralRepository
-            -x publishLinuxArm64PublicationToMavenCentralRepository
-            -x publishMingwX64PublicationToMavenCentralRepository
-            -x publishKotlinMultiplatformPublicationToMavenCentralRepository
-          maven-central-username: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
-          maven-central-password: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
-          signing-key: ${{ secrets.SIGNING_IN_MEMORY_KEY }}
-          signing-key-id: ${{ secrets.SIGNING_IN_MEMORY_KEY_ID }}
-          signing-key-password: ${{ secrets.SIGNING_IN_MEMORY_KEY_PASSWORD }}
 
       - name: Build CLI & MCP Server native binaries (macOS ARM64)
         run: ./gradlew :cli:linkReleaseExecutableMacosArm64 :mcp-server:linkReleaseExecutableMacosArm64

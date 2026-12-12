@@ -27,7 +27,7 @@ public interface ScheduledStatusesApiV1ScheduledStatusesIdPutClient {
   /**
    * Update a scheduled status's publishing date
    */
-  public suspend fun updateScheduledStatus(request: UpdateScheduledStatusRequest, id: String): UpdateScheduledStatusResponse
+  public suspend fun updateScheduledStatus(request: UpdateScheduledStatusRequest? = null, id: String): UpdateScheduledStatusResponse
 
   @Serializable
   public data class UpdateScheduledStatusRequest(
@@ -98,11 +98,13 @@ public fun ScheduledStatusesApiV1ScheduledStatusesIdPutClient(configuration: Cli
 public class DefaultScheduledStatusesApiV1ScheduledStatusesIdPutClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : ScheduledStatusesApiV1ScheduledStatusesIdPutClient {
-  override suspend fun updateScheduledStatus(request: ScheduledStatusesApiV1ScheduledStatusesIdPutClient.UpdateScheduledStatusRequest, id: String): ScheduledStatusesApiV1ScheduledStatusesIdPutClient.UpdateScheduledStatusResponse {
+  override suspend fun updateScheduledStatus(request: ScheduledStatusesApiV1ScheduledStatusesIdPutClient.UpdateScheduledStatusRequest?, id: String): ScheduledStatusesApiV1ScheduledStatusesIdPutClient.UpdateScheduledStatusResponse {
     try {
       val response = configuration.client.put("api/v1/scheduled_statuses/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> ScheduledStatusesApiV1ScheduledStatusesIdPutClient.UpdateScheduledStatusResponseSuccess(response.body<ScheduledStatus>(), response.headers)

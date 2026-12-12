@@ -44,7 +44,7 @@ internal class SendTextCommand : CoreSuspendingCliktCommand(name = "send-text") 
             }
 
             is SendResult.Success -> {
-                Unit
+                // nothing to print: the status was posted
             }
 
             is SendResult.PostFailure -> {

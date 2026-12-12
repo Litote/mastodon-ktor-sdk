@@ -140,9 +140,16 @@ published per month and per organization. To stay within them:
   with `server.json`: the release sets its version, and publishes it once the GitHub release is published. The
   `MCP_PRIVATE_KEY` secret proves the ownership of `org.litote/*` (DNS record on `litote.org`);
 - only `md5`/`sha1` checksums are published, and none for `.asc` signatures (`gradle.properties`);
-- `iosX64`, tvOS and watchOS targets are not built (`kotlin-convention`).
+- `iosX64`, tvOS and watchOS targets are not built (`kotlin-convention`);
+- the multiplatform modules use the Kotlin 2.5 publication format (`kotlin.publicationFormat=KOTLIN_ARCHIVE` in
+  `gradle.properties`, experimental): their platform artifacts, except JVM, are published as a single Kotlin Archive
+  (`.kar`, XZ-compressed) that holds every target. Kotlin refuses to build it on a host that cannot compile all of
+  them; as the modules have no cinterop, it cross-compiles the Apple klibs on Linux, so the release publishes every
+  module from the Linux job (the macOS job only builds the macOS binaries). Adding a cinterop would make the archive
+  require a macOS host. Check the content with `./gradlew :sdk:send:packKotlinArchive` (`sdk/send/build/kar/`).
 
-Each new published module or Kotlin target adds about 20 files per publication — check the impact before adding one.
+Each new published module adds files to every release — check the impact before adding one. A Kotlin target of a
+multiplatform module only grows its `.kar`, except a JVM or Android target, which adds its own publication.
 
 ## API documentation (KDoc)
 

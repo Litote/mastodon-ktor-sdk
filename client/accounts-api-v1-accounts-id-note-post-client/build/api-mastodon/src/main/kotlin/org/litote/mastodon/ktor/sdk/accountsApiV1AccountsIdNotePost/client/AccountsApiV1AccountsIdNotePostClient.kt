@@ -26,7 +26,7 @@ public interface AccountsApiV1AccountsIdNotePostClient {
   /**
    * Set private note on profile
    */
-  public suspend fun postAccountNote(request: PostAccountNoteRequest, id: String): PostAccountNoteResponse
+  public suspend fun postAccountNote(request: PostAccountNoteRequest? = null, id: String): PostAccountNoteResponse
 
   @Serializable
   public data class PostAccountNoteRequest(
@@ -96,11 +96,13 @@ public fun AccountsApiV1AccountsIdNotePostClient(configuration: ClientConfigurat
 public class DefaultAccountsApiV1AccountsIdNotePostClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : AccountsApiV1AccountsIdNotePostClient {
-  override suspend fun postAccountNote(request: AccountsApiV1AccountsIdNotePostClient.PostAccountNoteRequest, id: String): AccountsApiV1AccountsIdNotePostClient.PostAccountNoteResponse {
+  override suspend fun postAccountNote(request: AccountsApiV1AccountsIdNotePostClient.PostAccountNoteRequest?, id: String): AccountsApiV1AccountsIdNotePostClient.PostAccountNoteResponse {
     try {
       val response = configuration.client.post("api/v1/accounts/{id}/note".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> AccountsApiV1AccountsIdNotePostClient.PostAccountNoteResponseSuccess(response.body<Relationship>(), response.headers)

@@ -71,7 +71,12 @@ Maven Central limits files / size / releases per month and per organization. Hen
 - Users generate other operations themselves from the `openapi` artifact (`ADVANCED_USAGE.md` procedure, `samples/custom-client`).
   oneOf request/response models of filtered-out operations are not generated, so `allowedPaths` lists only the operations the SDKs call.
 - Only md5/sha1 checksums, none for `.asc` (`gradle.properties`). No `iosX64` / tvOS / watchOS targets.
-- Release/snapshot workflows publish explicit module lists (Apple job: `:sdk:*` only).
+- Kotlin 2.5 publication format (`kotlin.publicationFormat=KOTLIN_ARCHIVE` in `gradle.properties`): the platform artifacts
+  of the multiplatform modules, except JVM, are one `.kar` that holds every target (task `packKotlinArchive`). Kotlin
+  fails to build it on a host that cannot compile them all; without cinterop it cross-compiles the Apple klibs on Linux,
+  so the Linux `publish` job of `release-please.yml` publishes everything (one deployment) and `publish-macos` only builds
+  the macOS binaries. A cinterop in a published module would require publishing from macOS.
+- The snapshot workflow publishes an explicit module list.
 
 ## HTTP engine
 

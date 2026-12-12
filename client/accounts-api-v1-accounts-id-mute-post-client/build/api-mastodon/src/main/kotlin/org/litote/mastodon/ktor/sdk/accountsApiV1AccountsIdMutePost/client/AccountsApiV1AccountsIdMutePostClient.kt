@@ -28,7 +28,7 @@ public interface AccountsApiV1AccountsIdMutePostClient {
   /**
    * Mute account
    */
-  public suspend fun postAccountMute(request: PostAccountMuteRequest, id: String): PostAccountMuteResponse
+  public suspend fun postAccountMute(request: PostAccountMuteRequest? = null, id: String): PostAccountMuteResponse
 
   @Serializable
   public data class PostAccountMuteRequest(
@@ -99,11 +99,13 @@ public fun AccountsApiV1AccountsIdMutePostClient(configuration: ClientConfigurat
 public class DefaultAccountsApiV1AccountsIdMutePostClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : AccountsApiV1AccountsIdMutePostClient {
-  override suspend fun postAccountMute(request: AccountsApiV1AccountsIdMutePostClient.PostAccountMuteRequest, id: String): AccountsApiV1AccountsIdMutePostClient.PostAccountMuteResponse {
+  override suspend fun postAccountMute(request: AccountsApiV1AccountsIdMutePostClient.PostAccountMuteRequest?, id: String): AccountsApiV1AccountsIdMutePostClient.PostAccountMuteResponse {
     try {
       val response = configuration.client.post("api/v1/accounts/{id}/mute".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> AccountsApiV1AccountsIdMutePostClient.PostAccountMuteResponseSuccess(response.body<Relationship>(), response.headers)
