@@ -30,7 +30,7 @@ public interface AccountsApiV1AccountsUpdateCredentialsPatchClient {
   /**
    * Update account credentials
    */
-  public suspend fun patchAccountsUpdateCredentials(request: PatchAccountsUpdateCredentialsRequest): PatchAccountsUpdateCredentialsResponse
+  public suspend fun patchAccountsUpdateCredentials(request: PatchAccountsUpdateCredentialsRequest? = null): PatchAccountsUpdateCredentialsResponse
 
   @Serializable
   public data class PatchAccountsUpdateCredentialsRequest(
@@ -124,11 +124,13 @@ public fun AccountsApiV1AccountsUpdateCredentialsPatchClient(configuration: Clie
 public class DefaultAccountsApiV1AccountsUpdateCredentialsPatchClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : AccountsApiV1AccountsUpdateCredentialsPatchClient {
-  override suspend fun patchAccountsUpdateCredentials(request: AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsRequest): AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsResponse {
+  override suspend fun patchAccountsUpdateCredentials(request: AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsRequest?): AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsResponse {
     try {
       val response = configuration.client.patch("api/v1/accounts/update_credentials") {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsResponseSuccess(response.body<CredentialAccount>(), response.headers)

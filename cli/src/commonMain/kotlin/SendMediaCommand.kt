@@ -74,7 +74,7 @@ internal class SendMediaCommand : CoreSuspendingCliktCommand(name = "send-media"
             }
 
             is SendResult.Success -> {
-                Unit
+                // nothing to print: the status was posted
             }
 
             is SendResult.PostFailure -> {

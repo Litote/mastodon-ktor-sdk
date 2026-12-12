@@ -29,7 +29,7 @@ public interface MediaApiV1MediaIdPutClient {
   /**
    * Update media attachment
    */
-  public suspend fun updateMedia(form: UpdateMediaForm, id: String): UpdateMediaResponse
+  public suspend fun updateMedia(form: UpdateMediaForm? = null, id: String): UpdateMediaResponse
 
   public data class UpdateMediaForm(
     public val description: String? = null,
@@ -106,23 +106,25 @@ public fun MediaApiV1MediaIdPutClient(configuration: ClientConfiguration = defau
 public class DefaultMediaApiV1MediaIdPutClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : MediaApiV1MediaIdPutClient {
-  override suspend fun updateMedia(form: MediaApiV1MediaIdPutClient.UpdateMediaForm, id: String): MediaApiV1MediaIdPutClient.UpdateMediaResponse {
+  override suspend fun updateMedia(form: MediaApiV1MediaIdPutClient.UpdateMediaForm?, id: String): MediaApiV1MediaIdPutClient.UpdateMediaResponse {
     try {
       val response = configuration.client.put("api/v1/media/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(MultiPartFormDataContent(formData {
-        form.description?.let { value ->
-          append("description", value)
+        if (form != null) {
+          setBody(MultiPartFormDataContent(formData {
+          form.description?.let { value ->
+            append("description", value)
+          }
+          form.focus?.let { value ->
+            append("focus", value)
+          }
+          form.thumbnail?.let { value ->
+            append("thumbnail", value.bytes, Headers.build {
+              append(HttpHeaders.ContentType, value.contentType.toString())
+              append(HttpHeaders.ContentDisposition, "form-data; name=\"thumbnail\"; filename=\"" + value.filename.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
+            })
+          }
+          }))
         }
-        form.focus?.let { value ->
-          append("focus", value)
-        }
-        form.thumbnail?.let { value ->
-          append("thumbnail", value.bytes, Headers.build {
-            append(HttpHeaders.ContentType, value.contentType.toString())
-            append(HttpHeaders.ContentDisposition, "form-data; name=\"thumbnail\"; filename=\"" + value.filename.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
-          })
-        }
-        }))
       }
       return when (response.status.value) {
         200 -> MediaApiV1MediaIdPutClient.UpdateMediaResponseSuccess(response.body<MediaAttachment>(), response.headers)

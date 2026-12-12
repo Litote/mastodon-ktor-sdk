@@ -32,7 +32,7 @@ public interface FiltersApiV2FiltersIdPutClient {
   /**
    * Update a filter
    */
-  public suspend fun updateFilterV2(request: UpdateFilterV2Request, id: String): UpdateFilterV2Response
+  public suspend fun updateFilterV2(request: UpdateFilterV2Request? = null, id: String): UpdateFilterV2Response
 
   @Serializable
   public data class UpdateFilterV2Request(
@@ -117,11 +117,13 @@ public fun FiltersApiV2FiltersIdPutClient(configuration: ClientConfiguration = d
 public class DefaultFiltersApiV2FiltersIdPutClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : FiltersApiV2FiltersIdPutClient {
-  override suspend fun updateFilterV2(request: FiltersApiV2FiltersIdPutClient.UpdateFilterV2Request, id: String): FiltersApiV2FiltersIdPutClient.UpdateFilterV2Response {
+  override suspend fun updateFilterV2(request: FiltersApiV2FiltersIdPutClient.UpdateFilterV2Request?, id: String): FiltersApiV2FiltersIdPutClient.UpdateFilterV2Response {
     try {
       val response = configuration.client.put("api/v2/filters/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> FiltersApiV2FiltersIdPutClient.UpdateFilterV2ResponseSuccess(response.body<Filter>(), response.headers)

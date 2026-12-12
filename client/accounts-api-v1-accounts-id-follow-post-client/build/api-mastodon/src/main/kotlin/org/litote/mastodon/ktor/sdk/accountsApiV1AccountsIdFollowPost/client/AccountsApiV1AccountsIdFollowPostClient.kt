@@ -28,7 +28,7 @@ public interface AccountsApiV1AccountsIdFollowPostClient {
   /**
    * Follow account
    */
-  public suspend fun postAccountFollow(request: PostAccountFollowRequest, id: String): PostAccountFollowResponse
+  public suspend fun postAccountFollow(request: PostAccountFollowRequest? = null, id: String): PostAccountFollowResponse
 
   @Serializable
   public data class PostAccountFollowRequest(
@@ -100,11 +100,13 @@ public fun AccountsApiV1AccountsIdFollowPostClient(configuration: ClientConfigur
 public class DefaultAccountsApiV1AccountsIdFollowPostClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : AccountsApiV1AccountsIdFollowPostClient {
-  override suspend fun postAccountFollow(request: AccountsApiV1AccountsIdFollowPostClient.PostAccountFollowRequest, id: String): AccountsApiV1AccountsIdFollowPostClient.PostAccountFollowResponse {
+  override suspend fun postAccountFollow(request: AccountsApiV1AccountsIdFollowPostClient.PostAccountFollowRequest?, id: String): AccountsApiV1AccountsIdFollowPostClient.PostAccountFollowResponse {
     try {
       val response = configuration.client.post("api/v1/accounts/{id}/follow".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> AccountsApiV1AccountsIdFollowPostClient.PostAccountFollowResponseSuccess(response.body<Relationship>(), response.headers)

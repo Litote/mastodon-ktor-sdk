@@ -28,7 +28,7 @@ public interface StatusesApiV1StatusesIdInteractionPolicyPutClient {
   /**
    * Edit a status' interaction policies
    */
-  public suspend fun updateStatusInteractionPolicy(request: UpdateStatusInteractionPolicyRequest, id: String): UpdateStatusInteractionPolicyResponse
+  public suspend fun updateStatusInteractionPolicy(request: UpdateStatusInteractionPolicyRequest? = null, id: String): UpdateStatusInteractionPolicyResponse
 
   @Serializable
   public data class UpdateStatusInteractionPolicyRequest(
@@ -107,11 +107,13 @@ public fun StatusesApiV1StatusesIdInteractionPolicyPutClient(configuration: Clie
 public class DefaultStatusesApiV1StatusesIdInteractionPolicyPutClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : StatusesApiV1StatusesIdInteractionPolicyPutClient {
-  override suspend fun updateStatusInteractionPolicy(request: StatusesApiV1StatusesIdInteractionPolicyPutClient.UpdateStatusInteractionPolicyRequest, id: String): StatusesApiV1StatusesIdInteractionPolicyPutClient.UpdateStatusInteractionPolicyResponse {
+  override suspend fun updateStatusInteractionPolicy(request: StatusesApiV1StatusesIdInteractionPolicyPutClient.UpdateStatusInteractionPolicyRequest?, id: String): StatusesApiV1StatusesIdInteractionPolicyPutClient.UpdateStatusInteractionPolicyResponse {
     try {
       val response = configuration.client.put("api/v1/statuses/{id}/interaction_policy".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> StatusesApiV1StatusesIdInteractionPolicyPutClient.UpdateStatusInteractionPolicyResponseSuccess(response.body<Status>(), response.headers)

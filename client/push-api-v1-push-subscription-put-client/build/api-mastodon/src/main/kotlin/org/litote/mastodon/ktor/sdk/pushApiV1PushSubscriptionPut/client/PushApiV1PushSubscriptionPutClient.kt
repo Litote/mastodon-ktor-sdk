@@ -28,7 +28,7 @@ public interface PushApiV1PushSubscriptionPutClient {
   /**
    * Change types of notifications
    */
-  public suspend fun putPushSubscription(request: PutPushSubscriptionRequest): PutPushSubscriptionResponse
+  public suspend fun putPushSubscription(request: PutPushSubscriptionRequest? = null): PutPushSubscriptionResponse
 
   @Serializable
   public data class PutPushSubscriptionRequest(
@@ -129,11 +129,13 @@ public fun PushApiV1PushSubscriptionPutClient(configuration: ClientConfiguration
 public class DefaultPushApiV1PushSubscriptionPutClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : PushApiV1PushSubscriptionPutClient {
-  override suspend fun putPushSubscription(request: PushApiV1PushSubscriptionPutClient.PutPushSubscriptionRequest): PushApiV1PushSubscriptionPutClient.PutPushSubscriptionResponse {
+  override suspend fun putPushSubscription(request: PushApiV1PushSubscriptionPutClient.PutPushSubscriptionRequest?): PushApiV1PushSubscriptionPutClient.PutPushSubscriptionResponse {
     try {
       val response = configuration.client.put("api/v1/push/subscription") {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> PushApiV1PushSubscriptionPutClient.PutPushSubscriptionResponseSuccess(response.body<WebPushSubscription>(), response.headers)

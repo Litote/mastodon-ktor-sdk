@@ -28,7 +28,7 @@ public interface StatusesApiV1StatusesIdReblogPostClient {
   /**
    * Boost a status
    */
-  public suspend fun postStatusReblog(request: PostStatusReblogRequest, id: String): PostStatusReblogResponse
+  public suspend fun postStatusReblog(request: PostStatusReblogRequest? = null, id: String): PostStatusReblogResponse
 
   @Serializable
   public data class PostStatusReblogRequest(
@@ -106,11 +106,13 @@ public fun StatusesApiV1StatusesIdReblogPostClient(configuration: ClientConfigur
 public class DefaultStatusesApiV1StatusesIdReblogPostClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : StatusesApiV1StatusesIdReblogPostClient {
-  override suspend fun postStatusReblog(request: StatusesApiV1StatusesIdReblogPostClient.PostStatusReblogRequest, id: String): StatusesApiV1StatusesIdReblogPostClient.PostStatusReblogResponse {
+  override suspend fun postStatusReblog(request: StatusesApiV1StatusesIdReblogPostClient.PostStatusReblogRequest?, id: String): StatusesApiV1StatusesIdReblogPostClient.PostStatusReblogResponse {
     try {
       val response = configuration.client.post("api/v1/statuses/{id}/reblog".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> StatusesApiV1StatusesIdReblogPostClient.PostStatusReblogResponseSuccess(response.body<Status>(), response.headers)

@@ -35,7 +35,7 @@ private class PosixStdinSource : RawSource {
             -1L
         } else {
             sink.write(bytes, 0, bytesRead.toInt())
-            bytesRead.toLong()
+            bytesRead
         }
     }
 

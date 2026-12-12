@@ -27,7 +27,7 @@ public interface StatusesApiV1StatusesIdTranslatePostClient {
   /**
    * Translate a status
    */
-  public suspend fun postStatusTranslate(request: PostStatusTranslateRequest, id: String): PostStatusTranslateResponse
+  public suspend fun postStatusTranslate(request: PostStatusTranslateRequest? = null, id: String): PostStatusTranslateResponse
 
   @Serializable
   public data class PostStatusTranslateRequest(
@@ -105,11 +105,13 @@ public fun StatusesApiV1StatusesIdTranslatePostClient(configuration: ClientConfi
 public class DefaultStatusesApiV1StatusesIdTranslatePostClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : StatusesApiV1StatusesIdTranslatePostClient {
-  override suspend fun postStatusTranslate(request: StatusesApiV1StatusesIdTranslatePostClient.PostStatusTranslateRequest, id: String): StatusesApiV1StatusesIdTranslatePostClient.PostStatusTranslateResponse {
+  override suspend fun postStatusTranslate(request: StatusesApiV1StatusesIdTranslatePostClient.PostStatusTranslateRequest?, id: String): StatusesApiV1StatusesIdTranslatePostClient.PostStatusTranslateResponse {
     try {
       val response = configuration.client.post("api/v1/statuses/{id}/translate".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> StatusesApiV1StatusesIdTranslatePostClient.PostStatusTranslateResponseSuccess(response.body<Translation>(), response.headers)

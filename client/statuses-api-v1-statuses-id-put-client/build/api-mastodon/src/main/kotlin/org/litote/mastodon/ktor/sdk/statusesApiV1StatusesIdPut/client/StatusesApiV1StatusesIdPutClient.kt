@@ -30,7 +30,7 @@ public interface StatusesApiV1StatusesIdPutClient {
   /**
    * Edit a status
    */
-  public suspend fun updateStatus(request: UpdateStatusRequest, id: String): UpdateStatusResponse
+  public suspend fun updateStatus(request: UpdateStatusRequest? = null, id: String): UpdateStatusResponse
 
   @Serializable
   public data class UpdateStatusRequest(
@@ -121,11 +121,13 @@ public fun StatusesApiV1StatusesIdPutClient(configuration: ClientConfiguration =
 public class DefaultStatusesApiV1StatusesIdPutClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : StatusesApiV1StatusesIdPutClient {
-  override suspend fun updateStatus(request: StatusesApiV1StatusesIdPutClient.UpdateStatusRequest, id: String): StatusesApiV1StatusesIdPutClient.UpdateStatusResponse {
+  override suspend fun updateStatus(request: StatusesApiV1StatusesIdPutClient.UpdateStatusRequest?, id: String): StatusesApiV1StatusesIdPutClient.UpdateStatusResponse {
     try {
       val response = configuration.client.put("api/v1/statuses/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
-        setBody(request)
-        contentType(ContentType.Application.Json)
+        if (request != null) {
+          setBody(request)
+          contentType(ContentType.Application.Json)
+        }
       }
       return when (response.status.value) {
         200 -> StatusesApiV1StatusesIdPutClient.UpdateStatusResponseSuccess(response.body<Status>(), response.headers)
