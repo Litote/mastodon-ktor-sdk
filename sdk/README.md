@@ -11,6 +11,7 @@ Both `sendText` and `sendMedia` are suspend functions — call them from a corou
 | `sdk:configuration` | `SdkConfiguration` — shared auth/server config |
 | `sdk:send` | `SendSdk` — post text and media statuses, delete statuses |
 | `sdk:read` | `ReadSdk` — read the home timeline and notifications, search |
+| `sdk:push` | `PushSdk` — Web Push subscription; decryption and VAPID check of the push messages |
 
 ## Setup
 
@@ -19,6 +20,7 @@ Both `sendText` and `sendMedia` are suspend functions — call them from a corou
 dependencies {
     implementation("org.litote.mastodon.ktor.sdk:send:<version>")
     implementation("org.litote.mastodon.ktor.sdk:read:<version>") // optional, for ReadSdk
+    implementation("org.litote.mastodon.ktor.sdk:push:<version>") // optional, for Web Push (includes read)
 }
 ```
 
@@ -141,3 +143,56 @@ reader.search("kotlin", type = SearchType.HASHTAGS)
 ```
 
 Read operations always contact the server, even when `simulate` is `true`.
+
+To poll new notifications of some types, e.g. the mentions received by a bot, filter them:
+
+```kotlin
+import org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum
+import org.litote.mastodon.ktor.sdk.read.NotificationFilter
+
+reader.notifications(NotificationFilter(sinceId = lastHandledId, types = setOf(NotificationTypeEnum.MENTION)))
+reader.notification("109876")   // a single notification
+reader.verifyCredentials()       // the account of the token
+```
+
+### 7. Dismiss a notification
+
+```kotlin
+when (val result = sdk.dismissNotification("109876")) {
+    is DismissResult.Success -> println("Dismissed ${result.id}")
+    is DismissResult.Failure -> println(result.errorMessage)
+    is DismissResult.Simulated -> println("Would dismiss ${result.id}")
+}
+```
+
+### 8. Receive notifications with Web Push (`sdk:push`)
+
+Instead of polling, Mastodon can send an HTTP request to an endpoint of yours for each notification. The token needs
+the `push` scope, and has at most one subscription. Keys, decryption and VAPID check work on every target, with the
+cryptography of the platform ([cryptography-kotlin](https://github.com/whyoleg/cryptography-kotlin): JDK, WebCrypto,
+OpenSSL, CryptoKit); their functions are `suspend`.
+
+```kotlin
+import org.litote.mastodon.ktor.sdk.push.PushSdk
+import org.litote.mastodon.ktor.sdk.push.VapidVerifier
+import org.litote.mastodon.ktor.sdk.push.WebPushDecryptor
+import org.litote.mastodon.ktor.sdk.push.WebPushKeys
+
+// once: generate the keys, keep them in a secret store (keys.privateKey and keys.publicKeys), and subscribe
+val keys = WebPushKeys.generate()
+val subscription = PushSdk(config).subscribe(
+    endpoint = "https://bot.example.com/push",
+    keys = keys.publicKeys,
+    alerts = setOf(NotificationTypeEnum.MENTION),
+) // ReadResult.Success: keep subscription.serverKey to check the requests
+
+// for each POST received on the endpoint (Content-Encoding: aes128gcm)
+if (VapidVerifier(serverKey).verify(authorizationHeader, audience = "https://bot.example.com")) {
+    val push = WebPushDecryptor(WebPushKeys.of(privateKey, publicKeys)).decryptNotification(requestBody)
+    val notification = reader.notification(push.notificationId) // the status and its account
+}
+```
+
+`subscribe` uses the standard encryption (RFC 8291, `standard = true`), available from Mastodon 4.4:
+`WebPushDecryptor` does not decrypt the legacy `aesgcm` draft. Answer the push request quickly (e.g. `201`) and do the
+work afterwards: the server does not wait long and retries.

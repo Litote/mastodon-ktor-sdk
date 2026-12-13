@@ -30,6 +30,7 @@ final class org.litote.mastodon.ktor.sdk.send/SendSdk { // org.litote.mastodon.k
     constructor <init>(org.litote.mastodon.ktor.sdk.configuration/SdkConfiguration) // org.litote.mastodon.ktor.sdk.send/SendSdk.<init>|<init>(org.litote.mastodon.ktor.sdk.configuration.SdkConfiguration){}[0]
 
     final suspend fun deleteStatus(kotlin/String): org.litote.mastodon.ktor.sdk.send/DeleteResult // org.litote.mastodon.ktor.sdk.send/SendSdk.deleteStatus|deleteStatus(kotlin.String){}[0]
+    final suspend fun dismissNotification(kotlin/String): org.litote.mastodon.ktor.sdk.send/DismissResult // org.litote.mastodon.ktor.sdk.send/SendSdk.dismissNotification|dismissNotification(kotlin.String){}[0]
     final suspend fun sendMedia(org.litote.mastodon.ktor.sdk.api.model/MediaStatus, kotlin.collections/List<org.litote.mastodon.ktor.sdk.api.client/MediaClient.CreateMediaV2Form>): org.litote.mastodon.ktor.sdk.send/SendResult // org.litote.mastodon.ktor.sdk.send/SendSdk.sendMedia|sendMedia(org.litote.mastodon.ktor.sdk.api.model.MediaStatus;kotlin.collections.List<org.litote.mastodon.ktor.sdk.api.client.MediaClient.CreateMediaV2Form>){}[0]
     final suspend fun sendText(org.litote.mastodon.ktor.sdk.api.model/TextStatus): org.litote.mastodon.ktor.sdk.send/SendResult // org.litote.mastodon.ktor.sdk.send/SendSdk.sendText|sendText(org.litote.mastodon.ktor.sdk.api.model.TextStatus){}[0]
 }
@@ -105,6 +106,52 @@ sealed class org.litote.mastodon.ktor.sdk.send/DeleteResult { // org.litote.mast
         final fun equals(kotlin/Any?): kotlin/Boolean // org.litote.mastodon.ktor.sdk.send/DeleteResult.Success.equals|equals(kotlin.Any?){}[0]
         final fun hashCode(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/DeleteResult.Success.hashCode|hashCode(){}[0]
         final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DeleteResult.Success.toString|toString(){}[0]
+    }
+}
+
+sealed class org.litote.mastodon.ktor.sdk.send/DismissResult { // org.litote.mastodon.ktor.sdk.send/DismissResult|null[0]
+    final class Failure : org.litote.mastodon.ktor.sdk.send/DismissResult { // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure|null[0]
+        constructor <init>(kotlin/String, org.litote.mastodon.ktor.sdk.api.client/NotificationsClient.PostNotificationDismissResponse) // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.<init>|<init>(kotlin.String;org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.PostNotificationDismissResponse){}[0]
+
+        final val errorMessage // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.errorMessage|{}errorMessage[0]
+            final fun <get-errorMessage>(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.errorMessage.<get-errorMessage>|<get-errorMessage>(){}[0]
+        final val id // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.id|{}id[0]
+            final fun <get-id>(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.id.<get-id>|<get-id>(){}[0]
+        final val response // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.response|{}response[0]
+            final fun <get-response>(): org.litote.mastodon.ktor.sdk.api.client/NotificationsClient.PostNotificationDismissResponse // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.response.<get-response>|<get-response>(){}[0]
+
+        final fun component1(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.component1|component1(){}[0]
+        final fun component2(): org.litote.mastodon.ktor.sdk.api.client/NotificationsClient.PostNotificationDismissResponse // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.component2|component2(){}[0]
+        final fun copy(kotlin/String = ..., org.litote.mastodon.ktor.sdk.api.client/NotificationsClient.PostNotificationDismissResponse = ...): org.litote.mastodon.ktor.sdk.send/DismissResult.Failure // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.copy|copy(kotlin.String;org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.PostNotificationDismissResponse){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Failure.toString|toString(){}[0]
+    }
+
+    final class Simulated : org.litote.mastodon.ktor.sdk.send/DismissResult { // org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated|null[0]
+        constructor <init>(kotlin/String) // org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated.<init>|<init>(kotlin.String){}[0]
+
+        final val id // org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated.id|{}id[0]
+            final fun <get-id>(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated.id.<get-id>|<get-id>(){}[0]
+
+        final fun component1(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated // org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Simulated.toString|toString(){}[0]
+    }
+
+    final class Success : org.litote.mastodon.ktor.sdk.send/DismissResult { // org.litote.mastodon.ktor.sdk.send/DismissResult.Success|null[0]
+        constructor <init>(kotlin/String) // org.litote.mastodon.ktor.sdk.send/DismissResult.Success.<init>|<init>(kotlin.String){}[0]
+
+        final val id // org.litote.mastodon.ktor.sdk.send/DismissResult.Success.id|{}id[0]
+            final fun <get-id>(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Success.id.<get-id>|<get-id>(){}[0]
+
+        final fun component1(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Success.component1|component1(){}[0]
+        final fun copy(kotlin/String = ...): org.litote.mastodon.ktor.sdk.send/DismissResult.Success // org.litote.mastodon.ktor.sdk.send/DismissResult.Success.copy|copy(kotlin.String){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // org.litote.mastodon.ktor.sdk.send/DismissResult.Success.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/DismissResult.Success.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.send/DismissResult.Success.toString|toString(){}[0]
     }
 }
 

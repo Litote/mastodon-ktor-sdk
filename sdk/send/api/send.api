@@ -52,6 +52,45 @@ public final class org/litote/mastodon/ktor/sdk/send/DeleteResult$Success : org/
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract class org/litote/mastodon/ktor/sdk/send/DismissResult {
+}
+
+public final class org/litote/mastodon/ktor/sdk/send/DismissResult$Failure : org/litote/mastodon/ktor/sdk/send/DismissResult {
+	public fun <init> (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse;
+	public final fun copy (Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse;)Lorg/litote/mastodon/ktor/sdk/send/DismissResult$Failure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/send/DismissResult$Failure;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/send/DismissResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getResponse ()Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient$PostNotificationDismissResponse;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/litote/mastodon/ktor/sdk/send/DismissResult$Simulated : org/litote/mastodon/ktor/sdk/send/DismissResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/send/DismissResult$Simulated;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/send/DismissResult$Simulated;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/send/DismissResult$Simulated;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class org/litote/mastodon/ktor/sdk/send/DismissResult$Success : org/litote/mastodon/ktor/sdk/send/DismissResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/send/DismissResult$Success;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/send/DismissResult$Success;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/send/DismissResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class org/litote/mastodon/ktor/sdk/send/MediaContentTypeKt {
 	public static final fun mediaContentType (Ljava/lang/String;)Lio/ktor/http/ContentType;
 }
@@ -126,6 +165,7 @@ public final class org/litote/mastodon/ktor/sdk/send/SendSdk {
 	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ZLorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Ljava/lang/String;JJLkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/configuration/SdkConfiguration;)V
 	public final fun deleteStatus (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun dismissNotification (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun sendMedia (Lorg/litote/mastodon/ktor/sdk/api/model/MediaStatus;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun sendText (Lorg/litote/mastodon/ktor/sdk/api/model/TextStatus;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }

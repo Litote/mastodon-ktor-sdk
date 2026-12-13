@@ -5,7 +5,7 @@
 ### Clients used by the SDK
 
 The `api` artifact contains the generated clients and models of the operations used by the SDKs
-(statuses, media, home timeline, notifications, search), in the `org.litote.mastodon.ktor.sdk.api` package:
+(statuses, media, home timeline, notifications, Web Push subscription, verify credentials, search), in the `org.litote.mastodon.ktor.sdk.api` package:
 
 ```kotlin
 implementation("org.litote.mastodon.ktor.sdk:api:<version>")

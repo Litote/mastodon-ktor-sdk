@@ -34,6 +34,10 @@ apiClientGenerator {
                     "/api/v1/media/{id}",
                     "/api/v1/timelines/home",
                     "/api/v1/notifications",
+                    "/api/v1/notifications/{id}",
+                    "/api/v1/notifications/{id}/dismiss",
+                    "/api/v1/push/subscription",
+                    "/api/v1/accounts/verify_credentials",
                     "/api/v2/search",
                 ),
             )

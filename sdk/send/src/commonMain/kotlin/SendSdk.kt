@@ -16,6 +16,8 @@ import org.litote.mastodon.ktor.sdk.api.client.MediaClient.GetMediaResponseFailu
 import org.litote.mastodon.ktor.sdk.api.client.MediaClient.GetMediaResponseSuccess
 import org.litote.mastodon.ktor.sdk.api.client.MediaClient.GetMediaResponseSuccess200
 import org.litote.mastodon.ktor.sdk.api.client.MediaClient.GetMediaResponseUnknownFailure
+import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient
+import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.PostNotificationDismissResponseSuccess
 import org.litote.mastodon.ktor.sdk.api.client.StatusesClient
 import org.litote.mastodon.ktor.sdk.api.client.StatusesClient.CreateStatusResponse
 import org.litote.mastodon.ktor.sdk.api.client.StatusesClient.CreateStatusResponseFailure
@@ -174,7 +176,8 @@ internal fun String.toStatusVisibility(): StatusVisibilityEnum? =
 /**
  * High-level SDK for posting statuses to a Mastodon instance.
  *
- * Create an instance with a [SdkConfiguration] and call [sendText], [sendMedia] or [deleteStatus].
+ * Create an instance with a [SdkConfiguration] and call [sendText], [sendMedia], [deleteStatus] or
+ * [dismissNotification].
  * Both functions are suspending and must be called from a coroutine context.
  *
  * ```kotlin
@@ -340,6 +343,25 @@ public class SendSdk public constructor(
         return when (val response = StatusesClient(clientConfig).deleteStatus(id)) {
             is DeleteStatusResponseSuccess -> DeleteResult.Success(response.body)
             else -> DeleteResult.Failure(id, response)
+        }
+    }
+
+    /**
+     * Dismisses a notification of the authenticated user, e.g. once a bot has answered a mention.
+     *
+     * @param id ID of the notification to dismiss. Must not be blank.
+     * @return [DismissResult.Success] on success, [DismissResult.Failure] if the server refused the request,
+     *   or [DismissResult.Simulated] in simulate mode.
+     * @throws IllegalArgumentException if [id] is blank.
+     */
+    public suspend fun dismissNotification(id: String): DismissResult {
+        require(id.isNotBlank()) { "Notification id is required" }
+        if (simulate) {
+            return DismissResult.Simulated(id)
+        }
+        return when (val response = NotificationsClient(clientConfig).postNotificationDismiss(id)) {
+            is PostNotificationDismissResponseSuccess -> DismissResult.Success(id)
+            else -> DismissResult.Failure(id, response)
         }
     }
 

@@ -18,13 +18,38 @@ final enum class org.litote.mastodon.ktor.sdk.read/SearchType : kotlin/Enum<org.
     final fun values(): kotlin/Array<org.litote.mastodon.ktor.sdk.read/SearchType> // org.litote.mastodon.ktor.sdk.read/SearchType.values|values#static(){}[0]
 }
 
+final class org.litote.mastodon.ktor.sdk.read/NotificationFilter { // org.litote.mastodon.ktor.sdk.read/NotificationFilter|null[0]
+    constructor <init>(kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum> = ..., kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum> = ...) // org.litote.mastodon.ktor.sdk.read/NotificationFilter.<init>|<init>(kotlin.String?;kotlin.String?;kotlin.collections.Set<org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum>;kotlin.collections.Set<org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum>){}[0]
+
+    final val excludeTypes // org.litote.mastodon.ktor.sdk.read/NotificationFilter.excludeTypes|{}excludeTypes[0]
+        final fun <get-excludeTypes>(): kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum> // org.litote.mastodon.ktor.sdk.read/NotificationFilter.excludeTypes.<get-excludeTypes>|<get-excludeTypes>(){}[0]
+    final val maxId // org.litote.mastodon.ktor.sdk.read/NotificationFilter.maxId|{}maxId[0]
+        final fun <get-maxId>(): kotlin/String? // org.litote.mastodon.ktor.sdk.read/NotificationFilter.maxId.<get-maxId>|<get-maxId>(){}[0]
+    final val sinceId // org.litote.mastodon.ktor.sdk.read/NotificationFilter.sinceId|{}sinceId[0]
+        final fun <get-sinceId>(): kotlin/String? // org.litote.mastodon.ktor.sdk.read/NotificationFilter.sinceId.<get-sinceId>|<get-sinceId>(){}[0]
+    final val types // org.litote.mastodon.ktor.sdk.read/NotificationFilter.types|{}types[0]
+        final fun <get-types>(): kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum> // org.litote.mastodon.ktor.sdk.read/NotificationFilter.types.<get-types>|<get-types>(){}[0]
+
+    final fun component1(): kotlin/String? // org.litote.mastodon.ktor.sdk.read/NotificationFilter.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // org.litote.mastodon.ktor.sdk.read/NotificationFilter.component2|component2(){}[0]
+    final fun component3(): kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum> // org.litote.mastodon.ktor.sdk.read/NotificationFilter.component3|component3(){}[0]
+    final fun component4(): kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum> // org.litote.mastodon.ktor.sdk.read/NotificationFilter.component4|component4(){}[0]
+    final fun copy(kotlin/String? = ..., kotlin/String? = ..., kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum> = ..., kotlin.collections/Set<org.litote.mastodon.ktor.sdk.api.model/NotificationTypeEnum> = ...): org.litote.mastodon.ktor.sdk.read/NotificationFilter // org.litote.mastodon.ktor.sdk.read/NotificationFilter.copy|copy(kotlin.String?;kotlin.String?;kotlin.collections.Set<org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum>;kotlin.collections.Set<org.litote.mastodon.ktor.sdk.api.model.NotificationTypeEnum>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // org.litote.mastodon.ktor.sdk.read/NotificationFilter.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // org.litote.mastodon.ktor.sdk.read/NotificationFilter.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.read/NotificationFilter.toString|toString(){}[0]
+}
+
 final class org.litote.mastodon.ktor.sdk.read/ReadSdk { // org.litote.mastodon.ktor.sdk.read/ReadSdk|null[0]
     constructor <init>(org.litote.mastodon.ktor.sdk.api.client/ClientConfiguration) // org.litote.mastodon.ktor.sdk.read/ReadSdk.<init>|<init>(org.litote.mastodon.ktor.sdk.api.client.ClientConfiguration){}[0]
     constructor <init>(org.litote.mastodon.ktor.sdk.configuration/SdkConfiguration) // org.litote.mastodon.ktor.sdk.read/ReadSdk.<init>|<init>(org.litote.mastodon.ktor.sdk.configuration.SdkConfiguration){}[0]
 
     final suspend fun homeTimeline(kotlin/Int = ...): org.litote.mastodon.ktor.sdk.read/ReadResult<kotlin.collections/List<org.litote.mastodon.ktor.sdk.api.model/Status>> // org.litote.mastodon.ktor.sdk.read/ReadSdk.homeTimeline|homeTimeline(kotlin.Int){}[0]
+    final suspend fun notification(kotlin/String): org.litote.mastodon.ktor.sdk.read/ReadResult<org.litote.mastodon.ktor.sdk.api.model/Notification> // org.litote.mastodon.ktor.sdk.read/ReadSdk.notification|notification(kotlin.String){}[0]
     final suspend fun notifications(kotlin/Int = ...): org.litote.mastodon.ktor.sdk.read/ReadResult<kotlin.collections/List<org.litote.mastodon.ktor.sdk.api.model/Notification>> // org.litote.mastodon.ktor.sdk.read/ReadSdk.notifications|notifications(kotlin.Int){}[0]
+    final suspend fun notifications(org.litote.mastodon.ktor.sdk.read/NotificationFilter, kotlin/Int = ...): org.litote.mastodon.ktor.sdk.read/ReadResult<kotlin.collections/List<org.litote.mastodon.ktor.sdk.api.model/Notification>> // org.litote.mastodon.ktor.sdk.read/ReadSdk.notifications|notifications(org.litote.mastodon.ktor.sdk.read.NotificationFilter;kotlin.Int){}[0]
     final suspend fun search(kotlin/String, org.litote.mastodon.ktor.sdk.read/SearchType? = ..., kotlin/Int = ...): org.litote.mastodon.ktor.sdk.read/ReadResult<org.litote.mastodon.ktor.sdk.api.model/Search> // org.litote.mastodon.ktor.sdk.read/ReadSdk.search|search(kotlin.String;org.litote.mastodon.ktor.sdk.read.SearchType?;kotlin.Int){}[0]
+    final suspend fun verifyCredentials(): org.litote.mastodon.ktor.sdk.read/ReadResult<org.litote.mastodon.ktor.sdk.api.model/CredentialAccount> // org.litote.mastodon.ktor.sdk.read/ReadSdk.verifyCredentials|verifyCredentials(){}[0]
 }
 
 sealed class <#A: out kotlin/Any?> org.litote.mastodon.ktor.sdk.read/ReadResult { // org.litote.mastodon.ktor.sdk.read/ReadResult|null[0]
