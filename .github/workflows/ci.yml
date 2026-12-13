@@ -15,12 +15,12 @@ jobs:
     if: github.event_name == 'pull_request'
     permissions:
       pull-requests: read
-    uses: Litote/ci/.github/workflows/pr-title.yml@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+    uses: Litote/ci/.github/workflows/pr-title.yml@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
 
   check:
     permissions:
       contents: read
-    uses: Litote/ci/.github/workflows/gradle-check.yml@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+    uses: Litote/ci/.github/workflows/gradle-check.yml@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
     with:
       check-name: Check (JVM / JS / Linux)
       jvm-args: -Xmx3g -Dfile.encoding=UTF-8
@@ -51,7 +51,7 @@ jobs:
       - name: Validate server.json
         run: mcp-publisher validate server.json
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
@@ -71,6 +71,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Litote/ci/.github/workflows/dependabot-commit-guard.yml@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+    uses: Litote/ci/.github/workflows/dependabot-commit-guard.yml@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
     with:
       allowed-paths: ^(gradle/verification-metadata\.xml|kotlin-js-store/(wasm/)?yarn\.lock|client/.*|sdk/api/build/.*|([^/]+/)*api/([^/]+/)*[^/]+\.api)$
