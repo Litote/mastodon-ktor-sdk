@@ -40,5 +40,11 @@ tasks.named<ShadowJar>("shadowJar") {
     manifest {
         attributes["Main-Class"] = "org.litote.mastodon.ktor.sdk.cli.MainKt"
     }
+    // Shadow 9 defaults to EXCLUDE, which drops duplicate entries before the transformers merge them:
+    // keep the duplicates of the merged files (service files, Kotlin module metadata), exclude the others
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
     mergeServiceFiles()
+    filesNotMatching(listOf("META-INF/services/**", "META-INF/*.kotlin_module")) {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
 }
