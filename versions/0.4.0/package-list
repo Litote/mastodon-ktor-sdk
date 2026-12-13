@@ -1,0 +1,18 @@
+$dokka.format:html-v1
+$dokka.linkExtension:html
+$dokka.location:org.litote.mastodon.ktor.sdk.cli//main/#kotlin.Array[kotlin.String]/PointingToDeclaration/cli/org.litote.mastodon.ktor.sdk.cli/[native]main.html
+$dokka.location:org.litote.mastodon.ktor.sdk.mcp//main/#/PointingToDeclaration/mcp-server/org.litote.mastodon.ktor.sdk.mcp/[server-native]main.html
+module:cli
+org.litote.mastodon.ktor.sdk.cli
+module:gradle-plugin
+org.litote.mastodon.ktor.sdk.gradle
+module:mcp-server
+org.litote.mastodon.ktor.sdk.mcp
+module:configuration
+org.litote.mastodon.ktor.sdk.configuration
+module:push
+org.litote.mastodon.ktor.sdk.push
+module:read
+org.litote.mastodon.ktor.sdk.read
+module:send
+org.litote.mastodon.ktor.sdk.send
