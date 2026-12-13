@@ -38,7 +38,7 @@ in the [MCP registry](https://registry.modelcontextprotocol.io) as `org.litote/m
 | `MASTODON_TOKEN` | yes | — | OAuth access token |
 | `MASTODON_VISIBILITY` | no | `unlisted` | Default visibility: `public`, `unlisted`, `private`, `direct` |
 | `MASTODON_LANGUAGE` | no | `en` | Default ISO 639-1 language code |
-| `MASTODON_SIMULATE` | no | `true` | Set to `false` to actually send to Mastodon (dry-run by default). Only affects write tools: read tools always query the server |
+| `MASTODON_SIMULATE` | no | `true` | Set to `false` to actually send to Mastodon (dry-run by default). Only affects write tools: read tools always query the server. In dry-run, images narrower than 640 px get a warning (they look pixelated in Mastodon) |
 
 ## Setup
 

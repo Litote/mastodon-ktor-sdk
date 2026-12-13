@@ -112,7 +112,7 @@ Returns a sealed `SendResult` (`Success`, `PostFailure`, `UploadFailure`, `Media
 
 `sendMedia` waits for asynchronous media processing: when `POST /api/v2/media` returns an attachment with `url == null`, it polls `GET /api/v1/media/{id}` (`MediaClient` from `:sdk:api`) every `mediaPollInterval` (default 1s) until 200, within `mediaProcessingTimeout` (default 60s) using `withTimeoutOrNull`. Any other response or timeout → `MediaProcessingFailure(mediaId, response?)` (`null` = timeout) and the status is not posted. Tests driving this use a `MockEngine` whose `dispatcher` is a `StandardTestDispatcher(testScheduler)` so delays and timeouts run in virtual time.
 
-`deleteStatus(id)` returns a sealed `DeleteResult` (`Success`, `Failure` with `errorMessage`, `Simulated`); `dismissNotification(id)` a sealed `DismissResult` (same shape, `Success(id)`). `mediaContentType(fileName)` is the shared extension → MIME mapping used by the CLI, the Gradle plugin and the MCP server.
+`deleteStatus(id)` returns a sealed `DeleteResult` (`Success`, `Failure` with `errorMessage`, `Simulated`); `dismissNotification(id)` a sealed `DismissResult` (same shape, `Success(id)`). In simulate mode `AttachmentInfo` carries `dimensions` (`ImageDimensions`, read from the PNG / GIF / JPEG / WebP header by the internal `imageDimensions(bytes)` of `ImageDimensions.kt`) and a computed `warning` (image narrower than 640 px, stretched and pixelated by the Mastodon web UI), rendered as `[simulate] warning:` by the CLI, the Gradle plugin and the MCP server. `mediaContentType(fileName)` is the shared extension → MIME mapping used by the CLI, the Gradle plugin and the MCP server.
 
 ### `sdk/read`
 

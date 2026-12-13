@@ -17,6 +17,7 @@ import org.litote.mastodon.ktor.sdk.read.ReadResult
 import org.litote.mastodon.ktor.sdk.read.SearchType
 import org.litote.mastodon.ktor.sdk.send.AttachmentInfo
 import org.litote.mastodon.ktor.sdk.send.DeleteResult
+import org.litote.mastodon.ktor.sdk.send.ImageDimensions
 import org.litote.mastodon.ktor.sdk.send.SendResult
 import org.litote.mastodon.ktor.sdk.send.SimulateInfo
 import java.nio.file.Files
@@ -135,6 +136,28 @@ class ToolHandlersTest {
                 }
 
             assertContains(result.text(), "[simulate] attach[0]: image/jpeg — (no alt text) (3 bytes)")
+        }
+
+    @Test
+    fun `GIVEN simulate result with a small image WHEN handleSendMediaStatus THEN output has a warning`() =
+        runTest {
+            val args = mapOf("files" to JsonArray(listOf(JsonPrimitive(tempFile("png")))))
+
+            val result =
+                handleSendMediaStatus(args) { _, _ ->
+                    SendResult.Simulated(
+                        SimulateInfo(
+                            text = "",
+                            visibility = null,
+                            language = null,
+                            spoilerText = null,
+                            inReplyToId = null,
+                            attachments = listOf(AttachmentInfo(3, "image/png", null, ImageDimensions(128, 128))),
+                        ),
+                    )
+                }
+
+            assertContains(result.text(), "[simulate] warning:   attach[0]: image is 128x128 px")
         }
 
     @Test
