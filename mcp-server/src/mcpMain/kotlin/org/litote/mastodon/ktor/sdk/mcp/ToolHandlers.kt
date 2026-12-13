@@ -150,6 +150,7 @@ private fun SendResult.toToolResult(): CallToolResult =
                     info.attachments.forEachIndexed { index, attachment ->
                         val alt = attachment.description ?: "(no alt text)"
                         add("[simulate] attach[$index]: ${attachment.contentType} — $alt (${attachment.sizeBytes} bytes)")
+                        attachment.warning?.let { add("[simulate] warning:   attach[$index]: $it") }
                     }
                 }
             textResult(lines.joinToString("\n"))

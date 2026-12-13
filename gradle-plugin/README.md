@@ -75,6 +75,9 @@ Use `--simulate` to validate the configuration and log what would be posted with
 ./gradlew sendMedia --text "My photo post" --attach "path/to/photo.jpg::Alt text" --simulate
 ```
 
+In simulate mode, an image narrower than 640 px is reported with a warning: Mastodon stretches it to the width of the
+timeline, so it looks pixelated.
+
 Up to 4 attachments. Supported formats: `jpg`, `jpeg`, `png`, `gif`, `webp`, `mp4`, `mov`.
 
 ## Extension reference

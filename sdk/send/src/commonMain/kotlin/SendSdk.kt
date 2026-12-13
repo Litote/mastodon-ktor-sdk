@@ -41,12 +41,29 @@ import org.litote.mastodon.ktor.sdk.api.model.CreateStatusResponse as StatusBody
  * @property sizeBytes Size of the attachment in bytes.
  * @property contentType MIME type of the attachment (e.g. `image/png`).
  * @property description Optional alt-text description.
+ * @property dimensions Size in pixels of the image, or `null` if the attachment is not a PNG, GIF, JPEG or WebP image.
  */
 public data class AttachmentInfo(
     val sizeBytes: Int,
     val contentType: String,
     val description: String?,
-)
+    val dimensions: ImageDimensions? = null,
+) {
+    @Deprecated("Kept for binary compatibility", level = DeprecationLevel.HIDDEN)
+    public constructor(sizeBytes: Int, contentType: String, description: String?) :
+        this(sizeBytes, contentType, description, null)
+
+    /**
+     * Warning about the attachment, or `null` if there is none: an image narrower than 640 px is stretched by the
+     * Mastodon web interface to the width of the timeline and looks pixelated.
+     */
+    public val warning: String?
+        get() =
+            dimensions?.takeIf { it.width < MIN_RECOMMENDED_IMAGE_WIDTH }?.let {
+                "image is ${it.width}x${it.height} px: Mastodon stretches images to the width of the timeline, " +
+                    "it will look pixelated (use at least $MIN_RECOMMENDED_IMAGE_WIDTH px wide)"
+            }
+}
 
 /**
  * Details about the status that would have been posted when simulate mode is active.
@@ -291,6 +308,7 @@ public class SendSdk public constructor(
                                 sizeBytes = form.file.bytes.size,
                                 contentType = form.file.contentType.toString(),
                                 description = form.description,
+                                dimensions = imageDimensions(form.file.bytes),
                             )
                         },
                 ),

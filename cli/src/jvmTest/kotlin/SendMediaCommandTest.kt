@@ -50,6 +50,24 @@ class SendMediaCommandTest {
         }
 
     @Test
+    fun `GIVEN --simulate with a small PNG WHEN send-media THEN warns that it will look pixelated`() =
+        runTest {
+            val file = Files.createTempFile("test", ".png").toFile()
+            file.writeBytes(
+                byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52) +
+                    byteArrayOf(0, 0, 0, 0x80.toByte(), 0, 0, 0, 0x80.toByte()),
+            )
+            file.deleteOnExit()
+            val output =
+                captureOutput {
+                    SendMediaCommand().cliktRun(
+                        arrayOf("--server", "mastodon.example.com", "--token", "fake-token", "--simulate", "Logo", file.absolutePath),
+                    )
+                }
+            assertContains(output, "[simulate] warning:   attach[0]: image is 128x128 px")
+        }
+
+    @Test
     fun `GIVEN --simulate with attachment and alt text WHEN send-media THEN logs alt text`() =
         runTest {
             val photo = tempFile("png")

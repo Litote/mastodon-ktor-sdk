@@ -98,6 +98,10 @@ when (result) {
 
 Up to 4 attachments are supported. Supported formats: `jpg`, `jpeg`, `png`, `gif`, `webp`, `mp4`, `mov`.
 
+In simulate mode, each `AttachmentInfo` gives the `dimensions` of PNG, GIF, JPEG and WebP images, and a `warning`
+when an image is narrower than 640 px: the Mastodon web interface stretches images to the width of the timeline,
+so a small image looks pixelated.
+
 Large files (typically videos) are processed asynchronously by Mastodon. `sendMedia` waits until every
 attachment is processed before posting the status, polling every second for up to 60 seconds. Both values
 can be tuned with the `mediaPollInterval` and `mediaProcessingTimeout` constructor parameters:

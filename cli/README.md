@@ -75,7 +75,7 @@ mastodon-cli send-text --server mastodon.example.com --token <token> [--visibili
 | `--token` | required | OAuth access token |
 | `--visibility` | `unlisted` | `public`, `unlisted`, `private`, `direct` |
 | `--language` | `en` | ISO 639 language code |
-| `--simulate` | — | Log what would be posted without actually sending |
+| `--simulate` | — | Log what would be posted without actually sending (and warn about images narrower than 640 px, which look pixelated in Mastodon) |
 
 Example:
 

@@ -8,21 +8,43 @@
 // Library unique name: <org.litote.mastodon.ktor.sdk:send>
 final class org.litote.mastodon.ktor.sdk.send/AttachmentInfo { // org.litote.mastodon.ktor.sdk.send/AttachmentInfo|null[0]
     constructor <init>(kotlin/Int, kotlin/String, kotlin/String?) // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.<init>|<init>(kotlin.Int;kotlin.String;kotlin.String?){}[0]
+    constructor <init>(kotlin/Int, kotlin/String, kotlin/String?, org.litote.mastodon.ktor.sdk.send/ImageDimensions? = ...) // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.<init>|<init>(kotlin.Int;kotlin.String;kotlin.String?;org.litote.mastodon.ktor.sdk.send.ImageDimensions?){}[0]
 
     final val contentType // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.contentType|{}contentType[0]
         final fun <get-contentType>(): kotlin/String // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.contentType.<get-contentType>|<get-contentType>(){}[0]
     final val description // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.description|{}description[0]
         final fun <get-description>(): kotlin/String? // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.description.<get-description>|<get-description>(){}[0]
+    final val dimensions // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.dimensions|{}dimensions[0]
+        final fun <get-dimensions>(): org.litote.mastodon.ktor.sdk.send/ImageDimensions? // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.dimensions.<get-dimensions>|<get-dimensions>(){}[0]
     final val sizeBytes // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.sizeBytes|{}sizeBytes[0]
         final fun <get-sizeBytes>(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.sizeBytes.<get-sizeBytes>|<get-sizeBytes>(){}[0]
+    final val warning // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.warning|{}warning[0]
+        final fun <get-warning>(): kotlin/String? // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.warning.<get-warning>|<get-warning>(){}[0]
 
     final fun component1(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.component1|component1(){}[0]
     final fun component2(): kotlin/String // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.component2|component2(){}[0]
     final fun component3(): kotlin/String? // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.component3|component3(){}[0]
-    final fun copy(kotlin/Int = ..., kotlin/String = ..., kotlin/String? = ...): org.litote.mastodon.ktor.sdk.send/AttachmentInfo // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.copy|copy(kotlin.Int;kotlin.String;kotlin.String?){}[0]
+    final fun component4(): org.litote.mastodon.ktor.sdk.send/ImageDimensions? // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.component4|component4(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/String = ..., kotlin/String? = ..., org.litote.mastodon.ktor.sdk.send/ImageDimensions? = ...): org.litote.mastodon.ktor.sdk.send/AttachmentInfo // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.copy|copy(kotlin.Int;kotlin.String;kotlin.String?;org.litote.mastodon.ktor.sdk.send.ImageDimensions?){}[0]
     final fun equals(kotlin/Any?): kotlin/Boolean // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.send/AttachmentInfo.toString|toString(){}[0]
+}
+
+final class org.litote.mastodon.ktor.sdk.send/ImageDimensions { // org.litote.mastodon.ktor.sdk.send/ImageDimensions|null[0]
+    constructor <init>(kotlin/Int, kotlin/Int) // org.litote.mastodon.ktor.sdk.send/ImageDimensions.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
+
+    final val height // org.litote.mastodon.ktor.sdk.send/ImageDimensions.height|{}height[0]
+        final fun <get-height>(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/ImageDimensions.height.<get-height>|<get-height>(){}[0]
+    final val width // org.litote.mastodon.ktor.sdk.send/ImageDimensions.width|{}width[0]
+        final fun <get-width>(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/ImageDimensions.width.<get-width>|<get-width>(){}[0]
+
+    final fun component1(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/ImageDimensions.component1|component1(){}[0]
+    final fun component2(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/ImageDimensions.component2|component2(){}[0]
+    final fun copy(kotlin/Int = ..., kotlin/Int = ...): org.litote.mastodon.ktor.sdk.send/ImageDimensions // org.litote.mastodon.ktor.sdk.send/ImageDimensions.copy|copy(kotlin.Int;kotlin.Int){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // org.litote.mastodon.ktor.sdk.send/ImageDimensions.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // org.litote.mastodon.ktor.sdk.send/ImageDimensions.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // org.litote.mastodon.ktor.sdk.send/ImageDimensions.toString|toString(){}[0]
 }
 
 final class org.litote.mastodon.ktor.sdk.send/SendSdk { // org.litote.mastodon.ktor.sdk.send/SendSdk|null[0]

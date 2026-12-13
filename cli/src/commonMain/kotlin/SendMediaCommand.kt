@@ -70,6 +70,7 @@ internal class SendMediaCommand : CoreSuspendingCliktCommand(name = "send-media"
                     val filePath = mediaAttachments.getOrNull(index)?.filePath ?: "(unknown)"
                     val alt = attachment.description ?: "(no alt text)"
                     echo("[simulate] attach[$index]: $filePath — $alt (${attachment.sizeBytes} bytes)")
+                    attachment.warning?.let { echo("[simulate] warning:   attach[$index]: $it") }
                 }
             }
 

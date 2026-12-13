@@ -133,6 +133,7 @@ abstract class SendMediaTask : DefaultTask() {
                     val filePath = allAttachments.getOrNull(index)?.filePath ?: "(unknown)"
                     val alt = attachment.description ?: "(no alt text)"
                     logger.lifecycle("[simulate] attach[$index]: $filePath — $alt (${attachment.sizeBytes} bytes)")
+                    attachment.warning?.let { logger.warn("[simulate] warning:   attach[$index]: $it") }
                 }
             }
 

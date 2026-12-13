@@ -35,6 +35,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.seconds
@@ -382,6 +383,23 @@ class SendSdkTest {
             assertEquals("Look!", info.text)
             assertEquals(1, info.attachments.size)
             assertEquals(3, info.attachments[0].sizeBytes)
+        }
+
+    @Test
+    fun `GIVEN a small PNG WHEN sendMedia in simulate THEN attachment info has its dimensions and a warning`() =
+        runTest {
+            val sdk = SendSdk(simulateConfig(), simulate = true)
+            val png =
+                byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52) +
+                    byteArrayOf(0, 0, 0, 0x80.toByte(), 0, 0, 0, 0x80.toByte())
+            val form = CreateMediaV2Form(file = CreateMediaV2FormFile(bytes = png, contentType = ContentType.Image.PNG))
+
+            val result = sdk.sendMedia(MediaStatus(mediaIds = emptyList()), listOf(form))
+
+            assertIs<SendResult.Simulated>(result)
+            val attachment = result.info.attachments.single()
+            assertEquals(ImageDimensions(128, 128), attachment.dimensions)
+            assertNotNull(attachment.warning)
         }
 
     @Test
