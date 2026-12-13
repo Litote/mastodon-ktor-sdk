@@ -36,7 +36,7 @@ jobs:
       release_created: ${{ steps.release-please.outputs.release_created }}
       tag_name: ${{ steps.release-please.outputs.tag_name }}
     steps:
-      - uses: Litote/ci/.github/actions/release-please@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/release-please@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         id: release-please
         if: github.event_name == 'push'
         with:
@@ -58,11 +58,11 @@ jobs:
           ref: refs/tags/${{ needs.release-please.outputs.tag_name || inputs.tag }}
           fetch-depth: 0
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-      - uses: Litote/ci/.github/actions/set-release-version@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/set-release-version@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           tag: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
           jvm-args: -Xmx6g -Dfile.encoding=UTF-8
@@ -84,7 +84,7 @@ jobs:
 
       # Publishes every target, Apple included: the multiplatform modules are published as a Kotlin Archive (.kar)
       # that holds all their targets but JVM, and Kotlin cross-compiles the Apple klibs on Linux.
-      - uses: Litote/ci/.github/actions/maven-central-publish@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/maven-central-publish@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           gradle-args: >
             publishAndReleaseToMavenCentral
@@ -161,11 +161,11 @@ jobs:
           ref: refs/tags/${{ needs.release-please.outputs.tag_name || inputs.tag }}
           fetch-depth: 0
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-      - uses: Litote/ci/.github/actions/set-release-version@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/set-release-version@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           tag: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
           jvm-args: -Xmx6g -Dfile.encoding=UTF-8
@@ -202,11 +202,11 @@ jobs:
           persist-credentials: false
           ref: refs/tags/${{ needs.release-please.outputs.tag_name || inputs.tag }}
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-      - uses: Litote/ci/.github/actions/set-release-version@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/set-release-version@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           tag: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
 
@@ -220,7 +220,7 @@ jobs:
         run: ./gradlew :mcp-server:dockerContext -PappleTargets=false
 
       # the image only copies the jar (see mcp-server/docker/Dockerfile): no QEMU needed for arm64
-      - uses: Litote/ci/.github/actions/docker-publish@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/docker-publish@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           image: ${{ env.IMAGE }}
           password: ${{ secrets.GITHUB_TOKEN }}
@@ -247,7 +247,7 @@ jobs:
       contents: write
 
     steps:
-      - uses: Litote/ci/.github/actions/publish-draft-release@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/publish-draft-release@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           tag: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -350,11 +350,11 @@ jobs:
           ref: refs/tags/${{ needs.release-please.outputs.tag_name || inputs.tag }}
           fetch-depth: 0
 
-      - uses: Litote/ci/.github/actions/setup-gradle@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/setup-gradle@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
 
-      - uses: Litote/ci/.github/actions/set-release-version@de40fbf39509c6fa5816a9f2a5991af658aacc66 # v0.16.0
+      - uses: Litote/ci/.github/actions/set-release-version@93600443ca489438cb0659e97f07d7e05fc5cea0 # v0.18.0
         with:
           tag: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
 
