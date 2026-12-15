@@ -27,7 +27,8 @@ public data class SdkConfiguration(
  *
  * The resulting configuration:
  * - Sets the base URL to `https://<server>/`
- * - Installs JSON content negotiation with lenient deserialization (unknown keys ignored, input values coerced)
+ * - Installs JSON content negotiation with lenient deserialization (unknown keys ignored, input values coerced, and
+ *   unquoted values read as strings: Mastodon sends the id of a Web Push subscription as a JSON number)
  * - Adds an `Authorization: Bearer <token>` header to every request via 'BasicAuthModule'
  * - Enables Ktor logging
  */
@@ -36,6 +37,7 @@ public fun SdkConfiguration.toClientConfiguration(): ClientConfiguration {
         Json {
             ignoreUnknownKeys = true
             coerceInputValues = true
+            isLenient = true
         }
     return ClientConfiguration(
         baseUrl = "https://$server/",

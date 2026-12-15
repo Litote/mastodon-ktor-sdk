@@ -1,5 +1,6 @@
 package org.litote.mastodon.ktor.sdk.configuration
 
+import org.litote.mastodon.ktor.sdk.api.model.WebPushSubscription
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
@@ -47,5 +48,23 @@ class SdkConfigurationTest {
         clientConfig.client.use { client ->
             assertNotEquals("CIOEngine", client.engine::class.simpleName)
         }
+    }
+
+    // Mastodon serializes the id of a Web Push subscription as a JSON number (REST::WebPushSubscriptionSerializer),
+    // unlike the ids of the other entities: the response of POST /api/v1/push/subscription must still be read
+    @Test
+    fun `GIVEN a subscription whose id is a JSON number WHEN decoded with the client JSON THEN the id is read as a string`() {
+        val json = SdkConfiguration(server = "mastodon.social", token = "mytoken").toClientConfiguration().json
+        val body =
+            """
+            {"id":328183,"endpoint":"https://bot.example.com/push/a","standard":true,"policy":"all",
+             "alerts":{"mention":true,"status":false,"reblog":false,"follow":false,"follow_request":false,
+             "favourite":false,"poll":false,"update":false,"admin.sign_up":false,"admin.report":false},
+             "server_key":"BCk-QqERU0q"}
+            """.trimIndent()
+
+        val subscription = json.decodeFromString(WebPushSubscription.serializer(), body)
+
+        assertEquals("328183", subscription.id)
     }
 }
