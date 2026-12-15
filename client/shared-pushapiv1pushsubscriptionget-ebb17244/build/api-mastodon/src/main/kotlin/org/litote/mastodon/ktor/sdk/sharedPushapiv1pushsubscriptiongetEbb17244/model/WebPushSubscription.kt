@@ -1,6 +1,7 @@
 package org.litote.mastodon.ktor.sdk.sharedPushapiv1pushsubscriptiongetEbb17244.model
 
 import kotlin.Boolean
+import kotlin.Long
 import kotlin.String
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -9,7 +10,7 @@ import kotlinx.serialization.Serializable
 public data class WebPushSubscription(
   public val alerts: Alerts,
   public val endpoint: String,
-  public val id: String,
+  public val id: Long,
   @SerialName("server_key")
   public val serverKey: String,
   public val standard: Boolean? = null,

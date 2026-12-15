@@ -35,6 +35,10 @@ public enum class NotificationTypeEnum {
   QUOTE,
   @SerialName("quoted_update")
   QUOTED_UPDATE,
+  @SerialName("added_to_collection")
+  ADDED_TO_COLLECTION,
+  @SerialName("collection_update")
+  COLLECTION_UPDATE,
   UNKNOWN_,
   ;
 

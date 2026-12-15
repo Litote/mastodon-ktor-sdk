@@ -8,16 +8,18 @@ import kotlin.Int
 import kotlin.String
 import kotlin.Unit
 import kotlin.coroutines.cancellation.CancellationException
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
+import kotlinx.serialization.builtins.serializer
 import org.litote.mastodon.ktor.sdk.client.ClientConfiguration
 import org.litote.mastodon.ktor.sdk.client.ClientConfiguration.Companion.defaultClientConfiguration
 import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 
 public interface OauthOauthAuthorizeGetClient {
   /**
@@ -30,10 +32,23 @@ public interface OauthOauthAuthorizeGetClient {
     codeChallenge: String? = null,
     codeChallengeMethod: String? = null,
     forceLogin: Boolean? = null,
+    inviteCode: String? = null,
     lang: String? = null,
+    prompt: Prompt? = null,
     scope: String? = "read",
     state: String? = null,
   ): GetOauthAuthorizeResponse
+
+  @Serializable
+  public enum class Prompt {
+    @SerialName("create")
+    CREATE,
+    @SerialName("login")
+    LOGIN,
+    ;
+
+    public fun serialName(): String = Prompt.serializer().descriptor.getElementName(this.ordinal)
+  }
 
   @Serializable
   public sealed class GetOauthAuthorizeResponse : OperationResponse<Unit> {
@@ -115,7 +130,9 @@ public class DefaultOauthOauthAuthorizeGetClient(
     codeChallenge: String?,
     codeChallengeMethod: String?,
     forceLogin: Boolean?,
+    inviteCode: String?,
     lang: String?,
+    prompt: OauthOauthAuthorizeGetClient.Prompt?,
     scope: String?,
     state: String?,
   ): OauthOauthAuthorizeGetClient.GetOauthAuthorizeResponse {
@@ -134,8 +151,14 @@ public class DefaultOauthOauthAuthorizeGetClient(
           if (forceLogin != null) {
             parameters.append("force_login", forceLogin.toString())
           }
+          if (inviteCode != null) {
+            parameters.append("invite_code", inviteCode)
+          }
           if (lang != null) {
             parameters.append("lang", lang)
+          }
+          if (prompt != null) {
+            parameters.append("prompt", prompt.serialName())
           }
           if (scope != null) {
             parameters.append("scope", scope)

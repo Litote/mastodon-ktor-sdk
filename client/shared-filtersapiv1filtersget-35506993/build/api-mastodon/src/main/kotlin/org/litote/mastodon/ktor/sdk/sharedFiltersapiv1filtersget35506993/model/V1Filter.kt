@@ -5,7 +5,7 @@ import kotlin.String
 import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetF33cecdd.model.FilterContextEnum
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget52ac9671.model.FilterContextEnum
 
 @Serializable
 public data class V1Filter(

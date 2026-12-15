@@ -11,6 +11,7 @@ import kotlin.Int
 import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.collections.Map
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -22,28 +23,32 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget4016b7e9.model.StatusVisibilityEnum
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsupdatecredentialspatch02a06ece.model.CredentialAccount
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetC5ac0936.model.StatusVisibilityEnum
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsupdatecredentialspatch14e2dc5b.model.CredentialAccount
 
 public interface AccountsApiV1AccountsUpdateCredentialsPatchClient {
   /**
    * Update account credentials
    */
-  public suspend fun patchAccountsUpdateCredentials(request: PatchAccountsUpdateCredentialsRequest? = null): PatchAccountsUpdateCredentialsResponse
+  public suspend fun patchAccountUpdateCredentials(request: PatchAccountUpdateCredentialsRequest? = null): PatchAccountUpdateCredentialsResponse
 
   @Serializable
-  public data class PatchAccountsUpdateCredentialsRequest(
+  public data class PatchAccountUpdateCredentialsRequest(
     @SerialName("attribution_domains")
     public val attributionDomains: List<String>? = null,
     public val avatar: String? = null,
+    @SerialName("avatar_description")
+    public val avatarDescription: String? = null,
     public val bot: Boolean? = null,
     public val discoverable: Boolean? = null,
     @SerialName("display_name")
     public val displayName: String? = null,
     @SerialName("fields_attributes")
-    public val fieldsAttributes: JsonElement? = null,
+    public val fieldsAttributes: Map<String, JsonElement>? = null,
     public val `header`: String? = null,
+    @SerialName("header_description")
+    public val headerDescription: String? = null,
     @SerialName("hide_collections")
     public val hideCollections: Boolean? = null,
     public val indexable: Boolean? = null,
@@ -58,20 +63,22 @@ public interface AccountsApiV1AccountsUpdateCredentialsPatchClient {
       @SerialName("quote_policy")
       public val quotePolicy: String? = null,
       public val sensitive: Boolean? = null,
+      @SerialName("spoiler_field")
+      public val spoilerField: Boolean? = null,
     )
   }
 
   @Serializable
-  public sealed class PatchAccountsUpdateCredentialsResponse : OperationResponse<CredentialAccount> {
+  public sealed class PatchAccountUpdateCredentialsResponse : OperationResponse<CredentialAccount> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class PatchAccountsUpdateCredentialsResponseSuccess(
+  public data class PatchAccountUpdateCredentialsResponseSuccess(
     override val body: CredentialAccount,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PatchAccountsUpdateCredentialsResponse(),
+  ) : PatchAccountUpdateCredentialsResponse(),
       OperationResponseSuccess<CredentialAccount> {
     /**
      * Number of requests permitted per time period
@@ -93,29 +100,29 @@ public interface AccountsApiV1AccountsUpdateCredentialsPatchClient {
   }
 
   @Serializable
-  public data class PatchAccountsUpdateCredentialsResponseFailure401(
+  public data class PatchAccountUpdateCredentialsResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PatchAccountsUpdateCredentialsResponse(),
+  ) : PatchAccountUpdateCredentialsResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class PatchAccountsUpdateCredentialsResponseFailure(
+  public data class PatchAccountUpdateCredentialsResponseFailure(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PatchAccountsUpdateCredentialsResponse(),
+  ) : PatchAccountUpdateCredentialsResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class PatchAccountsUpdateCredentialsResponseUnknownFailure(
+  public data class PatchAccountUpdateCredentialsResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PatchAccountsUpdateCredentialsResponse(),
+  ) : PatchAccountUpdateCredentialsResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -124,7 +131,7 @@ public fun AccountsApiV1AccountsUpdateCredentialsPatchClient(configuration: Clie
 public class DefaultAccountsApiV1AccountsUpdateCredentialsPatchClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : AccountsApiV1AccountsUpdateCredentialsPatchClient {
-  override suspend fun patchAccountsUpdateCredentials(request: AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsRequest?): AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsResponse {
+  override suspend fun patchAccountUpdateCredentials(request: AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsRequest?): AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsResponse {
     try {
       val response = configuration.client.patch("api/v1/accounts/update_credentials") {
         if (request != null) {
@@ -133,10 +140,10 @@ public class DefaultAccountsApiV1AccountsUpdateCredentialsPatchClient(
         }
       }
       return when (response.status.value) {
-        200 -> AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsResponseSuccess(response.body<CredentialAccount>(), response.headers)
-        401, 404, 422, 429, 503 -> AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsResponseFailure401(response.body<Error>(), response.headers)
-        410 -> AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsResponseFailure(response.headers)
-        else -> AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsResponseUnknownFailure(response.status.value, response.headers)
+        200 -> AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsResponseSuccess(response.body<CredentialAccount>(), response.headers)
+        401, 404, 422, 429, 503 -> AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsResponseFailure401(response.body<Error>(), response.headers)
+        410 -> AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsResponseFailure(response.headers)
+        else -> AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -144,7 +151,7 @@ public class DefaultAccountsApiV1AccountsUpdateCredentialsPatchClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountsUpdateCredentialsResponseUnknownFailure(500)
+      return AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsResponseUnknownFailure(500)
     }
   }
 }

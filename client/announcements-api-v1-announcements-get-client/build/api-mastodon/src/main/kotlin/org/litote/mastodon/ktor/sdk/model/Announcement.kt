@@ -5,8 +5,8 @@ import kotlin.String
 import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget10fddec7.model.CustomEmoji
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget029005cb.model.StatusTag
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget17af3f4b.model.CustomEmoji
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetF9a64b91.model.StatusTag
 
 @Serializable
 public data class Announcement(
@@ -21,6 +21,8 @@ public data class Announcement(
   @SerialName("published_at")
   public val publishedAt: String,
   public val reactions: List<Reaction>,
+  @SerialName("reactions_allowed")
+  public val reactionsAllowed: Boolean? = null,
   public val read: Boolean? = null,
   @SerialName("starts_at")
   public val startsAt: String? = null,

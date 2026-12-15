@@ -3,6 +3,7 @@ package org.litote.mastodon.ktor.sdk.api.client
 import io.ktor.client.call.body
 import io.ktor.client.request.`get`
 import io.ktor.http.Headers
+import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
@@ -17,19 +18,19 @@ public interface AccountsClient {
   /**
    * Verify account credentials
    */
-  public suspend fun getAccountsVerifyCredentials(): GetAccountsVerifyCredentialsResponse
+  public suspend fun getAccountVerifyCredentials(allowNonfunctional: Boolean? = false): GetAccountVerifyCredentialsResponse
 
   @Serializable
-  public sealed class GetAccountsVerifyCredentialsResponse : OperationResponse<CredentialAccount> {
+  public sealed class GetAccountVerifyCredentialsResponse : OperationResponse<CredentialAccount> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetAccountsVerifyCredentialsResponseSuccess(
+  public data class GetAccountVerifyCredentialsResponseSuccess(
     override val body: CredentialAccount,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsVerifyCredentialsResponse(),
+  ) : GetAccountVerifyCredentialsResponse(),
       OperationResponseSuccess<CredentialAccount> {
     /**
      * Number of requests permitted per time period
@@ -51,29 +52,29 @@ public interface AccountsClient {
   }
 
   @Serializable
-  public data class GetAccountsVerifyCredentialsResponseFailure401(
+  public data class GetAccountVerifyCredentialsResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsVerifyCredentialsResponse(),
+  ) : GetAccountVerifyCredentialsResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetAccountsVerifyCredentialsResponseFailure(
+  public data class GetAccountVerifyCredentialsResponseFailure(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsVerifyCredentialsResponse(),
+  ) : GetAccountVerifyCredentialsResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetAccountsVerifyCredentialsResponseUnknownFailure(
+  public data class GetAccountVerifyCredentialsResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsVerifyCredentialsResponse(),
+  ) : GetAccountVerifyCredentialsResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -82,15 +83,20 @@ public fun AccountsClient(configuration: ClientConfiguration = defaultClientConf
 public class DefaultAccountsClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : AccountsClient {
-  override suspend fun getAccountsVerifyCredentials(): AccountsClient.GetAccountsVerifyCredentialsResponse {
+  override suspend fun getAccountVerifyCredentials(allowNonfunctional: Boolean?): AccountsClient.GetAccountVerifyCredentialsResponse {
     try {
       val response = configuration.client.`get`("api/v1/accounts/verify_credentials") {
+        url {
+          if (allowNonfunctional != null) {
+            parameters.append("allow_nonfunctional", allowNonfunctional.toString())
+          }
+        }
       }
       return when (response.status.value) {
-        200 -> AccountsClient.GetAccountsVerifyCredentialsResponseSuccess(response.body<CredentialAccount>(), response.headers)
-        401, 403, 404, 422, 429, 503 -> AccountsClient.GetAccountsVerifyCredentialsResponseFailure401(response.body<Error>(), response.headers)
-        410 -> AccountsClient.GetAccountsVerifyCredentialsResponseFailure(response.headers)
-        else -> AccountsClient.GetAccountsVerifyCredentialsResponseUnknownFailure(response.status.value, response.headers)
+        200 -> AccountsClient.GetAccountVerifyCredentialsResponseSuccess(response.body<CredentialAccount>(), response.headers)
+        401, 403, 404, 422, 429, 503 -> AccountsClient.GetAccountVerifyCredentialsResponseFailure401(response.body<Error>(), response.headers)
+        410 -> AccountsClient.GetAccountVerifyCredentialsResponseFailure(response.headers)
+        else -> AccountsClient.GetAccountVerifyCredentialsResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -98,7 +104,7 @@ public class DefaultAccountsClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return AccountsClient.GetAccountsVerifyCredentialsResponseUnknownFailure(500)
+      return AccountsClient.GetAccountVerifyCredentialsResponseUnknownFailure(500)
     }
   }
 }

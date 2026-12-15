@@ -6,7 +6,7 @@ import kotlinx.serialization.json.JsonElement
 
 @Serializable
 public data class Rule(
-  public val hint: String? = null,
+  public val hint: String,
   public val id: String,
   public val text: String,
   public val translations: JsonElement? = null,

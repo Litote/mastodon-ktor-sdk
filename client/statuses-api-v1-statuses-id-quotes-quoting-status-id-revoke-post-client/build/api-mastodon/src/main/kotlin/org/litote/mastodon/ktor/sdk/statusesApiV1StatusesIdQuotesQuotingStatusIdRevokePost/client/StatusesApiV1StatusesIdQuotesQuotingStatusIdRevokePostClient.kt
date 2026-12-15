@@ -16,27 +16,27 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget83730355.model.Status
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.Status
 
 public interface StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient {
   /**
    * Revoke a quote post
    */
-  public suspend fun postStatusesByIdQuotesByQuotingStatusIdRevoke(id: String, quotingStatusId: String): PostStatusesByIdQuotesByQuotingStatusIdRevokeResponse
+  public suspend fun postStatusQuoteRevoke(id: String, quotingStatusId: String): PostStatusQuoteRevokeResponse
 
   @Serializable
-  public sealed class PostStatusesByIdQuotesByQuotingStatusIdRevokeResponse : OperationResponse<Status> {
+  public sealed class PostStatusQuoteRevokeResponse : OperationResponse<Status> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseSuccess(
+  public data class PostStatusQuoteRevokeResponseSuccess(
     override val body: Status,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostStatusesByIdQuotesByQuotingStatusIdRevokeResponse(),
+  ) : PostStatusQuoteRevokeResponse(),
       OperationResponseSuccess<Status> {
     /**
      * Number of requests permitted per time period
@@ -58,37 +58,37 @@ public interface StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient {
   }
 
   @Serializable
-  public data class PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseFailure401(
+  public data class PostStatusQuoteRevokeResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostStatusesByIdQuotesByQuotingStatusIdRevokeResponse(),
+  ) : PostStatusQuoteRevokeResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseFailure410(
+  public data class PostStatusQuoteRevokeResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostStatusesByIdQuotesByQuotingStatusIdRevokeResponse(),
+  ) : PostStatusQuoteRevokeResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseFailure(
+  public data class PostStatusQuoteRevokeResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostStatusesByIdQuotesByQuotingStatusIdRevokeResponse(),
+  ) : PostStatusQuoteRevokeResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseUnknownFailure(
+  public data class PostStatusQuoteRevokeResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostStatusesByIdQuotesByQuotingStatusIdRevokeResponse(),
+  ) : PostStatusQuoteRevokeResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -97,16 +97,16 @@ public fun StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient(configur
 public class DefaultStatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient {
-  override suspend fun postStatusesByIdQuotesByQuotingStatusIdRevoke(id: String, quotingStatusId: String): StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusesByIdQuotesByQuotingStatusIdRevokeResponse {
+  override suspend fun postStatusQuoteRevoke(id: String, quotingStatusId: String): StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusQuoteRevokeResponse {
     try {
       val response = configuration.client.post("api/v1/statuses/{id}/quotes/{quoting_status_id}/revoke".replace("/{id}", "/${id.encodeURLPathPart()}").replace("/{quoting_status_id}", "/${quotingStatusId.encodeURLPathPart()}")) {
       }
       return when (response.status.value) {
-        200 -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseSuccess(response.body<Status>(), response.headers)
-        401, 403, 404, 429, 503 -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseFailure401(response.body<Error>(), response.headers)
-        410 -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseFailure410(response.headers)
-        422 -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseUnknownFailure(response.status.value, response.headers)
+        200 -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusQuoteRevokeResponseSuccess(response.body<Status>(), response.headers)
+        401, 403, 404, 429, 503 -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusQuoteRevokeResponseFailure401(response.body<Error>(), response.headers)
+        410 -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusQuoteRevokeResponseFailure410(response.headers)
+        422 -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusQuoteRevokeResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusQuoteRevokeResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -114,7 +114,7 @@ public class DefaultStatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusesByIdQuotesByQuotingStatusIdRevokeResponseUnknownFailure(500)
+      return StatusesApiV1StatusesIdQuotesQuotingStatusIdRevokePostClient.PostStatusQuoteRevokeResponseUnknownFailure(500)
     }
   }
 }

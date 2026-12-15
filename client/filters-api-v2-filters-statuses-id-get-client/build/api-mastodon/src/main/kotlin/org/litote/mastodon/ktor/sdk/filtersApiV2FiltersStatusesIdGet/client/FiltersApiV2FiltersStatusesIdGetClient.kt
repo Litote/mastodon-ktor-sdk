@@ -16,27 +16,27 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget32903fc7.model.FilterStatus
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget843b5790.model.FilterStatus
 
 public interface FiltersApiV2FiltersStatusesIdGetClient {
   /**
    * View a single status filter
    */
-  public suspend fun getFiltersStatusesByIdV2(id: String): GetFiltersStatusesByIdV2Response
+  public suspend fun getFilterStatusV2(id: String): GetFilterStatusV2Response
 
   @Serializable
-  public sealed class GetFiltersStatusesByIdV2Response : OperationResponse<FilterStatus> {
+  public sealed class GetFilterStatusV2Response : OperationResponse<FilterStatus> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetFiltersStatusesByIdV2ResponseSuccess(
+  public data class GetFilterStatusV2ResponseSuccess(
     override val body: FilterStatus,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetFiltersStatusesByIdV2Response(),
+  ) : GetFilterStatusV2Response(),
       OperationResponseSuccess<FilterStatus> {
     /**
      * Number of requests permitted per time period
@@ -58,37 +58,37 @@ public interface FiltersApiV2FiltersStatusesIdGetClient {
   }
 
   @Serializable
-  public data class GetFiltersStatusesByIdV2ResponseFailure401(
+  public data class GetFilterStatusV2ResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetFiltersStatusesByIdV2Response(),
+  ) : GetFilterStatusV2Response(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetFiltersStatusesByIdV2ResponseFailure410(
+  public data class GetFilterStatusV2ResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetFiltersStatusesByIdV2Response(),
+  ) : GetFilterStatusV2Response(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetFiltersStatusesByIdV2ResponseFailure(
+  public data class GetFilterStatusV2ResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetFiltersStatusesByIdV2Response(),
+  ) : GetFilterStatusV2Response(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class GetFiltersStatusesByIdV2ResponseUnknownFailure(
+  public data class GetFilterStatusV2ResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetFiltersStatusesByIdV2Response(),
+  ) : GetFilterStatusV2Response(),
       OperationResponseUnknownFailure
 }
 
@@ -97,16 +97,16 @@ public fun FiltersApiV2FiltersStatusesIdGetClient(configuration: ClientConfigura
 public class DefaultFiltersApiV2FiltersStatusesIdGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : FiltersApiV2FiltersStatusesIdGetClient {
-  override suspend fun getFiltersStatusesByIdV2(id: String): FiltersApiV2FiltersStatusesIdGetClient.GetFiltersStatusesByIdV2Response {
+  override suspend fun getFilterStatusV2(id: String): FiltersApiV2FiltersStatusesIdGetClient.GetFilterStatusV2Response {
     try {
       val response = configuration.client.`get`("api/v2/filters/statuses/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
       }
       return when (response.status.value) {
-        200 -> FiltersApiV2FiltersStatusesIdGetClient.GetFiltersStatusesByIdV2ResponseSuccess(response.body<FilterStatus>(), response.headers)
-        401, 404, 429, 503 -> FiltersApiV2FiltersStatusesIdGetClient.GetFiltersStatusesByIdV2ResponseFailure401(response.body<Error>(), response.headers)
-        410 -> FiltersApiV2FiltersStatusesIdGetClient.GetFiltersStatusesByIdV2ResponseFailure410(response.headers)
-        422 -> FiltersApiV2FiltersStatusesIdGetClient.GetFiltersStatusesByIdV2ResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> FiltersApiV2FiltersStatusesIdGetClient.GetFiltersStatusesByIdV2ResponseUnknownFailure(response.status.value, response.headers)
+        200 -> FiltersApiV2FiltersStatusesIdGetClient.GetFilterStatusV2ResponseSuccess(response.body<FilterStatus>(), response.headers)
+        401, 404, 429, 503 -> FiltersApiV2FiltersStatusesIdGetClient.GetFilterStatusV2ResponseFailure401(response.body<Error>(), response.headers)
+        410 -> FiltersApiV2FiltersStatusesIdGetClient.GetFilterStatusV2ResponseFailure410(response.headers)
+        422 -> FiltersApiV2FiltersStatusesIdGetClient.GetFilterStatusV2ResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> FiltersApiV2FiltersStatusesIdGetClient.GetFilterStatusV2ResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -114,7 +114,7 @@ public class DefaultFiltersApiV2FiltersStatusesIdGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return FiltersApiV2FiltersStatusesIdGetClient.GetFiltersStatusesByIdV2ResponseUnknownFailure(500)
+      return FiltersApiV2FiltersStatusesIdGetClient.GetFilterStatusV2ResponseUnknownFailure(500)
     }
   }
 }

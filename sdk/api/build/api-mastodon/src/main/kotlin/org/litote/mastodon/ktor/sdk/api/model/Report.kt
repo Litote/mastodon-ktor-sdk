@@ -13,6 +13,8 @@ public data class Report(
   @SerialName("action_taken_at")
   public val actionTakenAt: String? = null,
   public val category: ReportCategoryEnum = ReportCategoryEnum.UNKNOWN_,
+  @SerialName("collection_ids")
+  public val collectionIds: List<String>? = null,
   public val comment: String,
   @SerialName("created_at")
   public val createdAt: String,

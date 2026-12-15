@@ -27,6 +27,8 @@ public enum class OAuthScope {
   READ_BLOCKS,
   @SerialName("read:bookmarks")
   READ_BOOKMARKS,
+  @SerialName("read:collections")
+  READ_COLLECTIONS,
   @SerialName("read:favourites")
   READ_FAVOURITES,
   @SerialName("read:filters")
@@ -49,6 +51,8 @@ public enum class OAuthScope {
   WRITE_BLOCKS,
   @SerialName("write:bookmarks")
   WRITE_BOOKMARKS,
+  @SerialName("write:collections")
+  WRITE_COLLECTIONS,
   @SerialName("write:conversations")
   WRITE_CONVERSATIONS,
   @SerialName("write:favourites")

@@ -7,6 +7,7 @@ import io.ktor.http.encodeURLPathPart
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -16,15 +17,15 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 import org.litote.mastodon.ktor.sdk.sharedNotificationsapiv1notificationsgetE402785c.model.Notification
 
 public interface NotificationsApiV1NotificationsIdGetClient {
   /**
    * Get a single notification
    */
-  public suspend fun getNotification(id: String): GetNotificationResponse
+  public suspend fun getNotification(id: String, supportedTypes: List<String>? = null): GetNotificationResponse
 
   @Serializable
   public sealed class GetNotificationResponse : OperationResponse<Notification> {
@@ -97,9 +98,14 @@ public fun NotificationsApiV1NotificationsIdGetClient(configuration: ClientConfi
 public class DefaultNotificationsApiV1NotificationsIdGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : NotificationsApiV1NotificationsIdGetClient {
-  override suspend fun getNotification(id: String): NotificationsApiV1NotificationsIdGetClient.GetNotificationResponse {
+  override suspend fun getNotification(id: String, supportedTypes: List<String>?): NotificationsApiV1NotificationsIdGetClient.GetNotificationResponse {
     try {
       val response = configuration.client.`get`("api/v1/notifications/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        url {
+          if (supportedTypes != null) {
+            parameters.appendAll("supported_types", supportedTypes)
+          }
+        }
       }
       return when (response.status.value) {
         200 -> NotificationsApiV1NotificationsIdGetClient.GetNotificationResponseSuccess(response.body<Notification>(), response.headers)

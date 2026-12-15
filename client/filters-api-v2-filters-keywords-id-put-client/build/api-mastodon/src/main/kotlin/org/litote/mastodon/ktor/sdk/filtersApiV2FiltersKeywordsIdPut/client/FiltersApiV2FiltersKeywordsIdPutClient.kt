@@ -21,33 +21,33 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetB0793237.model.FilterKeyword
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetCd65f97e.model.FilterKeyword
 
 public interface FiltersApiV2FiltersKeywordsIdPutClient {
   /**
    * Edit a keyword within a filter
    */
-  public suspend fun updateFiltersKeywordsByIdV2(request: UpdateFiltersKeywordsByIdV2Request, id: String): UpdateFiltersKeywordsByIdV2Response
+  public suspend fun updateFilterKeywordV2(request: UpdateFilterKeywordV2Request, id: String): UpdateFilterKeywordV2Response
 
   @Serializable
-  public data class UpdateFiltersKeywordsByIdV2Request(
+  public data class UpdateFilterKeywordV2Request(
     public val keyword: String,
     @SerialName("whole_word")
     public val wholeWord: Boolean? = null,
   )
 
   @Serializable
-  public sealed class UpdateFiltersKeywordsByIdV2Response : OperationResponse<FilterKeyword> {
+  public sealed class UpdateFilterKeywordV2Response : OperationResponse<FilterKeyword> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class UpdateFiltersKeywordsByIdV2ResponseSuccess(
+  public data class UpdateFilterKeywordV2ResponseSuccess(
     override val body: FilterKeyword,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : UpdateFiltersKeywordsByIdV2Response(),
+  ) : UpdateFilterKeywordV2Response(),
       OperationResponseSuccess<FilterKeyword> {
     /**
      * Number of requests permitted per time period
@@ -69,29 +69,29 @@ public interface FiltersApiV2FiltersKeywordsIdPutClient {
   }
 
   @Serializable
-  public data class UpdateFiltersKeywordsByIdV2ResponseFailure401(
+  public data class UpdateFilterKeywordV2ResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : UpdateFiltersKeywordsByIdV2Response(),
+  ) : UpdateFilterKeywordV2Response(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class UpdateFiltersKeywordsByIdV2ResponseFailure(
+  public data class UpdateFilterKeywordV2ResponseFailure(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : UpdateFiltersKeywordsByIdV2Response(),
+  ) : UpdateFilterKeywordV2Response(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class UpdateFiltersKeywordsByIdV2ResponseUnknownFailure(
+  public data class UpdateFilterKeywordV2ResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : UpdateFiltersKeywordsByIdV2Response(),
+  ) : UpdateFilterKeywordV2Response(),
       OperationResponseUnknownFailure
 }
 
@@ -100,17 +100,17 @@ public fun FiltersApiV2FiltersKeywordsIdPutClient(configuration: ClientConfigura
 public class DefaultFiltersApiV2FiltersKeywordsIdPutClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : FiltersApiV2FiltersKeywordsIdPutClient {
-  override suspend fun updateFiltersKeywordsByIdV2(request: FiltersApiV2FiltersKeywordsIdPutClient.UpdateFiltersKeywordsByIdV2Request, id: String): FiltersApiV2FiltersKeywordsIdPutClient.UpdateFiltersKeywordsByIdV2Response {
+  override suspend fun updateFilterKeywordV2(request: FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2Request, id: String): FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2Response {
     try {
       val response = configuration.client.put("api/v2/filters/keywords/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
         setBody(request)
         contentType(ContentType.Application.Json)
       }
       return when (response.status.value) {
-        200 -> FiltersApiV2FiltersKeywordsIdPutClient.UpdateFiltersKeywordsByIdV2ResponseSuccess(response.body<FilterKeyword>(), response.headers)
-        401, 404, 422, 429, 503 -> FiltersApiV2FiltersKeywordsIdPutClient.UpdateFiltersKeywordsByIdV2ResponseFailure401(response.body<Error>(), response.headers)
-        410 -> FiltersApiV2FiltersKeywordsIdPutClient.UpdateFiltersKeywordsByIdV2ResponseFailure(response.headers)
-        else -> FiltersApiV2FiltersKeywordsIdPutClient.UpdateFiltersKeywordsByIdV2ResponseUnknownFailure(response.status.value, response.headers)
+        200 -> FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2ResponseSuccess(response.body<FilterKeyword>(), response.headers)
+        401, 404, 422, 429, 503 -> FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2ResponseFailure401(response.body<Error>(), response.headers)
+        410 -> FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2ResponseFailure(response.headers)
+        else -> FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2ResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -118,7 +118,7 @@ public class DefaultFiltersApiV2FiltersKeywordsIdPutClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return FiltersApiV2FiltersKeywordsIdPutClient.UpdateFiltersKeywordsByIdV2ResponseUnknownFailure(500)
+      return FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2ResponseUnknownFailure(500)
     }
   }
 }

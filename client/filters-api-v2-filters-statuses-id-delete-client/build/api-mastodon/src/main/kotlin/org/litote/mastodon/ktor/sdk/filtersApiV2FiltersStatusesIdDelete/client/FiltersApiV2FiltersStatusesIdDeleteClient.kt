@@ -16,27 +16,27 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget32903fc7.model.FilterStatus
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget843b5790.model.FilterStatus
 
 public interface FiltersApiV2FiltersStatusesIdDeleteClient {
   /**
    * Remove a status from a filter group
    */
-  public suspend fun deleteFiltersStatusesByIdV2(id: String): DeleteFiltersStatusesByIdV2Response
+  public suspend fun deleteFilterStatusV2(id: String): DeleteFilterStatusV2Response
 
   @Serializable
-  public sealed class DeleteFiltersStatusesByIdV2Response : OperationResponse<FilterStatus> {
+  public sealed class DeleteFilterStatusV2Response : OperationResponse<FilterStatus> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class DeleteFiltersStatusesByIdV2ResponseSuccess(
+  public data class DeleteFilterStatusV2ResponseSuccess(
     override val body: FilterStatus,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersStatusesByIdV2Response(),
+  ) : DeleteFilterStatusV2Response(),
       OperationResponseSuccess<FilterStatus> {
     /**
      * Number of requests permitted per time period
@@ -58,37 +58,37 @@ public interface FiltersApiV2FiltersStatusesIdDeleteClient {
   }
 
   @Serializable
-  public data class DeleteFiltersStatusesByIdV2ResponseFailure401(
+  public data class DeleteFilterStatusV2ResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersStatusesByIdV2Response(),
+  ) : DeleteFilterStatusV2Response(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class DeleteFiltersStatusesByIdV2ResponseFailure410(
+  public data class DeleteFilterStatusV2ResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersStatusesByIdV2Response(),
+  ) : DeleteFilterStatusV2Response(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class DeleteFiltersStatusesByIdV2ResponseFailure(
+  public data class DeleteFilterStatusV2ResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersStatusesByIdV2Response(),
+  ) : DeleteFilterStatusV2Response(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class DeleteFiltersStatusesByIdV2ResponseUnknownFailure(
+  public data class DeleteFilterStatusV2ResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersStatusesByIdV2Response(),
+  ) : DeleteFilterStatusV2Response(),
       OperationResponseUnknownFailure
 }
 
@@ -97,16 +97,16 @@ public fun FiltersApiV2FiltersStatusesIdDeleteClient(configuration: ClientConfig
 public class DefaultFiltersApiV2FiltersStatusesIdDeleteClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : FiltersApiV2FiltersStatusesIdDeleteClient {
-  override suspend fun deleteFiltersStatusesByIdV2(id: String): FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFiltersStatusesByIdV2Response {
+  override suspend fun deleteFilterStatusV2(id: String): FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFilterStatusV2Response {
     try {
       val response = configuration.client.delete("api/v2/filters/statuses/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
       }
       return when (response.status.value) {
-        200 -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFiltersStatusesByIdV2ResponseSuccess(response.body<FilterStatus>(), response.headers)
-        401, 404, 429, 503 -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFiltersStatusesByIdV2ResponseFailure401(response.body<Error>(), response.headers)
-        410 -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFiltersStatusesByIdV2ResponseFailure410(response.headers)
-        422 -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFiltersStatusesByIdV2ResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFiltersStatusesByIdV2ResponseUnknownFailure(response.status.value, response.headers)
+        200 -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFilterStatusV2ResponseSuccess(response.body<FilterStatus>(), response.headers)
+        401, 404, 429, 503 -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFilterStatusV2ResponseFailure401(response.body<Error>(), response.headers)
+        410 -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFilterStatusV2ResponseFailure410(response.headers)
+        422 -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFilterStatusV2ResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFilterStatusV2ResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -114,7 +114,7 @@ public class DefaultFiltersApiV2FiltersStatusesIdDeleteClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFiltersStatusesByIdV2ResponseUnknownFailure(500)
+      return FiltersApiV2FiltersStatusesIdDeleteClient.DeleteFilterStatusV2ResponseUnknownFailure(500)
     }
   }
 }

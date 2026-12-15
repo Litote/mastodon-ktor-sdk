@@ -21,6 +21,8 @@ Kotlin Multiplatform SDK for the [Mastodon API](https://docs.joinmastodon.org/me
 ## Features
 
 - Ktor and kotlinx.serialization dependencies — fully KMP compatible
+- Mastodon 4.3 or later: the models follow the [mastodon-openapi](https://github.com/abraham/mastodon-openapi) spec 5.0.0,
+  whose required fields (e.g. `Notification.group_key`, `Account.indexable`) older servers do not send
 - Generate only the API operations you need from the published OpenAPI spec
 - *alpha stage* SDK for operation composition (e.g. upload an image and post a media status)
 - *alpha stage* Gradle plugin for usage with Gradle projects

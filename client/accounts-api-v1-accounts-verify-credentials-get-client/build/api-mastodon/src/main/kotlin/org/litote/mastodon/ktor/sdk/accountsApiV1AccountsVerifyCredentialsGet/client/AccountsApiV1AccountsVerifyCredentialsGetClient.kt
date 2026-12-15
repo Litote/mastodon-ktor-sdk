@@ -3,6 +3,7 @@ package org.litote.mastodon.ktor.sdk.accountsApiV1AccountsVerifyCredentialsGet.c
 import io.ktor.client.call.body
 import io.ktor.client.request.`get`
 import io.ktor.http.Headers
+import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
@@ -15,26 +16,26 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsupdatecredentialspatch02a06ece.model.CredentialAccount
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsupdatecredentialspatch14e2dc5b.model.CredentialAccount
 
 public interface AccountsApiV1AccountsVerifyCredentialsGetClient {
   /**
    * Verify account credentials
    */
-  public suspend fun getAccountsVerifyCredentials(): GetAccountsVerifyCredentialsResponse
+  public suspend fun getAccountVerifyCredentials(allowNonfunctional: Boolean? = false): GetAccountVerifyCredentialsResponse
 
   @Serializable
-  public sealed class GetAccountsVerifyCredentialsResponse : OperationResponse<CredentialAccount> {
+  public sealed class GetAccountVerifyCredentialsResponse : OperationResponse<CredentialAccount> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetAccountsVerifyCredentialsResponseSuccess(
+  public data class GetAccountVerifyCredentialsResponseSuccess(
     override val body: CredentialAccount,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsVerifyCredentialsResponse(),
+  ) : GetAccountVerifyCredentialsResponse(),
       OperationResponseSuccess<CredentialAccount> {
     /**
      * Number of requests permitted per time period
@@ -56,29 +57,29 @@ public interface AccountsApiV1AccountsVerifyCredentialsGetClient {
   }
 
   @Serializable
-  public data class GetAccountsVerifyCredentialsResponseFailure401(
+  public data class GetAccountVerifyCredentialsResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsVerifyCredentialsResponse(),
+  ) : GetAccountVerifyCredentialsResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetAccountsVerifyCredentialsResponseFailure(
+  public data class GetAccountVerifyCredentialsResponseFailure(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsVerifyCredentialsResponse(),
+  ) : GetAccountVerifyCredentialsResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetAccountsVerifyCredentialsResponseUnknownFailure(
+  public data class GetAccountVerifyCredentialsResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsVerifyCredentialsResponse(),
+  ) : GetAccountVerifyCredentialsResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -87,15 +88,20 @@ public fun AccountsApiV1AccountsVerifyCredentialsGetClient(configuration: Client
 public class DefaultAccountsApiV1AccountsVerifyCredentialsGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : AccountsApiV1AccountsVerifyCredentialsGetClient {
-  override suspend fun getAccountsVerifyCredentials(): AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountsVerifyCredentialsResponse {
+  override suspend fun getAccountVerifyCredentials(allowNonfunctional: Boolean?): AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountVerifyCredentialsResponse {
     try {
       val response = configuration.client.`get`("api/v1/accounts/verify_credentials") {
+        url {
+          if (allowNonfunctional != null) {
+            parameters.append("allow_nonfunctional", allowNonfunctional.toString())
+          }
+        }
       }
       return when (response.status.value) {
-        200 -> AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountsVerifyCredentialsResponseSuccess(response.body<CredentialAccount>(), response.headers)
-        401, 403, 404, 422, 429, 503 -> AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountsVerifyCredentialsResponseFailure401(response.body<Error>(), response.headers)
-        410 -> AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountsVerifyCredentialsResponseFailure(response.headers)
-        else -> AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountsVerifyCredentialsResponseUnknownFailure(response.status.value, response.headers)
+        200 -> AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountVerifyCredentialsResponseSuccess(response.body<CredentialAccount>(), response.headers)
+        401, 403, 404, 422, 429, 503 -> AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountVerifyCredentialsResponseFailure401(response.body<Error>(), response.headers)
+        410 -> AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountVerifyCredentialsResponseFailure(response.headers)
+        else -> AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountVerifyCredentialsResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -103,7 +109,7 @@ public class DefaultAccountsApiV1AccountsVerifyCredentialsGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountsVerifyCredentialsResponseUnknownFailure(500)
+      return AccountsApiV1AccountsVerifyCredentialsGetClient.GetAccountVerifyCredentialsResponseUnknownFailure(500)
     }
   }
 }

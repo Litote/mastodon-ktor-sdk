@@ -20,8 +20,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.CreateStatusRequest
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget83730355.model.CreateStatusResponse
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.CreateStatusResponse
 import io.ktor.client.request.`header` as setHeader
 
 public interface StatusesApiV1StatusesPostClient {
@@ -31,18 +31,18 @@ public interface StatusesApiV1StatusesPostClient {
   public suspend fun createStatus(request: CreateStatusRequest, idempotencyKey: JsonElement? = null): CreateStatusResponse
 
   @Serializable
-  public sealed class CreateStatusResponse : OperationResponse<org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget83730355.model.CreateStatusResponse> {
+  public sealed class CreateStatusResponse : OperationResponse<org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.CreateStatusResponse> {
     abstract override val headers: Headers
   }
 
   @Serializable
   public data class CreateStatusResponseSuccess(
     override val body:
-        org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget83730355.model.CreateStatusResponse,
+        org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.CreateStatusResponse,
     @Transient
     override val headers: Headers = Headers.Empty,
   ) : CreateStatusResponse(),
-      OperationResponseSuccess<org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget83730355.model.CreateStatusResponse> {
+      OperationResponseSuccess<org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.CreateStatusResponse> {
     /**
      * Number of requests permitted per time period
      */

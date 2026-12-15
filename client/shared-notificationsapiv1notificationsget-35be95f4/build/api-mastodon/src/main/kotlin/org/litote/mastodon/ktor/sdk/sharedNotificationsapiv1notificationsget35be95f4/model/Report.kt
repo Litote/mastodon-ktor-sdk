@@ -5,7 +5,7 @@ import kotlin.String
 import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersgetB7d593a6.model.Account
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersgetBd1e5bee.model.Account
 
 @Serializable
 public data class Report(
@@ -14,6 +14,8 @@ public data class Report(
   @SerialName("action_taken_at")
   public val actionTakenAt: String? = null,
   public val category: ReportCategoryEnum = ReportCategoryEnum.UNKNOWN_,
+  @SerialName("collection_ids")
+  public val collectionIds: List<String>? = null,
   public val comment: String,
   @SerialName("created_at")
   public val createdAt: String,

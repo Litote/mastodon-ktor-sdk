@@ -18,8 +18,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 import org.litote.mastodon.ktor.sdk.sharedNotificationsapiv1notificationsget1a339ee3.model.NotificationTypeEnum
 import org.litote.mastodon.ktor.sdk.sharedNotificationsapiv1notificationsgetE402785c.model.Notification
 
@@ -35,6 +35,7 @@ public interface NotificationsApiV1NotificationsGetClient {
     maxId: String? = null,
     minId: String? = null,
     sinceId: String? = null,
+    supportedTypes: List<String>? = null,
     types: List<NotificationTypeEnum>? = null,
   ): GetNotificationsResponse
 
@@ -123,6 +124,7 @@ public class DefaultNotificationsApiV1NotificationsGetClient(
     maxId: String?,
     minId: String?,
     sinceId: String?,
+    supportedTypes: List<String>?,
     types: List<NotificationTypeEnum>?,
   ): NotificationsApiV1NotificationsGetClient.GetNotificationsResponse {
     try {
@@ -148,6 +150,9 @@ public class DefaultNotificationsApiV1NotificationsGetClient(
           }
           if (sinceId != null) {
             parameters.append("since_id", sinceId)
+          }
+          if (supportedTypes != null) {
+            parameters.appendAll("supported_types", supportedTypes)
           }
           if (types != null) {
             parameters.appendAll("types", types.map { it.serialName() })

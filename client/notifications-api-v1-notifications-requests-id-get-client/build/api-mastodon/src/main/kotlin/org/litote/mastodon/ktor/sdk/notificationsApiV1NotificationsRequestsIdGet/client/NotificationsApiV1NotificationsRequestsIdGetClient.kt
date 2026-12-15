@@ -16,27 +16,27 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 import org.litote.mastodon.ktor.sdk.sharedNotificationsapiv1notificationsrequestsget7fa167cd.model.NotificationRequest
 
 public interface NotificationsApiV1NotificationsRequestsIdGetClient {
   /**
    * Get a single notification request
    */
-  public suspend fun getNotificationsRequestsById(id: String): GetNotificationsRequestsByIdResponse
+  public suspend fun getNotificationRequest(id: String): GetNotificationRequestResponse
 
   @Serializable
-  public sealed class GetNotificationsRequestsByIdResponse : OperationResponse<NotificationRequest> {
+  public sealed class GetNotificationRequestResponse : OperationResponse<NotificationRequest> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetNotificationsRequestsByIdResponseSuccess(
+  public data class GetNotificationRequestResponseSuccess(
     override val body: NotificationRequest,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsByIdResponse(),
+  ) : GetNotificationRequestResponse(),
       OperationResponseSuccess<NotificationRequest> {
     /**
      * Number of requests permitted per time period
@@ -58,37 +58,37 @@ public interface NotificationsApiV1NotificationsRequestsIdGetClient {
   }
 
   @Serializable
-  public data class GetNotificationsRequestsByIdResponseFailure401(
+  public data class GetNotificationRequestResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsByIdResponse(),
+  ) : GetNotificationRequestResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetNotificationsRequestsByIdResponseFailure410(
+  public data class GetNotificationRequestResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsByIdResponse(),
+  ) : GetNotificationRequestResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetNotificationsRequestsByIdResponseFailure(
+  public data class GetNotificationRequestResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsByIdResponse(),
+  ) : GetNotificationRequestResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class GetNotificationsRequestsByIdResponseUnknownFailure(
+  public data class GetNotificationRequestResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsByIdResponse(),
+  ) : GetNotificationRequestResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -97,16 +97,16 @@ public fun NotificationsApiV1NotificationsRequestsIdGetClient(configuration: Cli
 public class DefaultNotificationsApiV1NotificationsRequestsIdGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : NotificationsApiV1NotificationsRequestsIdGetClient {
-  override suspend fun getNotificationsRequestsById(id: String): NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationsRequestsByIdResponse {
+  override suspend fun getNotificationRequest(id: String): NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponse {
     try {
       val response = configuration.client.`get`("api/v1/notifications/requests/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
       }
       return when (response.status.value) {
-        200 -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationsRequestsByIdResponseSuccess(response.body<NotificationRequest>(), response.headers)
-        401, 404, 429, 503 -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationsRequestsByIdResponseFailure401(response.body<Error>(), response.headers)
-        410 -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationsRequestsByIdResponseFailure410(response.headers)
-        422 -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationsRequestsByIdResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationsRequestsByIdResponseUnknownFailure(response.status.value, response.headers)
+        200 -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponseSuccess(response.body<NotificationRequest>(), response.headers)
+        401, 404, 429, 503 -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponseFailure401(response.body<Error>(), response.headers)
+        410 -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponseFailure410(response.headers)
+        422 -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -114,7 +114,7 @@ public class DefaultNotificationsApiV1NotificationsRequestsIdGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationsRequestsByIdResponseUnknownFailure(500)
+      return NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponseUnknownFailure(500)
     }
   }
 }

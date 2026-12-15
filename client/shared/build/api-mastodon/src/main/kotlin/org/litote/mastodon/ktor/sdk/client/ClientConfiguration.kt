@@ -3,7 +3,6 @@ package org.litote.mastodon.ktor.sdk.client
 import io.ktor.client.HttpClient
 import io.ktor.client.HttpClientConfig
 import io.ktor.client.engine.HttpClientEngineFactory
-import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.UserAgent
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.defaultRequest
@@ -23,7 +22,7 @@ public class ClientConfiguration(
   public val logLevel: LogLevel = LogLevel.HEADERS,
   public val accessToken: String? = null,
   public val userAgent: String? = null,
-  public val engine: HttpClientEngineFactory<*> = CIO,
+  public val engine: HttpClientEngineFactory<*>? = null,
   public val json: Json = Json { 
       ignoreUnknownKeys = true
       coerceInputValues = true
@@ -33,7 +32,8 @@ public class ClientConfiguration(
   },
   public val httpClientConfig:
       HttpClientConfig<*>.() -> Unit = defaultHttpClientConfig(baseUrl, json, logLevel, userAgent, httpClientAuthorization),
-  public val client: HttpClient = HttpClient(engine) { httpClientConfig() },
+  public val client:
+      HttpClient = engine?.let { HttpClient(it) { httpClientConfig() } } ?: HttpClient { httpClientConfig() },
   public val exceptionLogger:
       Throwable.() -> Unit = { io.github.oshai.kotlinlogging.KotlinLogging.logger("ClientConfiguration").error(this) { "error" } },
 ) {

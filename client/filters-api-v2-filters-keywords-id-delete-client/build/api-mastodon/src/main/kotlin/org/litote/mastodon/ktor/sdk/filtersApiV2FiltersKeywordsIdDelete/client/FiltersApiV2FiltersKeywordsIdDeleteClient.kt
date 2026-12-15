@@ -16,25 +16,25 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 
 public interface FiltersApiV2FiltersKeywordsIdDeleteClient {
   /**
    * Remove keywords from a filter
    */
-  public suspend fun deleteFiltersKeywordsByIdV2(id: String): DeleteFiltersKeywordsByIdV2Response
+  public suspend fun deleteFilterKeywordV2(id: String): DeleteFilterKeywordV2Response
 
   @Serializable
-  public sealed class DeleteFiltersKeywordsByIdV2Response : OperationResponse<Unit> {
+  public sealed class DeleteFilterKeywordV2Response : OperationResponse<Unit> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class DeleteFiltersKeywordsByIdV2ResponseSuccess(
+  public data class DeleteFilterKeywordV2ResponseSuccess(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersKeywordsByIdV2Response(),
+  ) : DeleteFilterKeywordV2Response(),
       OperationResponseSuccess<Unit> {
     override val body: Unit
       get() = Unit
@@ -59,37 +59,37 @@ public interface FiltersApiV2FiltersKeywordsIdDeleteClient {
   }
 
   @Serializable
-  public data class DeleteFiltersKeywordsByIdV2ResponseFailure401(
+  public data class DeleteFilterKeywordV2ResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersKeywordsByIdV2Response(),
+  ) : DeleteFilterKeywordV2Response(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class DeleteFiltersKeywordsByIdV2ResponseFailure410(
+  public data class DeleteFilterKeywordV2ResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersKeywordsByIdV2Response(),
+  ) : DeleteFilterKeywordV2Response(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class DeleteFiltersKeywordsByIdV2ResponseFailure(
+  public data class DeleteFilterKeywordV2ResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersKeywordsByIdV2Response(),
+  ) : DeleteFilterKeywordV2Response(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class DeleteFiltersKeywordsByIdV2ResponseUnknownFailure(
+  public data class DeleteFilterKeywordV2ResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteFiltersKeywordsByIdV2Response(),
+  ) : DeleteFilterKeywordV2Response(),
       OperationResponseUnknownFailure
 }
 
@@ -98,16 +98,16 @@ public fun FiltersApiV2FiltersKeywordsIdDeleteClient(configuration: ClientConfig
 public class DefaultFiltersApiV2FiltersKeywordsIdDeleteClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : FiltersApiV2FiltersKeywordsIdDeleteClient {
-  override suspend fun deleteFiltersKeywordsByIdV2(id: String): FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFiltersKeywordsByIdV2Response {
+  override suspend fun deleteFilterKeywordV2(id: String): FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2Response {
     try {
       val response = configuration.client.delete("api/v2/filters/keywords/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
       }
       return when (response.status.value) {
-        200 -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFiltersKeywordsByIdV2ResponseSuccess(response.headers)
-        401, 404, 429, 503 -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFiltersKeywordsByIdV2ResponseFailure401(response.body<Error>(), response.headers)
-        410 -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFiltersKeywordsByIdV2ResponseFailure410(response.headers)
-        422 -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFiltersKeywordsByIdV2ResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFiltersKeywordsByIdV2ResponseUnknownFailure(response.status.value, response.headers)
+        200 -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2ResponseSuccess(response.headers)
+        401, 404, 429, 503 -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2ResponseFailure401(response.body<Error>(), response.headers)
+        410 -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2ResponseFailure410(response.headers)
+        422 -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2ResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2ResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -115,7 +115,7 @@ public class DefaultFiltersApiV2FiltersKeywordsIdDeleteClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFiltersKeywordsByIdV2ResponseUnknownFailure(500)
+      return FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2ResponseUnknownFailure(500)
     }
   }
 }

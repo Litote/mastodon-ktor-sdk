@@ -7,18 +7,18 @@ import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.serializer
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersgetB7d593a6.model.Account
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersgetBd1e5bee.model.Account
 import org.litote.mastodon.ktor.sdk.sharedInstanceapiv1instanceget2050c4cc.model.Rule
 
 @Serializable
 public data class Instance(
   @SerialName("api_versions")
-  public val apiVersions: ApiVersions? = null,
+  public val apiVersions: ApiVersions,
   public val configuration: Configuration,
   public val contact: Contact,
   public val description: String,
   public val domain: String,
-  public val icon: List<InstanceIcon>? = null,
+  public val icon: List<InstanceIcon>,
   public val languages: List<String>,
   public val registrations: Registrations,
   public val rules: List<Rule>,
@@ -28,15 +28,17 @@ public data class Instance(
   public val title: String,
   public val usage: Usage,
   public val version: String,
+  public val wrapstodon: String? = null,
 ) {
   @Serializable
   public data class ApiVersions(
-    public val mastodon: Long? = null,
+    public val mastodon: Long,
   )
 
   @Serializable
   public data class Configuration(
     public val accounts: Accounts,
+    public val collections: Collections? = null,
     @SerialName("limited_federation")
     public val limitedFederation: Boolean? = null,
     @SerialName("media_attachments")
@@ -47,19 +49,38 @@ public data class Instance(
     public val timelinesAccess: TimelinesAccess? = null,
     public val translation: Translation,
     public val urls: Urls,
+    public val vapid: Vapid? = null,
   ) {
     @Serializable
     public data class Accounts(
+      @SerialName("max_avatar_description_length")
+      public val maxAvatarDescriptionLength: Long? = null,
+      @SerialName("max_display_name_length")
+      public val maxDisplayNameLength: Long? = null,
       @SerialName("max_featured_tags")
       public val maxFeaturedTags: Long,
+      @SerialName("max_header_description_length")
+      public val maxHeaderDescriptionLength: Long? = null,
+      @SerialName("max_note_length")
+      public val maxNoteLength: Long? = null,
       @SerialName("max_pinned_statuses")
-      public val maxPinnedStatuses: Long? = null,
+      public val maxPinnedStatuses: Long,
       @SerialName("max_profile_fields")
       public val maxProfileFields: Long? = null,
       @SerialName("profile_field_name_limit")
       public val profileFieldNameLimit: Long? = null,
       @SerialName("profile_field_value_limit")
       public val profileFieldValueLimit: Long? = null,
+    )
+
+    @Serializable
+    public data class Collections(
+      @SerialName("max_description_length")
+      public val maxDescriptionLength: Long? = null,
+      @SerialName("max_items")
+      public val maxItems: Long? = null,
+      @SerialName("max_name_length")
+      public val maxNameLength: Long? = null,
     )
 
     @Serializable
@@ -225,6 +246,12 @@ public data class Instance(
       @SerialName("terms_of_service")
       public val termsOfService: String? = null,
     )
+
+    @Serializable
+    public data class Vapid(
+      @SerialName("public_key")
+      public val publicKey: String,
+    )
   }
 
   @Serializable
@@ -241,6 +268,7 @@ public data class Instance(
     public val message: String? = null,
     @SerialName("min_age")
     public val minAge: Long? = null,
+    public val oauth: Boolean? = null,
     @SerialName("reason_required")
     public val reasonRequired: Boolean? = null,
     public val url: String? = null,
@@ -249,6 +277,7 @@ public data class Instance(
   @Serializable
   public data class Thumbnail(
     public val blurhash: String? = null,
+    public val description: String? = null,
     public val url: String,
     public val versions: Versions? = null,
   ) {

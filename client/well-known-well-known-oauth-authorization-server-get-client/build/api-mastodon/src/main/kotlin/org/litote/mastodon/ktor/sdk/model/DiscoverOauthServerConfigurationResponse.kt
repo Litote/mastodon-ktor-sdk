@@ -17,6 +17,8 @@ public data class DiscoverOauthServerConfigurationResponse(
   @SerialName("grant_types_supported")
   public val grantTypesSupported: List<String>,
   public val issuer: String,
+  @SerialName("prompt_values_supported")
+  public val promptValuesSupported: List<String>,
   @SerialName("response_modes_supported")
   public val responseModesSupported: List<String>,
   @SerialName("response_types_supported")

@@ -4,6 +4,7 @@ import io.ktor.client.call.body
 import io.ktor.client.request.`get`
 import io.ktor.http.Headers
 import kotlin.Any
+import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
@@ -18,15 +19,19 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget83730355.model.Status
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.Status
 
 public interface TimelinesApiV1TimelinesHomeGetClient {
   /**
    * View home timeline
    */
   public suspend fun getTimelineHome(
+    excludeDirect: Boolean? = null,
+    excludeQuotes: Boolean? = null,
+    excludeReblogs: Boolean? = null,
+    excludeReplies: Boolean? = null,
     limit: Long? = 20,
     maxId: String? = null,
     minId: String? = null,
@@ -145,6 +150,10 @@ public class DefaultTimelinesApiV1TimelinesHomeGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : TimelinesApiV1TimelinesHomeGetClient {
   override suspend fun getTimelineHome(
+    excludeDirect: Boolean?,
+    excludeQuotes: Boolean?,
+    excludeReblogs: Boolean?,
+    excludeReplies: Boolean?,
     limit: Long?,
     maxId: String?,
     minId: String?,
@@ -153,6 +162,18 @@ public class DefaultTimelinesApiV1TimelinesHomeGetClient(
     try {
       val response = configuration.client.`get`("api/v1/timelines/home") {
         url {
+          if (excludeDirect != null) {
+            parameters.append("exclude_direct", excludeDirect.toString())
+          }
+          if (excludeQuotes != null) {
+            parameters.append("exclude_quotes", excludeQuotes.toString())
+          }
+          if (excludeReblogs != null) {
+            parameters.append("exclude_reblogs", excludeReblogs.toString())
+          }
+          if (excludeReplies != null) {
+            parameters.append("exclude_replies", excludeReplies.toString())
+          }
           if (limit != null) {
             parameters.append("limit", limit.toString())
           }

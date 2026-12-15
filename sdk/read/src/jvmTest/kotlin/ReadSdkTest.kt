@@ -29,7 +29,7 @@ class ReadSdkTest {
         """
         {
           "id": "1",
-          "acct": "test",
+          "acct": "test", "indexable": false,
           "username": "test",
           "avatar": "https://example.com/avatar.jpg",
           "avatar_static": "https://example.com/avatar.jpg",
@@ -72,14 +72,14 @@ class ReadSdkTest {
         """.trimIndent()
 
     private val notificationJson =
-        """{"id": "n1", "type": "mention", "created_at": "2024-01-01T00:00:00Z", "account": $accountJson, "status": $statusJson}"""
+        """{"id": "n1", "type": "mention", "group_key": "ungrouped-n1", "created_at": "2024-01-01T00:00:00Z", "account": $accountJson, "status": $statusJson}"""
 
     private val credentialAccountJson =
         accountJson.trimEnd().removeSuffix("}") +
             """
             ,
               "role": {"id": "-99", "name": "", "color": "", "permissions": "0", "highlighted": false},
-              "source": {"fields": [], "follow_requests_count": 0, "note": "", "privacy": "public", "sensitive": false}
+              "source": {"fields": [], "follow_requests_count": 0, "indexable": false, "note": "", "privacy": "public", "sensitive": false}
             }
             """.trimIndent()
 
@@ -88,7 +88,7 @@ class ReadSdkTest {
         {
           "accounts": [$accountJson],
           "statuses": [$statusJson],
-          "hashtags": [{"name": "kotlin", "url": "https://mastodon.social/tags/kotlin", "history": []}]
+          "hashtags": [{"id": "1", "name": "kotlin", "url": "https://mastodon.social/tags/kotlin", "history": []}]
         }
         """.trimIndent()
 

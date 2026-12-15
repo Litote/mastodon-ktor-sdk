@@ -18,33 +18,33 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget83730355.model.Status
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.Status
 
 public interface TimelinesApiV1TimelinesListListIdGetClient {
   /**
    * View list timeline
    */
-  public suspend fun getTimelinesListByListId(
+  public suspend fun getTimelineList(
     listId: String,
     limit: Long? = 20,
     maxId: String? = null,
     minId: String? = null,
     sinceId: String? = null,
-  ): GetTimelinesListByListIdResponse
+  ): GetTimelineListResponse
 
   @Serializable
-  public sealed class GetTimelinesListByListIdResponse : OperationResponse<List<Status>> {
+  public sealed class GetTimelineListResponse : OperationResponse<List<Status>> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetTimelinesListByListIdResponseSuccess(
+  public data class GetTimelineListResponseSuccess(
     override val body: List<Status>,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesListByListIdResponse(),
+  ) : GetTimelineListResponse(),
       OperationResponseSuccess<List<Status>> {
     /**
      * Pagination links for browsing older or newer results. Format: Link: <https://mastodon.example/api/v1/endpoint?max_id=7163058>; rel="next", <https://mastodon.example/api/v1/endpoint?min_id=7275607>; rel="prev". See [RFC 8288](https://www.rfc-editor.org/rfc/rfc8288) for more information.
@@ -72,37 +72,37 @@ public interface TimelinesApiV1TimelinesListListIdGetClient {
   }
 
   @Serializable
-  public data class GetTimelinesListByListIdResponseFailure401(
+  public data class GetTimelineListResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesListByListIdResponse(),
+  ) : GetTimelineListResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetTimelinesListByListIdResponseFailure410(
+  public data class GetTimelineListResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesListByListIdResponse(),
+  ) : GetTimelineListResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetTimelinesListByListIdResponseFailure(
+  public data class GetTimelineListResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesListByListIdResponse(),
+  ) : GetTimelineListResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class GetTimelinesListByListIdResponseUnknownFailure(
+  public data class GetTimelineListResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesListByListIdResponse(),
+  ) : GetTimelineListResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -111,13 +111,13 @@ public fun TimelinesApiV1TimelinesListListIdGetClient(configuration: ClientConfi
 public class DefaultTimelinesApiV1TimelinesListListIdGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : TimelinesApiV1TimelinesListListIdGetClient {
-  override suspend fun getTimelinesListByListId(
+  override suspend fun getTimelineList(
     listId: String,
     limit: Long?,
     maxId: String?,
     minId: String?,
     sinceId: String?,
-  ): TimelinesApiV1TimelinesListListIdGetClient.GetTimelinesListByListIdResponse {
+  ): TimelinesApiV1TimelinesListListIdGetClient.GetTimelineListResponse {
     try {
       val response = configuration.client.`get`("api/v1/timelines/list/{list_id}".replace("/{list_id}", "/${listId.encodeURLPathPart()}")) {
         url {
@@ -136,11 +136,11 @@ public class DefaultTimelinesApiV1TimelinesListListIdGetClient(
         }
       }
       return when (response.status.value) {
-        200 -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelinesListByListIdResponseSuccess(response.body<List<Status>>(), response.headers)
-        401, 404, 429, 503 -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelinesListByListIdResponseFailure401(response.body<Error>(), response.headers)
-        410 -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelinesListByListIdResponseFailure410(response.headers)
-        422 -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelinesListByListIdResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelinesListByListIdResponseUnknownFailure(response.status.value, response.headers)
+        200 -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelineListResponseSuccess(response.body<List<Status>>(), response.headers)
+        401, 404, 429, 503 -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelineListResponseFailure401(response.body<Error>(), response.headers)
+        410 -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelineListResponseFailure410(response.headers)
+        422 -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelineListResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> TimelinesApiV1TimelinesListListIdGetClient.GetTimelineListResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -148,7 +148,7 @@ public class DefaultTimelinesApiV1TimelinesListListIdGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return TimelinesApiV1TimelinesListListIdGetClient.GetTimelinesListByListIdResponseUnknownFailure(500)
+      return TimelinesApiV1TimelinesListListIdGetClient.GetTimelineListResponseUnknownFailure(500)
     }
   }
 }

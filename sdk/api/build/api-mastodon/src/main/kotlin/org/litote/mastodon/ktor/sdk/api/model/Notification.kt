@@ -7,11 +7,13 @@ import kotlinx.serialization.Serializable
 @Serializable
 public data class Notification(
   public val account: Account,
+  public val collection: Collection? = null,
   @SerialName("created_at")
   public val createdAt: String,
   public val event: RelationshipSeveranceEvent? = null,
+  public val fallback: NotificationFallback? = null,
   @SerialName("group_key")
-  public val groupKey: String? = null,
+  public val groupKey: String,
   public val id: String,
   @SerialName("moderation_warning")
   public val moderationWarning: AccountWarning? = null,

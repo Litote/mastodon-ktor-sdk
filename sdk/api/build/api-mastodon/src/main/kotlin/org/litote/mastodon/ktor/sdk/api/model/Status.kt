@@ -50,6 +50,8 @@ public data class Status(
   public val sensitive: Boolean,
   @SerialName("spoiler_text")
   public val spoilerText: String,
+  @SerialName("tagged_collections")
+  public val taggedCollections: List<Collection>? = null,
   public val tags: List<StatusTag>,
   public val text: String? = null,
   public val uri: String,

@@ -17,32 +17,32 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 import org.litote.mastodon.ktor.sdk.sharedNotificationsapiv1notificationsunreadcountget188564c9.model.CountResponse
 
 public interface NotificationsApiV1NotificationsUnreadCountGetClient {
   /**
    * Get the number of unread notifications
    */
-  public suspend fun getNotificationsUnreadCount(
+  public suspend fun getNotificationUnreadCount(
     accountId: String? = null,
     excludeTypes: List<String>? = null,
     limit: Long? = 100,
     types: List<String>? = null,
-  ): GetNotificationsUnreadCountResponse
+  ): GetNotificationUnreadCountResponse
 
   @Serializable
-  public sealed class GetNotificationsUnreadCountResponse : OperationResponse<CountResponse> {
+  public sealed class GetNotificationUnreadCountResponse : OperationResponse<CountResponse> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetNotificationsUnreadCountResponseSuccess(
+  public data class GetNotificationUnreadCountResponseSuccess(
     override val body: CountResponse,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsUnreadCountResponse(),
+  ) : GetNotificationUnreadCountResponse(),
       OperationResponseSuccess<CountResponse> {
     /**
      * Number of requests permitted per time period
@@ -64,37 +64,37 @@ public interface NotificationsApiV1NotificationsUnreadCountGetClient {
   }
 
   @Serializable
-  public data class GetNotificationsUnreadCountResponseFailure401(
+  public data class GetNotificationUnreadCountResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsUnreadCountResponse(),
+  ) : GetNotificationUnreadCountResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetNotificationsUnreadCountResponseFailure410(
+  public data class GetNotificationUnreadCountResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsUnreadCountResponse(),
+  ) : GetNotificationUnreadCountResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetNotificationsUnreadCountResponseFailure(
+  public data class GetNotificationUnreadCountResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsUnreadCountResponse(),
+  ) : GetNotificationUnreadCountResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class GetNotificationsUnreadCountResponseUnknownFailure(
+  public data class GetNotificationUnreadCountResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsUnreadCountResponse(),
+  ) : GetNotificationUnreadCountResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -103,12 +103,12 @@ public fun NotificationsApiV1NotificationsUnreadCountGetClient(configuration: Cl
 public class DefaultNotificationsApiV1NotificationsUnreadCountGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : NotificationsApiV1NotificationsUnreadCountGetClient {
-  override suspend fun getNotificationsUnreadCount(
+  override suspend fun getNotificationUnreadCount(
     accountId: String?,
     excludeTypes: List<String>?,
     limit: Long?,
     types: List<String>?,
-  ): NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationsUnreadCountResponse {
+  ): NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationUnreadCountResponse {
     try {
       val response = configuration.client.`get`("api/v1/notifications/unread_count") {
         url {
@@ -127,11 +127,11 @@ public class DefaultNotificationsApiV1NotificationsUnreadCountGetClient(
         }
       }
       return when (response.status.value) {
-        200 -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationsUnreadCountResponseSuccess(response.body<CountResponse>(), response.headers)
-        401, 404, 429, 503 -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationsUnreadCountResponseFailure401(response.body<Error>(), response.headers)
-        410 -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationsUnreadCountResponseFailure410(response.headers)
-        422 -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationsUnreadCountResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationsUnreadCountResponseUnknownFailure(response.status.value, response.headers)
+        200 -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationUnreadCountResponseSuccess(response.body<CountResponse>(), response.headers)
+        401, 404, 429, 503 -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationUnreadCountResponseFailure401(response.body<Error>(), response.headers)
+        410 -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationUnreadCountResponseFailure410(response.headers)
+        422 -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationUnreadCountResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationUnreadCountResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -139,7 +139,7 @@ public class DefaultNotificationsApiV1NotificationsUnreadCountGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationsUnreadCountResponseUnknownFailure(500)
+      return NotificationsApiV1NotificationsUnreadCountGetClient.GetNotificationUnreadCountResponseUnknownFailure(500)
     }
   }
 }

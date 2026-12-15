@@ -19,15 +19,15 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget83730355.model.Status
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.Status
 
 public interface TimelinesApiV1TimelinesTagHashtagGetClient {
   /**
    * View hashtag timeline
    */
-  public suspend fun getTimelinesTagByHashtag(
+  public suspend fun getTimelineTagByHashtag(
     hashtag: String,
     all: List<String>? = null,
     any: List<String>? = null,
@@ -39,19 +39,19 @@ public interface TimelinesApiV1TimelinesTagHashtagGetClient {
     onlyMedia: Boolean? = false,
     remote: Boolean? = false,
     sinceId: String? = null,
-  ): GetTimelinesTagByHashtagResponse
+  ): GetTimelineTagByHashtagResponse
 
   @Serializable
-  public sealed class GetTimelinesTagByHashtagResponse : OperationResponse<List<Status>> {
+  public sealed class GetTimelineTagByHashtagResponse : OperationResponse<List<Status>> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetTimelinesTagByHashtagResponseSuccess(
+  public data class GetTimelineTagByHashtagResponseSuccess(
     override val body: List<Status>,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesTagByHashtagResponse(),
+  ) : GetTimelineTagByHashtagResponse(),
       OperationResponseSuccess<List<Status>> {
     /**
      * Pagination links for browsing older or newer results. Format: Link: <https://mastodon.example/api/v1/endpoint?max_id=7163058>; rel="next", <https://mastodon.example/api/v1/endpoint?min_id=7275607>; rel="prev". See [RFC 8288](https://www.rfc-editor.org/rfc/rfc8288) for more information.
@@ -79,37 +79,37 @@ public interface TimelinesApiV1TimelinesTagHashtagGetClient {
   }
 
   @Serializable
-  public data class GetTimelinesTagByHashtagResponseFailure401(
+  public data class GetTimelineTagByHashtagResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesTagByHashtagResponse(),
+  ) : GetTimelineTagByHashtagResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetTimelinesTagByHashtagResponseFailure410(
+  public data class GetTimelineTagByHashtagResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesTagByHashtagResponse(),
+  ) : GetTimelineTagByHashtagResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetTimelinesTagByHashtagResponseFailure(
+  public data class GetTimelineTagByHashtagResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesTagByHashtagResponse(),
+  ) : GetTimelineTagByHashtagResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class GetTimelinesTagByHashtagResponseUnknownFailure(
+  public data class GetTimelineTagByHashtagResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTimelinesTagByHashtagResponse(),
+  ) : GetTimelineTagByHashtagResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -118,7 +118,7 @@ public fun TimelinesApiV1TimelinesTagHashtagGetClient(configuration: ClientConfi
 public class DefaultTimelinesApiV1TimelinesTagHashtagGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : TimelinesApiV1TimelinesTagHashtagGetClient {
-  override suspend fun getTimelinesTagByHashtag(
+  override suspend fun getTimelineTagByHashtag(
     hashtag: String,
     all: List<String>?,
     any: List<String>?,
@@ -130,7 +130,7 @@ public class DefaultTimelinesApiV1TimelinesTagHashtagGetClient(
     onlyMedia: Boolean?,
     remote: Boolean?,
     sinceId: String?,
-  ): TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelinesTagByHashtagResponse {
+  ): TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelineTagByHashtagResponse {
     try {
       val response = configuration.client.`get`("api/v1/timelines/tag/{hashtag}".replace("/{hashtag}", "/${hashtag.encodeURLPathPart()}")) {
         url {
@@ -167,11 +167,11 @@ public class DefaultTimelinesApiV1TimelinesTagHashtagGetClient(
         }
       }
       return when (response.status.value) {
-        200 -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelinesTagByHashtagResponseSuccess(response.body<List<Status>>(), response.headers)
-        401, 404, 429, 503 -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelinesTagByHashtagResponseFailure401(response.body<Error>(), response.headers)
-        410 -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelinesTagByHashtagResponseFailure410(response.headers)
-        422 -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelinesTagByHashtagResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelinesTagByHashtagResponseUnknownFailure(response.status.value, response.headers)
+        200 -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelineTagByHashtagResponseSuccess(response.body<List<Status>>(), response.headers)
+        401, 404, 429, 503 -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelineTagByHashtagResponseFailure401(response.body<Error>(), response.headers)
+        410 -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelineTagByHashtagResponseFailure410(response.headers)
+        422 -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelineTagByHashtagResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelineTagByHashtagResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -179,7 +179,7 @@ public class DefaultTimelinesApiV1TimelinesTagHashtagGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelinesTagByHashtagResponseUnknownFailure(500)
+      return TimelinesApiV1TimelinesTagHashtagGetClient.GetTimelineTagByHashtagResponseUnknownFailure(500)
     }
   }
 }

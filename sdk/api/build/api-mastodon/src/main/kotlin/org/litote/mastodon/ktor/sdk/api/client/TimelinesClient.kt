@@ -4,6 +4,7 @@ import io.ktor.client.call.body
 import io.ktor.client.request.`get`
 import io.ktor.http.Headers
 import kotlin.Any
+import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
@@ -22,6 +23,10 @@ public interface TimelinesClient {
    * View home timeline
    */
   public suspend fun getTimelineHome(
+    excludeDirect: Boolean? = null,
+    excludeQuotes: Boolean? = null,
+    excludeReblogs: Boolean? = null,
+    excludeReplies: Boolean? = null,
     limit: Long? = 20,
     maxId: String? = null,
     minId: String? = null,
@@ -140,6 +145,10 @@ public class DefaultTimelinesClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : TimelinesClient {
   override suspend fun getTimelineHome(
+    excludeDirect: Boolean?,
+    excludeQuotes: Boolean?,
+    excludeReblogs: Boolean?,
+    excludeReplies: Boolean?,
     limit: Long?,
     maxId: String?,
     minId: String?,
@@ -148,6 +157,18 @@ public class DefaultTimelinesClient(
     try {
       val response = configuration.client.`get`("api/v1/timelines/home") {
         url {
+          if (excludeDirect != null) {
+            parameters.append("exclude_direct", excludeDirect.toString())
+          }
+          if (excludeQuotes != null) {
+            parameters.append("exclude_quotes", excludeQuotes.toString())
+          }
+          if (excludeReblogs != null) {
+            parameters.append("exclude_reblogs", excludeReblogs.toString())
+          }
+          if (excludeReplies != null) {
+            parameters.append("exclude_replies", excludeReplies.toString())
+          }
           if (limit != null) {
             parameters.append("limit", limit.toString())
           }

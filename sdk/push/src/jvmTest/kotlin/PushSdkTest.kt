@@ -34,7 +34,7 @@ class PushSdkTest {
     private val subscriptionJson =
         """
         {
-          "id": "328183",
+          "id": 328183,
           "endpoint": "https://bot.example.com/push/a",
           "standard": true,
           "alerts": {
@@ -89,7 +89,7 @@ class PushSdkTest {
                 )
 
             val subscription = assertIs<WebPushSubscription>(assertIs<ReadResult.Success<*>>(result).value)
-            assertEquals("328183", subscription.id)
+            assertEquals(328183L, subscription.id)
             val request = requests.single()
             assertEquals(HttpMethod.Post, request.method)
             assertEquals("/api/v1/push/subscription", request.url.encodedPath)

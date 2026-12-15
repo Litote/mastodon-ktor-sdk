@@ -21,7 +21,7 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
 import org.litote.mastodon.ktor.sdk.sharedNotificationsapiv1notificationsget35be95f4.model.Report
 import org.litote.mastodon.ktor.sdk.sharedNotificationsapiv1notificationsget35be95f4.model.ReportCategoryEnum
 
@@ -36,6 +36,8 @@ public interface ReportsApiV1ReportsPostClient {
     @SerialName("account_id")
     public val accountId: String,
     public val category: ReportCategoryEnum? = null,
+    @SerialName("collection_ids")
+    public val collectionIds: List<String>? = null,
     public val comment: String? = null,
     public val forward: Boolean? = false,
     @SerialName("rule_ids")
