@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0](https://github.com/Litote/mastodon-ktor-sdk/compare/v0.4.0...v0.5.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* the Mastodon OpenAPI spec 5.0.0 (servers 4.3 or later) ([#134](https://github.com/Litote/mastodon-ktor-sdk/issues/134))
+
+### Features
+
+* the Mastodon OpenAPI spec 5.0.0 (servers 4.3 or later) ([#134](https://github.com/Litote/mastodon-ktor-sdk/issues/134)) ([3e0d8c5](https://github.com/Litote/mastodon-ktor-sdk/commit/3e0d8c533d8e997577524c98158aa75613645c22))
+* warn in simulate mode about images too narrow for Mastodon ([#132](https://github.com/Litote/mastodon-ktor-sdk/issues/132)) ([1a9f45c](https://github.com/Litote/mastodon-ktor-sdk/commit/1a9f45cf3a4a338433d547216ee29ce0592e0979))
+
+
+### Bug Fixes
+
+* merge duplicate service files and Kotlin module metadata in the fat jars ([#130](https://github.com/Litote/mastodon-ktor-sdk/issues/130)) ([2ae5555](https://github.com/Litote/mastodon-ktor-sdk/commit/2ae5555f94ee5e259e805929b2d74f896e10a318))
+* the Web Push subscription read when Mastodon sends its id as a JSON number ([#133](https://github.com/Litote/mastodon-ktor-sdk/issues/133)) ([d229bbd](https://github.com/Litote/mastodon-ktor-sdk/commit/d229bbd424f603fb37f7bbe2be9d423a23e197ff))
+
 ## [0.4.0](https://github.com/Litote/mastodon-ktor-sdk/compare/v0.3.0...v0.4.0) (2026-12-13)
 
 
