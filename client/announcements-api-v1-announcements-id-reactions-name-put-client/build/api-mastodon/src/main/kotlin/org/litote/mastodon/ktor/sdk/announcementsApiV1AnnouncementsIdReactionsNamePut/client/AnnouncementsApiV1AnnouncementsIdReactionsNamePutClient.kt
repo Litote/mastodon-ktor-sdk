@@ -16,7 +16,7 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
 
 public interface AnnouncementsApiV1AnnouncementsIdReactionsNamePutClient {
   /**
@@ -58,7 +58,7 @@ public interface AnnouncementsApiV1AnnouncementsIdReactionsNamePutClient {
   }
 
   @Serializable
-  public data class UpdateAnnouncementReactionResponseFailure401(
+  public data class UpdateAnnouncementReactionResponseFailure400(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
@@ -95,7 +95,7 @@ public class DefaultAnnouncementsApiV1AnnouncementsIdReactionsNamePutClient(
       }
       return when (response.status.value) {
         200 -> AnnouncementsApiV1AnnouncementsIdReactionsNamePutClient.UpdateAnnouncementReactionResponseSuccess(response.headers)
-        401, 404, 422, 429, 503 -> AnnouncementsApiV1AnnouncementsIdReactionsNamePutClient.UpdateAnnouncementReactionResponseFailure401(response.body<Error>(), response.headers)
+        400, 401, 404, 422, 429, 503 -> AnnouncementsApiV1AnnouncementsIdReactionsNamePutClient.UpdateAnnouncementReactionResponseFailure400(response.body<Error>(), response.headers)
         410 -> AnnouncementsApiV1AnnouncementsIdReactionsNamePutClient.UpdateAnnouncementReactionResponseFailure(response.headers)
         else -> AnnouncementsApiV1AnnouncementsIdReactionsNamePutClient.UpdateAnnouncementReactionResponseUnknownFailure(response.status.value, response.headers)
       }

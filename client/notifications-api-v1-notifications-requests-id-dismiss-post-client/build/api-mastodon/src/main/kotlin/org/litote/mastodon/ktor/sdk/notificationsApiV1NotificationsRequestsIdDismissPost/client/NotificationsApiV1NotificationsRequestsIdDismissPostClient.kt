@@ -16,25 +16,25 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 
 public interface NotificationsApiV1NotificationsRequestsIdDismissPostClient {
   /**
    * Dismiss a single notification request
    */
-  public suspend fun postNotificationsRequestsByIdDismiss(id: String): PostNotificationsRequestsByIdDismissResponse
+  public suspend fun postNotificationRequestDismiss(id: String): PostNotificationRequestDismissResponse
 
   @Serializable
-  public sealed class PostNotificationsRequestsByIdDismissResponse : OperationResponse<Unit> {
+  public sealed class PostNotificationRequestDismissResponse : OperationResponse<Unit> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class PostNotificationsRequestsByIdDismissResponseSuccess(
+  public data class PostNotificationRequestDismissResponseSuccess(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostNotificationsRequestsByIdDismissResponse(),
+  ) : PostNotificationRequestDismissResponse(),
       OperationResponseSuccess<Unit> {
     override val body: Unit
       get() = Unit
@@ -59,37 +59,37 @@ public interface NotificationsApiV1NotificationsRequestsIdDismissPostClient {
   }
 
   @Serializable
-  public data class PostNotificationsRequestsByIdDismissResponseFailure401(
+  public data class PostNotificationRequestDismissResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostNotificationsRequestsByIdDismissResponse(),
+  ) : PostNotificationRequestDismissResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class PostNotificationsRequestsByIdDismissResponseFailure410(
+  public data class PostNotificationRequestDismissResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostNotificationsRequestsByIdDismissResponse(),
+  ) : PostNotificationRequestDismissResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class PostNotificationsRequestsByIdDismissResponseFailure(
+  public data class PostNotificationRequestDismissResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostNotificationsRequestsByIdDismissResponse(),
+  ) : PostNotificationRequestDismissResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class PostNotificationsRequestsByIdDismissResponseUnknownFailure(
+  public data class PostNotificationRequestDismissResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : PostNotificationsRequestsByIdDismissResponse(),
+  ) : PostNotificationRequestDismissResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -98,16 +98,16 @@ public fun NotificationsApiV1NotificationsRequestsIdDismissPostClient(configurat
 public class DefaultNotificationsApiV1NotificationsRequestsIdDismissPostClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : NotificationsApiV1NotificationsRequestsIdDismissPostClient {
-  override suspend fun postNotificationsRequestsByIdDismiss(id: String): NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationsRequestsByIdDismissResponse {
+  override suspend fun postNotificationRequestDismiss(id: String): NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationRequestDismissResponse {
     try {
       val response = configuration.client.post("api/v1/notifications/requests/{id}/dismiss".replace("/{id}", "/${id.encodeURLPathPart()}")) {
       }
       return when (response.status.value) {
-        200 -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationsRequestsByIdDismissResponseSuccess(response.headers)
-        401, 404, 429, 503 -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationsRequestsByIdDismissResponseFailure401(response.body<Error>(), response.headers)
-        410 -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationsRequestsByIdDismissResponseFailure410(response.headers)
-        422 -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationsRequestsByIdDismissResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationsRequestsByIdDismissResponseUnknownFailure(response.status.value, response.headers)
+        200 -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationRequestDismissResponseSuccess(response.headers)
+        401, 404, 429, 503 -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationRequestDismissResponseFailure401(response.body<Error>(), response.headers)
+        410 -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationRequestDismissResponseFailure410(response.headers)
+        422 -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationRequestDismissResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationRequestDismissResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -115,7 +115,7 @@ public class DefaultNotificationsApiV1NotificationsRequestsIdDismissPostClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationsRequestsByIdDismissResponseUnknownFailure(500)
+      return NotificationsApiV1NotificationsRequestsIdDismissPostClient.PostNotificationRequestDismissResponseUnknownFailure(500)
     }
   }
 }

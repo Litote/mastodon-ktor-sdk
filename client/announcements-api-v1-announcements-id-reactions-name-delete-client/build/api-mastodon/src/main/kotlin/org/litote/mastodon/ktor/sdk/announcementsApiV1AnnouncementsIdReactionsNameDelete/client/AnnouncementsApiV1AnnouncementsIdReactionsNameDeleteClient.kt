@@ -16,7 +16,7 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
 
 public interface AnnouncementsApiV1AnnouncementsIdReactionsNameDeleteClient {
   /**
@@ -58,7 +58,7 @@ public interface AnnouncementsApiV1AnnouncementsIdReactionsNameDeleteClient {
   }
 
   @Serializable
-  public data class DeleteAnnouncementReactionResponseFailure401(
+  public data class DeleteAnnouncementReactionResponseFailure400(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
@@ -95,7 +95,7 @@ public class DefaultAnnouncementsApiV1AnnouncementsIdReactionsNameDeleteClient(
       }
       return when (response.status.value) {
         200 -> AnnouncementsApiV1AnnouncementsIdReactionsNameDeleteClient.DeleteAnnouncementReactionResponseSuccess(response.headers)
-        401, 404, 422, 429, 503 -> AnnouncementsApiV1AnnouncementsIdReactionsNameDeleteClient.DeleteAnnouncementReactionResponseFailure401(response.body<Error>(), response.headers)
+        400, 401, 404, 422, 429, 503 -> AnnouncementsApiV1AnnouncementsIdReactionsNameDeleteClient.DeleteAnnouncementReactionResponseFailure400(response.body<Error>(), response.headers)
         410 -> AnnouncementsApiV1AnnouncementsIdReactionsNameDeleteClient.DeleteAnnouncementReactionResponseFailure(response.headers)
         else -> AnnouncementsApiV1AnnouncementsIdReactionsNameDeleteClient.DeleteAnnouncementReactionResponseUnknownFailure(response.status.value, response.headers)
       }

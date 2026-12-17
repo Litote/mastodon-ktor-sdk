@@ -95,6 +95,10 @@ src/main/openapi/
 
 ## Code generation
 
+`src/main/openapi/mastodon.json` is `dist/schema.json` of [abraham/mastodon-openapi](https://github.com/abraham/mastodon-openapi)
+(currently 5.0.0, commit `c39c87d`), copied as is. On an update, compare its `required` fields with the previous spec:
+a field becoming required breaks the reading of the servers that do not send it (a breaking change, `feat!:`).
+
 All modules under `client/` are generated from `src/main/openapi/mastodon.json` using the [openapi-ktor-client-generator](https://github.com/Litote/openapi-ktor-client-generator) Gradle plugin (version defined in `gradle/libs.versions.toml`).
 
 To regenerate the clients after updating the spec:

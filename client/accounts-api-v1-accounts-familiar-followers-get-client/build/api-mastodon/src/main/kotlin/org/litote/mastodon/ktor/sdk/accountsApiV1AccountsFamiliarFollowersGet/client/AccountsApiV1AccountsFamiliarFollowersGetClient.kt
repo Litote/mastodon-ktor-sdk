@@ -17,25 +17,25 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.FamiliarFollowers
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
 
 public interface AccountsApiV1AccountsFamiliarFollowersGetClient {
   /**
    * Find familiar followers
    */
-  public suspend fun getAccountsFamiliarFollowers(id: List<String>? = null): GetAccountsFamiliarFollowersResponse
+  public suspend fun getAccountFamiliarFollowers(id: List<String>? = null): GetAccountFamiliarFollowersResponse
 
   @Serializable
-  public sealed class GetAccountsFamiliarFollowersResponse : OperationResponse<List<FamiliarFollowers>> {
+  public sealed class GetAccountFamiliarFollowersResponse : OperationResponse<List<FamiliarFollowers>> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetAccountsFamiliarFollowersResponseSuccess(
+  public data class GetAccountFamiliarFollowersResponseSuccess(
     override val body: List<FamiliarFollowers>,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsFamiliarFollowersResponse(),
+  ) : GetAccountFamiliarFollowersResponse(),
       OperationResponseSuccess<List<FamiliarFollowers>> {
     /**
      * Number of requests permitted per time period
@@ -57,29 +57,29 @@ public interface AccountsApiV1AccountsFamiliarFollowersGetClient {
   }
 
   @Serializable
-  public data class GetAccountsFamiliarFollowersResponseFailure401(
+  public data class GetAccountFamiliarFollowersResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsFamiliarFollowersResponse(),
+  ) : GetAccountFamiliarFollowersResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetAccountsFamiliarFollowersResponseFailure(
+  public data class GetAccountFamiliarFollowersResponseFailure(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsFamiliarFollowersResponse(),
+  ) : GetAccountFamiliarFollowersResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetAccountsFamiliarFollowersResponseUnknownFailure(
+  public data class GetAccountFamiliarFollowersResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAccountsFamiliarFollowersResponse(),
+  ) : GetAccountFamiliarFollowersResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -88,7 +88,7 @@ public fun AccountsApiV1AccountsFamiliarFollowersGetClient(configuration: Client
 public class DefaultAccountsApiV1AccountsFamiliarFollowersGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : AccountsApiV1AccountsFamiliarFollowersGetClient {
-  override suspend fun getAccountsFamiliarFollowers(id: List<String>?): AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountsFamiliarFollowersResponse {
+  override suspend fun getAccountFamiliarFollowers(id: List<String>?): AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountFamiliarFollowersResponse {
     try {
       val response = configuration.client.`get`("api/v1/accounts/familiar_followers") {
         url {
@@ -98,10 +98,10 @@ public class DefaultAccountsApiV1AccountsFamiliarFollowersGetClient(
         }
       }
       return when (response.status.value) {
-        200 -> AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountsFamiliarFollowersResponseSuccess(response.body<List<FamiliarFollowers>>(), response.headers)
-        401, 404, 422, 429, 503 -> AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountsFamiliarFollowersResponseFailure401(response.body<Error>(), response.headers)
-        410 -> AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountsFamiliarFollowersResponseFailure(response.headers)
-        else -> AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountsFamiliarFollowersResponseUnknownFailure(response.status.value, response.headers)
+        200 -> AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountFamiliarFollowersResponseSuccess(response.body<List<FamiliarFollowers>>(), response.headers)
+        401, 404, 422, 429, 503 -> AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountFamiliarFollowersResponseFailure401(response.body<Error>(), response.headers)
+        410 -> AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountFamiliarFollowersResponseFailure(response.headers)
+        else -> AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountFamiliarFollowersResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -109,7 +109,7 @@ public class DefaultAccountsApiV1AccountsFamiliarFollowersGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountsFamiliarFollowersResponseUnknownFailure(500)
+      return AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountFamiliarFollowersResponseUnknownFailure(500)
     }
   }
 }

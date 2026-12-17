@@ -29,7 +29,7 @@ class CustomClientTest {
         """
         {
           "id": "1",
-          "acct": "test",
+          "acct": "test", "indexable": false,
           "username": "test",
           "avatar": "https://example.com/avatar.jpg",
           "avatar_static": "https://example.com/avatar.jpg",

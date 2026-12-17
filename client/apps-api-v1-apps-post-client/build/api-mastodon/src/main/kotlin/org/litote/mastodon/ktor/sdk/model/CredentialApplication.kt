@@ -18,7 +18,7 @@ public data class CredentialApplication(
   public val id: String,
   public val name: String,
   @SerialName("redirect_uris")
-  public val redirectUris: List<String>? = null,
-  public val scopes: List<OAuthScope>? = null,
+  public val redirectUris: List<String>,
+  public val scopes: List<OAuthScope>,
   public val website: String? = null,
 )

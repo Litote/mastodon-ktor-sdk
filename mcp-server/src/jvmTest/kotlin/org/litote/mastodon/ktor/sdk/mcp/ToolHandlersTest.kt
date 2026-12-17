@@ -38,7 +38,7 @@ class ToolHandlersTest {
     private fun accountJson(acct: String) =
         """
         {
-          "id": "1", "acct": "$acct", "username": "$acct", "avatar": "a", "avatar_static": "a", "bot": false,
+          "id": "1", "acct": "$acct", "indexable": false, "username": "$acct", "avatar": "a", "avatar_static": "a", "bot": false,
           "created_at": "2024-01-01T00:00:00Z", "display_name": "Display $acct", "emojis": [], "fields": [],
           "followers_count": 0, "following_count": 0, "group": false, "header": "h", "header_static": "h",
           "locked": false, "note": "", "statuses_count": 0, "uri": "https://mastodon.social/users/$acct",
@@ -319,13 +319,15 @@ class ToolHandlersTest {
         runTest {
             val withStatus =
                 json.decodeFromString<Notification>(
-                    """{"id": "n1", "type": "mention", "created_at": "2024-01-02T00:00:00Z", "account": ${accountJson(
+                    """{"id": "n1", "type": "mention", "group_key": "ungrouped-n1", "created_at": "2024-01-02T00:00:00Z", "account": ${accountJson(
                         "dave",
                     )}, "status": ${statusJson(content = "<p>Hi @me</p>")}}""",
                 )
             val follow =
                 json.decodeFromString<Notification>(
-                    """{"id": "n2", "type": "follow", "created_at": "2024-01-03T00:00:00Z", "account": ${accountJson("erin")}}""",
+                    """{"id": "n2", "type": "follow", "group_key": "ungrouped-n2", "created_at": "2024-01-03T00:00:00Z", "account": ${accountJson(
+                        "erin",
+                    )}}""",
                 )
 
             val result = handleGetNotifications(null) { ReadResult.Success(listOf(withStatus, follow)) }
@@ -364,7 +366,7 @@ class ToolHandlersTest {
                     {
                       "accounts": [${accountJson("frank")}],
                       "statuses": [${statusJson(content = "<p>Kotlin &lt;3</p>")}],
-                      "hashtags": [{"name": "kotlin", "url": "https://mastodon.social/tags/kotlin", "history": []}]
+                      "hashtags": [{"id": "1", "name": "kotlin", "url": "https://mastodon.social/tags/kotlin", "history": []}]
                     }
                     """.trimIndent(),
                 )

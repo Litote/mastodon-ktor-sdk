@@ -1,10 +1,10 @@
 package org.litote.mastodon.ktor.sdk.read
 
 import org.litote.mastodon.ktor.sdk.api.client.AccountsClient
-import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountsVerifyCredentialsResponseFailure
-import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountsVerifyCredentialsResponseFailure401
-import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountsVerifyCredentialsResponseSuccess
-import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountsVerifyCredentialsResponseUnknownFailure
+import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountVerifyCredentialsResponseFailure
+import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountVerifyCredentialsResponseFailure401
+import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountVerifyCredentialsResponseSuccess
+import org.litote.mastodon.ktor.sdk.api.client.AccountsClient.GetAccountVerifyCredentialsResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.api.client.ClientConfiguration
 import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient
 import org.litote.mastodon.ktor.sdk.api.client.NotificationsClient.GetNotificationResponseFailure
@@ -204,11 +204,11 @@ public class ReadSdk public constructor(
      */
     public suspend fun verifyCredentials(): ReadResult<CredentialAccount> {
         val prefix = "Failed to verify credentials"
-        return when (val response = AccountsClient(clientConfig).getAccountsVerifyCredentials()) {
-            is GetAccountsVerifyCredentialsResponseSuccess -> ReadResult.Success(response.body)
-            is GetAccountsVerifyCredentialsResponseFailure401 -> failure(prefix, response.body.describe())
-            is GetAccountsVerifyCredentialsResponseFailure -> failure(prefix, HTTP_GONE)
-            is GetAccountsVerifyCredentialsResponseUnknownFailure -> failure(prefix, "HTTP ${response.statusCode}")
+        return when (val response = AccountsClient(clientConfig).getAccountVerifyCredentials()) {
+            is GetAccountVerifyCredentialsResponseSuccess -> ReadResult.Success(response.body)
+            is GetAccountVerifyCredentialsResponseFailure401 -> failure(prefix, response.body.describe())
+            is GetAccountVerifyCredentialsResponseFailure -> failure(prefix, HTTP_GONE)
+            is GetAccountVerifyCredentialsResponseUnknownFailure -> failure(prefix, "HTTP ${response.statusCode}")
         }
     }
 

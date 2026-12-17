@@ -1,26 +1,31 @@
 public abstract interface class org/litote/mastodon/ktor/sdk/api/client/AccountsClient {
-	public abstract fun getAccountsVerifyCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getAccountVerifyCredentials (Ljava/lang/Boolean;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getAccountVerifyCredentials$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient;Ljava/lang/Boolean;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
-public abstract class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
-	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse$Companion;
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$DefaultImpls {
+	public static synthetic fun getAccountVerifyCredentials$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient;Ljava/lang/Boolean;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public abstract class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponse$Companion;
 	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
 	public abstract fun getHeaders ()Lio/ktor/http/Headers;
-	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
+	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponse;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse$Companion {
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponse$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
-	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure$Companion;
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure$Companion;
 	public fun <init> ()V
 	public fun <init> (Lio/ktor/http/Headers;)V
 	public synthetic fun <init> (Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lio/ktor/http/Headers;
-	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;
+	public final fun copy (Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure;
 	public fun equals (Ljava/lang/Object;)Z
 	public synthetic fun getBody ()Ljava/lang/Object;
 	public fun getBody ()Lkotlin/Unit;
@@ -29,29 +34,29 @@ public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAcc
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure$$serializer;
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure$Companion {
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401 : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
-	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401$Companion;
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401 : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401$Companion;
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)V
 	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
 	public final fun component2 ()Lio/ktor/http/Headers;
-	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401;Lorg/litote/mastodon/ktor/sdk/api/model/Error;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401;
 	public fun equals (Ljava/lang/Object;)Z
 	public synthetic fun getBody ()Ljava/lang/Object;
 	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/Error;
@@ -60,29 +65,29 @@ public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAcc
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401$$serializer;
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseFailure401$Companion {
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseFailure401$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseSuccess {
-	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess$Companion;
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseSuccess {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess$Companion;
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;)V
 	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
 	public final fun component2 ()Lio/ktor/http/Headers;
-	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Lio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess;
 	public fun equals (Ljava/lang/Object;)Z
 	public synthetic fun getBody ()Ljava/lang/Object;
 	public fun getBody ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
@@ -94,29 +99,29 @@ public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAcc
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess$$serializer;
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseSuccess$Companion {
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseSuccess$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
-	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure$Companion;
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure : org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponse, org/litote/mastodon/ktor/sdk/api/client/OperationResponseUnknownFailure {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure$Companion;
 	public fun <init> (ILio/ktor/http/Headers;)V
 	public synthetic fun <init> (ILio/ktor/http/Headers;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()I
 	public final fun component2 ()Lio/ktor/http/Headers;
-	public final fun copy (ILio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;ILio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;
+	public final fun copy (ILio/ktor/http/Headers;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure;ILio/ktor/http/Headers;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure;
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getHeaders ()Lio/ktor/http/Headers;
 	public fun getStatusCode ()I
@@ -124,18 +129,18 @@ public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAcc
 	public fun toString ()Ljava/lang/String;
 }
 
-public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure$$serializer;
+public final synthetic class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure$$serializer;
 	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
 	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure;
 	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
 	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure;)V
 	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountsVerifyCredentialsResponseUnknownFailure$Companion {
+public final class org/litote/mastodon/ktor/sdk/api/client/AccountsClient$GetAccountVerifyCredentialsResponseUnknownFailure$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -176,7 +181,7 @@ public final class org/litote/mastodon/ktor/sdk/api/client/DefaultAccountsClient
 	public fun <init> ()V
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)V
 	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun getAccountsVerifyCredentials (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getAccountVerifyCredentials (Ljava/lang/Boolean;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/client/DefaultMediaClient : org/litote/mastodon/ktor/sdk/api/client/MediaClient {
@@ -193,8 +198,8 @@ public final class org/litote/mastodon/ktor/sdk/api/client/DefaultNotificationsC
 	public fun <init> ()V
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)V
 	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun getNotification (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun getNotifications (Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getNotification (Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getNotifications (Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun postNotificationDismiss (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
@@ -230,7 +235,7 @@ public final class org/litote/mastodon/ktor/sdk/api/client/DefaultTimelinesClien
 	public fun <init> ()V
 	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;)V
 	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public fun getTimelineHome (Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getTimelineHome (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public abstract interface class org/litote/mastodon/ktor/sdk/api/client/MediaClient {
@@ -931,14 +936,16 @@ public final class org/litote/mastodon/ktor/sdk/api/client/MediaClientKt {
 }
 
 public abstract interface class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient {
-	public abstract fun getNotification (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public abstract fun getNotifications (Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun getNotifications$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getNotification (Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getNotification$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getNotifications (Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getNotifications$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun postNotificationDismiss (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$DefaultImpls {
-	public static synthetic fun getNotifications$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun getNotification$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;Ljava/lang/String;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun getNotifications$default (Lorg/litote/mastodon/ktor/sdk/api/client/NotificationsClient;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public abstract class org/litote/mastodon/ktor/sdk/api/client/NotificationsClient$GetNotificationResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
@@ -3503,12 +3510,12 @@ public final class org/litote/mastodon/ktor/sdk/api/client/StatusesClientKt {
 }
 
 public abstract interface class org/litote/mastodon/ktor/sdk/api/client/TimelinesClient {
-	public abstract fun getTimelineHome (Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public static synthetic fun getTimelineHome$default (Lorg/litote/mastodon/ktor/sdk/api/client/TimelinesClient;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getTimelineHome (Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getTimelineHome$default (Lorg/litote/mastodon/ktor/sdk/api/client/TimelinesClient;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/client/TimelinesClient$DefaultImpls {
-	public static synthetic fun getTimelineHome$default (Lorg/litote/mastodon/ktor/sdk/api/client/TimelinesClient;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public static synthetic fun getTimelineHome$default (Lorg/litote/mastodon/ktor/sdk/api/client/TimelinesClient;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Long;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 }
 
 public abstract class org/litote/mastodon/ktor/sdk/api/client/TimelinesClient$GetTimelineHomeResponse : org/litote/mastodon/ktor/sdk/api/client/OperationResponse {
@@ -3722,58 +3729,67 @@ public final class org/litote/mastodon/ktor/sdk/api/client/TimelinesClientKt {
 
 public final class org/litote/mastodon/ktor/sdk/api/model/Account {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/Account$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()J
-	public final fun component11 ()J
-	public final fun component12 ()Z
-	public final fun component13 ()Ljava/lang/String;
-	public final fun component14 ()Ljava/lang/String;
-	public final fun component15 ()Ljava/lang/Boolean;
+	public final fun component10 ()Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component12 ()J
+	public final fun component13 ()J
+	public final fun component14 ()Z
+	public final fun component15 ()Ljava/lang/String;
 	public final fun component16 ()Ljava/lang/String;
-	public final fun component17 ()Ljava/lang/Boolean;
-	public final fun component18 ()Ljava/lang/String;
-	public final fun component19 ()Ljava/lang/Boolean;
+	public final fun component17 ()Ljava/lang/String;
+	public final fun component18 ()Ljava/lang/Boolean;
+	public final fun component19 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component20 ()Z
-	public final fun component21 ()Ljava/lang/Boolean;
-	public final fun component22 ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
-	public final fun component23 ()Ljava/lang/Boolean;
-	public final fun component24 ()Ljava/lang/String;
-	public final fun component25 ()Ljava/util/List;
-	public final fun component26 ()J
-	public final fun component27 ()Ljava/lang/Boolean;
-	public final fun component28 ()Ljava/lang/String;
-	public final fun component29 ()Ljava/lang/String;
+	public final fun component21 ()Ljava/lang/String;
+	public final fun component22 ()Ljava/lang/Boolean;
+	public final fun component23 ()Z
+	public final fun component24 ()Ljava/lang/Boolean;
+	public final fun component25 ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
+	public final fun component26 ()Ljava/lang/Boolean;
+	public final fun component27 ()Ljava/lang/String;
+	public final fun component28 ()Ljava/util/List;
+	public final fun component29 ()Ljava/lang/Boolean;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun component30 ()Ljava/lang/String;
-	public final fun component4 ()Z
-	public final fun component5 ()Ljava/lang/String;
-	public final fun component6 ()Ljava/lang/Boolean;
-	public final fun component7 ()Ljava/lang/String;
-	public final fun component8 ()Ljava/util/List;
+	public final fun component30 ()Ljava/lang/Boolean;
+	public final fun component31 ()Ljava/lang/Boolean;
+	public final fun component32 ()J
+	public final fun component33 ()Ljava/lang/Boolean;
+	public final fun component34 ()Ljava/lang/String;
+	public final fun component35 ()Ljava/lang/String;
+	public final fun component36 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/Boolean;
+	public final fun component8 ()Ljava/lang/String;
 	public final fun component9 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/Account;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Account;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/Account;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Account;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAcct ()Ljava/lang/String;
 	public final fun getAvatar ()Ljava/lang/String;
+	public final fun getAvatarDescription ()Ljava/lang/String;
 	public final fun getAvatarStatic ()Ljava/lang/String;
 	public final fun getBot ()Z
 	public final fun getCreatedAt ()Ljava/lang/String;
 	public final fun getDiscoverable ()Ljava/lang/Boolean;
 	public final fun getDisplayName ()Ljava/lang/String;
 	public final fun getEmojis ()Ljava/util/List;
+	public final fun getFeatureApproval ()Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;
 	public final fun getFields ()Ljava/util/List;
 	public final fun getFollowersCount ()J
 	public final fun getFollowingCount ()J
 	public final fun getGroup ()Z
 	public final fun getHeader ()Ljava/lang/String;
+	public final fun getHeaderDescription ()Ljava/lang/String;
 	public final fun getHeaderStatic ()Ljava/lang/String;
 	public final fun getHideCollections ()Ljava/lang/Boolean;
 	public final fun getId ()Ljava/lang/String;
-	public final fun getIndexable ()Ljava/lang/Boolean;
+	public final fun getIndexable ()Z
 	public final fun getLastStatusAt ()Ljava/lang/String;
 	public final fun getLimited ()Ljava/lang/Boolean;
 	public final fun getLocked ()Z
@@ -3782,6 +3798,9 @@ public final class org/litote/mastodon/ktor/sdk/api/model/Account {
 	public final fun getNoindex ()Ljava/lang/Boolean;
 	public final fun getNote ()Ljava/lang/String;
 	public final fun getRoles ()Ljava/util/List;
+	public final fun getShowFeatured ()Ljava/lang/Boolean;
+	public final fun getShowMedia ()Ljava/lang/Boolean;
+	public final fun getShowMediaReplies ()Ljava/lang/Boolean;
 	public final fun getStatusesCount ()J
 	public final fun getSuspended ()Ljava/lang/Boolean;
 	public final fun getUri ()Ljava/lang/String;
@@ -3834,6 +3853,42 @@ public final synthetic class org/litote/mastodon/ktor/sdk/api/model/AccountRole$
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/model/AccountRole$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/AccountState {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/AccountState$Companion;
+	public fun <init> (ZZLjava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (ZZLjava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Z
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun copy (ZZLjava/lang/String;Ljava/lang/String;Z)Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;ZZLjava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApproved ()Z
+	public final fun getConfirmed ()Z
+	public final fun getError ()Ljava/lang/String;
+	public final fun getErrorCode ()Ljava/lang/String;
+	public final fun getFunctional ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/AccountState$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/AccountState$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/AccountState$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -3954,6 +4009,113 @@ public abstract interface class org/litote/mastodon/ktor/sdk/api/model/BaseStatu
 	public abstract fun getVisibility ()Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;
 }
 
+public final class org/litote/mastodon/ktor/sdk/api/model/Collection {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/Collection$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;JLjava/util/List;Ljava/lang/String;ZLjava/lang/String;ZLorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;JLjava/util/List;Ljava/lang/String;ZLjava/lang/String;ZLorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Z
+	public final fun component12 ()Lorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;
+	public final fun component13 ()Ljava/lang/String;
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()J
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;JLjava/util/List;Ljava/lang/String;ZLjava/lang/String;ZLorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/Collection;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Collection;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;JLjava/util/List;Ljava/lang/String;ZLjava/lang/String;ZLorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Collection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccountId ()Ljava/lang/String;
+	public final fun getCreatedAt ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public final fun getDiscoverable ()Z
+	public final fun getId ()Ljava/lang/String;
+	public final fun getItemCount ()J
+	public final fun getItems ()Ljava/util/List;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getLocal ()Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSensitive ()Z
+	public final fun getTag ()Lorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;
+	public final fun getUpdatedAt ()Ljava/lang/String;
+	public final fun getUri ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/Collection$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/Collection$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/Collection;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/Collection;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/Collection$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/CollectionItem {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItem$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;)Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItem;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItem;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccountId ()Ljava/lang/String;
+	public final fun getCreatedAt ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getState ()Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/CollectionItem$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItem$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItem;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItem;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/CollectionItem$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum : java/lang/Enum {
+	public static final field ACCEPTED Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum$Companion;
+	public static final field PENDING Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;
+	public static final field REJECTED Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;
+	public static final field REVOKED Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;
+	public static final field UNKNOWN_ Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun serialName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;
+	public static fun values ()[Lorg/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnum$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public abstract class org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest$Companion;
 	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
@@ -3974,60 +4136,70 @@ public final class org/litote/mastodon/ktor/sdk/api/model/CreateStatusResponse$C
 
 public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()J
-	public final fun component11 ()J
-	public final fun component12 ()Z
-	public final fun component13 ()Ljava/lang/String;
-	public final fun component14 ()Ljava/lang/String;
-	public final fun component15 ()Ljava/lang/Boolean;
+	public final fun component10 ()Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;
+	public final fun component11 ()Ljava/util/List;
+	public final fun component12 ()J
+	public final fun component13 ()J
+	public final fun component14 ()Z
+	public final fun component15 ()Ljava/lang/String;
 	public final fun component16 ()Ljava/lang/String;
-	public final fun component17 ()Ljava/lang/Boolean;
-	public final fun component18 ()Ljava/lang/String;
-	public final fun component19 ()Ljava/lang/Boolean;
+	public final fun component17 ()Ljava/lang/String;
+	public final fun component18 ()Ljava/lang/Boolean;
+	public final fun component19 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component20 ()Z
-	public final fun component21 ()Ljava/lang/Boolean;
-	public final fun component22 ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
-	public final fun component23 ()Ljava/lang/Boolean;
-	public final fun component24 ()Ljava/lang/String;
-	public final fun component25 ()Lorg/litote/mastodon/ktor/sdk/api/model/Role;
-	public final fun component26 ()Ljava/util/List;
-	public final fun component27 ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
-	public final fun component28 ()J
-	public final fun component29 ()Ljava/lang/Boolean;
+	public final fun component21 ()Ljava/lang/String;
+	public final fun component22 ()Ljava/lang/Boolean;
+	public final fun component23 ()Z
+	public final fun component24 ()Ljava/lang/Boolean;
+	public final fun component25 ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
+	public final fun component26 ()Ljava/lang/Boolean;
+	public final fun component27 ()Ljava/lang/String;
+	public final fun component28 ()Lorg/litote/mastodon/ktor/sdk/api/model/Role;
+	public final fun component29 ()Ljava/util/List;
 	public final fun component3 ()Ljava/lang/String;
-	public final fun component30 ()Ljava/lang/String;
-	public final fun component31 ()Ljava/lang/String;
-	public final fun component32 ()Ljava/lang/String;
-	public final fun component4 ()Z
-	public final fun component5 ()Ljava/lang/String;
-	public final fun component6 ()Ljava/lang/Boolean;
-	public final fun component7 ()Ljava/lang/String;
-	public final fun component8 ()Ljava/util/List;
+	public final fun component30 ()Ljava/lang/Boolean;
+	public final fun component31 ()Ljava/lang/Boolean;
+	public final fun component32 ()Ljava/lang/Boolean;
+	public final fun component33 ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
+	public final fun component34 ()Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;
+	public final fun component35 ()J
+	public final fun component36 ()Ljava/lang/Boolean;
+	public final fun component37 ()Ljava/lang/String;
+	public final fun component38 ()Ljava/lang/String;
+	public final fun component39 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/Boolean;
+	public final fun component8 ()Ljava/lang/String;
 	public final fun component9 ()Ljava/util/List;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;Ljava/util/List;JJZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/Boolean;ZLjava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/Boolean;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;JLjava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAcct ()Ljava/lang/String;
 	public final fun getAvatar ()Ljava/lang/String;
+	public final fun getAvatarDescription ()Ljava/lang/String;
 	public final fun getAvatarStatic ()Ljava/lang/String;
 	public final fun getBot ()Z
 	public final fun getCreatedAt ()Ljava/lang/String;
 	public final fun getDiscoverable ()Ljava/lang/Boolean;
 	public final fun getDisplayName ()Ljava/lang/String;
 	public final fun getEmojis ()Ljava/util/List;
+	public final fun getFeatureApproval ()Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;
 	public final fun getFields ()Ljava/util/List;
 	public final fun getFollowersCount ()J
 	public final fun getFollowingCount ()J
 	public final fun getGroup ()Z
 	public final fun getHeader ()Ljava/lang/String;
+	public final fun getHeaderDescription ()Ljava/lang/String;
 	public final fun getHeaderStatic ()Ljava/lang/String;
 	public final fun getHideCollections ()Ljava/lang/Boolean;
 	public final fun getId ()Ljava/lang/String;
-	public final fun getIndexable ()Ljava/lang/Boolean;
+	public final fun getIndexable ()Z
 	public final fun getLastStatusAt ()Ljava/lang/String;
 	public final fun getLimited ()Ljava/lang/Boolean;
 	public final fun getLocked ()Z
@@ -4037,7 +4209,11 @@ public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount {
 	public final fun getNote ()Ljava/lang/String;
 	public final fun getRole ()Lorg/litote/mastodon/ktor/sdk/api/model/Role;
 	public final fun getRoles ()Ljava/util/List;
+	public final fun getShowFeatured ()Ljava/lang/Boolean;
+	public final fun getShowMedia ()Ljava/lang/Boolean;
+	public final fun getShowMediaReplies ()Ljava/lang/Boolean;
 	public final fun getSource ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
+	public final fun getState ()Lorg/litote/mastodon/ktor/sdk/api/model/AccountState;
 	public final fun getStatusesCount ()J
 	public final fun getSuspended ()Ljava/lang/Boolean;
 	public final fun getUri ()Ljava/lang/String;
@@ -4064,33 +4240,35 @@ public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Comp
 
 public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source$Companion;
-	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;Z)V
-	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;ZLjava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;ZLjava/lang/Boolean;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;ZLjava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;ZLjava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
-	public final fun component10 ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+	public final fun component10 ()Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
 	public final fun component11 ()Z
+	public final fun component12 ()Ljava/lang/Boolean;
 	public final fun component2 ()Ljava/lang/Boolean;
 	public final fun component3 ()Ljava/util/List;
 	public final fun component4 ()J
 	public final fun component5 ()Ljava/lang/Boolean;
-	public final fun component6 ()Ljava/lang/Boolean;
+	public final fun component6 ()Z
 	public final fun component7 ()Ljava/lang/String;
 	public final fun component8 ()Ljava/lang/String;
 	public final fun component9 ()Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;
-	public final fun copy (Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;Z)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;ZILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
+	public final fun copy (Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;ZLjava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;ZLjava/lang/Boolean;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;Ljava/util/List;Ljava/lang/Boolean;Ljava/util/List;JLjava/lang/Boolean;ZLjava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;ZLjava/lang/Boolean;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAttributionDomains ()Ljava/util/List;
 	public final fun getDiscoverable ()Ljava/lang/Boolean;
 	public final fun getFields ()Ljava/util/List;
 	public final fun getFollowRequestsCount ()J
 	public final fun getHideCollections ()Ljava/lang/Boolean;
-	public final fun getIndexable ()Ljava/lang/Boolean;
+	public final fun getIndexable ()Z
 	public final fun getLanguage ()Ljava/lang/String;
 	public final fun getNote ()Ljava/lang/String;
 	public final fun getPrivacy ()Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;
-	public final fun getQuotePolicy ()Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
+	public final fun getQuotePolicy ()Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
 	public final fun getSensitive ()Z
+	public final fun getSpoilerField ()Ljava/lang/Boolean;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -4107,22 +4285,6 @@ public final synthetic class org/litote/mastodon/ktor/sdk/api/model/CredentialAc
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccount$Source$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
-}
-
-public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum : java/lang/Enum {
-	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum$Companion;
-	public static final field FOLLOWERS Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
-	public static final field NOBODY Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
-	public static final field PUBLIC Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
-	public static final field UNKNOWN_ Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public final fun serialName ()Ljava/lang/String;
-	public static fun valueOf (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
-	public static fun values ()[Lorg/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum;
-}
-
-public final class org/litote/mastodon/ktor/sdk/api/model/CredentialAccountSourceQuotePolicyEnum$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -4189,6 +4351,74 @@ public final synthetic class org/litote/mastodon/ktor/sdk/api/model/Error$$seria
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/model/Error$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/FeatureApproval {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval$Companion;
+	public fun <init> (Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;Ljava/util/List;)Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;Ljava/util/List;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAutomatic ()Ljava/util/List;
+	public final fun getCurrentUser ()Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+	public final fun getManual ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/FeatureApproval$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApproval;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/FeatureApproval$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum : java/lang/Enum {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum$Companion;
+	public static final field DISABLED Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum;
+	public static final field FOLLOWERS Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum;
+	public static final field FOLLOWING Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum;
+	public static final field PUBLIC Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum;
+	public static final field UNKNOWN_ Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum;
+	public static final field UNSUPPORTED_POLICY Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun serialName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum;
+	public static fun values ()[Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/FeatureApprovalAutomaticEnum$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum : java/lang/Enum {
+	public static final field AUTOMATIC Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum$Companion;
+	public static final field DENIED Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+	public static final field MANUAL Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+	public static final field MISSING Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+	public static final field UNKNOWN Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+	public static final field UNKNOWN_ Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun serialName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+	public static fun values ()[Lorg/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/FeatureApprovalCurrentUserEnum$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
@@ -4601,23 +4831,27 @@ public final class org/litote/mastodon/ktor/sdk/api/model/MetaDetails$Companion 
 
 public final class org/litote/mastodon/ktor/sdk/api/model/Notification {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/Notification$Companion;
-	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;Lorg/litote/mastodon/ktor/sdk/api/model/Report;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;)V
-	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;Lorg/litote/mastodon/ktor/sdk/api/model/Report;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Collection;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;Lorg/litote/mastodon/ktor/sdk/api/model/Report;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Collection;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;Lorg/litote/mastodon/ktor/sdk/api/model/Report;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
-	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;
-	public final fun component4 ()Ljava/lang/String;
-	public final fun component5 ()Ljava/lang/String;
-	public final fun component6 ()Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;
-	public final fun component7 ()Lorg/litote/mastodon/ktor/sdk/api/model/Report;
-	public final fun component8 ()Lorg/litote/mastodon/ktor/sdk/api/model/Status;
-	public final fun component9 ()Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
-	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;Lorg/litote/mastodon/ktor/sdk/api/model/Report;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;)Lorg/litote/mastodon/ktor/sdk/api/model/Notification;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Notification;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;Lorg/litote/mastodon/ktor/sdk/api/model/Report;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Notification;
+	public final fun component10 ()Lorg/litote/mastodon/ktor/sdk/api/model/Status;
+	public final fun component11 ()Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
+	public final fun component2 ()Lorg/litote/mastodon/ktor/sdk/api/model/Collection;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;
+	public final fun component5 ()Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;
+	public final fun component9 ()Lorg/litote/mastodon/ktor/sdk/api/model/Report;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Collection;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;Lorg/litote/mastodon/ktor/sdk/api/model/Report;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;)Lorg/litote/mastodon/ktor/sdk/api/model/Notification;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Notification;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Collection;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;Lorg/litote/mastodon/ktor/sdk/api/model/Report;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Notification;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAccount ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
+	public final fun getCollection ()Lorg/litote/mastodon/ktor/sdk/api/model/Collection;
 	public final fun getCreatedAt ()Ljava/lang/String;
 	public final fun getEvent ()Lorg/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceEvent;
+	public final fun getFallback ()Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;
 	public final fun getGroupKey ()Ljava/lang/String;
 	public final fun getId ()Ljava/lang/String;
 	public final fun getModerationWarning ()Lorg/litote/mastodon/ktor/sdk/api/model/AccountWarning;
@@ -4643,9 +4877,43 @@ public final class org/litote/mastodon/ktor/sdk/api/model/Notification$Companion
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class org/litote/mastodon/ktor/sdk/api/model/NotificationFallback {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetails ()Ljava/lang/String;
+	public final fun getSummary ()Ljava/lang/String;
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/NotificationFallback$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/NotificationFallback;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/NotificationFallback$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class org/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum : java/lang/Enum {
+	public static final field ADDED_TO_COLLECTION Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
 	public static final field ADMIN_REPORT Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
 	public static final field ADMIN_SIGN_UP Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
+	public static final field COLLECTION_UPDATE Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum$Companion;
 	public static final field FAVOURITE Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
 	public static final field FOLLOW Lorg/litote/mastodon/ktor/sdk/api/model/NotificationTypeEnum;
@@ -4829,15 +5097,17 @@ public final class org/litote/mastodon/ktor/sdk/api/model/PollStatus$Poll$Compan
 
 public final class org/litote/mastodon/ktor/sdk/api/model/PreviewCard {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;Ljava/lang/String;J)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;Ljava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;Ljava/lang/String;J)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;Ljava/lang/String;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Ljava/lang/String;
+	public final fun component10 ()Ljava/lang/Boolean;
 	public final fun component11 ()Ljava/lang/String;
 	public final fun component12 ()Ljava/lang/String;
-	public final fun component13 ()Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;
+	public final fun component13 ()Ljava/lang/String;
 	public final fun component14 ()Ljava/lang/String;
-	public final fun component15 ()J
+	public final fun component15 ()Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;
+	public final fun component16 ()Ljava/lang/String;
+	public final fun component17 ()J
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/util/List;
 	public final fun component4 ()Ljava/lang/String;
@@ -4846,8 +5116,8 @@ public final class org/litote/mastodon/ktor/sdk/api/model/PreviewCard {
 	public final fun component7 ()J
 	public final fun component8 ()Ljava/lang/String;
 	public final fun component9 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;Ljava/lang/String;J)Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;Ljava/lang/String;JILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;Ljava/lang/String;J)Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;Ljava/lang/String;JILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAuthorName ()Ljava/lang/String;
 	public final fun getAuthorUrl ()Ljava/lang/String;
@@ -4858,8 +5128,10 @@ public final class org/litote/mastodon/ktor/sdk/api/model/PreviewCard {
 	public final fun getHeight ()J
 	public final fun getHtml ()Ljava/lang/String;
 	public final fun getImage ()Ljava/lang/String;
+	public final fun getMissingAttribution ()Ljava/lang/Boolean;
 	public final fun getProviderName ()Ljava/lang/String;
 	public final fun getProviderUrl ()Ljava/lang/String;
+	public final fun getPublishedAt ()Ljava/lang/String;
 	public final fun getTitle ()Ljava/lang/String;
 	public final fun getType ()Lorg/litote/mastodon/ktor/sdk/api/model/TrendsLinkTypeEnum;
 	public final fun getUrl ()Ljava/lang/String;
@@ -5092,24 +5364,26 @@ public final class org/litote/mastodon/ktor/sdk/api/model/RelationshipSeveranceE
 
 public final class org/litote/mastodon/ktor/sdk/api/model/Report {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/Report$Companion;
-	public fun <init> (ZLjava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/Account;)V
-	public synthetic fun <init> (ZLjava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/Account;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (ZLjava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/Account;)V
+	public synthetic fun <init> (ZLjava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/Account;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Z
-	public final fun component10 ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
+	public final fun component10 ()Ljava/util/List;
+	public final fun component11 ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;
-	public final fun component4 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
 	public final fun component5 ()Ljava/lang/String;
-	public final fun component6 ()Z
-	public final fun component7 ()Ljava/lang/String;
-	public final fun component8 ()Ljava/util/List;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/lang/String;
 	public final fun component9 ()Ljava/util/List;
-	public final fun copy (ZLjava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/Account;)Lorg/litote/mastodon/ktor/sdk/api/model/Report;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Report;ZLjava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/Account;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Report;
+	public final fun copy (ZLjava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/Account;)Lorg/litote/mastodon/ktor/sdk/api/model/Report;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Report;ZLjava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/Account;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Report;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getActionTaken ()Z
 	public final fun getActionTakenAt ()Ljava/lang/String;
 	public final fun getCategory ()Lorg/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum;
+	public final fun getCollectionIds ()Ljava/util/List;
 	public final fun getComment ()Ljava/lang/String;
 	public final fun getCreatedAt ()Ljava/lang/String;
 	public final fun getForwarded ()Z
@@ -5155,15 +5429,18 @@ public final class org/litote/mastodon/ktor/sdk/api/model/ReportCategoryEnum$Com
 
 public final class org/litote/mastodon/ktor/sdk/api/model/Role {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/Role$Companion;
-	public fun <init> (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public final fun component1 ()Ljava/lang/String;
-	public final fun component2 ()Z
-	public final fun component3 ()Ljava/lang/String;
+	public fun <init> (Ljava/lang/Long;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/Long;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/Long;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
 	public final fun component4 ()Ljava/lang/String;
 	public final fun component5 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/Role;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Role;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Long;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/Role;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Role;Ljava/lang/Long;Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Role;
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCollectionLimit ()Ljava/lang/Long;
 	public final fun getColor ()Ljava/lang/String;
 	public final fun getHighlighted ()Z
 	public final fun getId ()Ljava/lang/String;
@@ -5223,27 +5500,31 @@ public final class org/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Compan
 
 public final class org/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Companion;
-	public fun <init> (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)V
-	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/lang/String;
-	public final fun component10 ()Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component11 ()Ljava/lang/String;
+	public final fun component12 ()Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;
 	public final fun component2 ()Ljava/lang/Long;
 	public final fun component3 ()Ljava/lang/String;
 	public final fun component4 ()Ljava/util/List;
 	public final fun component5 ()Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;
-	public final fun component6 ()Ljava/lang/String;
-	public final fun component7 ()Ljava/lang/Boolean;
-	public final fun component8 ()Ljava/lang/String;
-	public final fun component9 ()Ljava/lang/String;
-	public final fun copy (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params;
+	public final fun component6 ()Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Lkotlinx/serialization/json/JsonElement;
+	public final fun component9 ()Ljava/lang/Boolean;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/String;Ljava/util/List;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;Ljava/lang/String;Lkotlinx/serialization/json/JsonElement;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getIdempotency ()Ljava/lang/String;
 	public final fun getInReplyToId ()Ljava/lang/Long;
 	public final fun getLanguage ()Ljava/lang/String;
 	public final fun getMediaIds ()Ljava/util/List;
 	public final fun getPoll ()Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params$Poll;
-	public final fun getScheduledAt ()Ljava/lang/String;
+	public final fun getQuoteApprovalPolicy ()Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
+	public final fun getQuotedStatusId ()Ljava/lang/String;
+	public final fun getScheduledAt ()Lkotlinx/serialization/json/JsonElement;
 	public final fun getSensitive ()Ljava/lang/Boolean;
 	public final fun getSpoilerText ()Ljava/lang/String;
 	public final fun getText ()Ljava/lang/String;
@@ -5300,16 +5581,35 @@ public final class org/litote/mastodon/ktor/sdk/api/model/ScheduledStatus$Params
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class org/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum : java/lang/Enum {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum$Companion;
+	public static final field FOLLOWERS Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
+	public static final field NOBODY Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
+	public static final field PUBLIC Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
+	public static final field UNKNOWN_ Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun serialName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
+	public static fun values ()[Lorg/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/ScheduledStatusParamsQuoteApprovalPolicyEnum$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class org/litote/mastodon/ktor/sdk/api/model/Search {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/Search$Companion;
-	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Ljava/util/List;
 	public final fun component2 ()Ljava/util/List;
 	public final fun component3 ()Ljava/util/List;
-	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lorg/litote/mastodon/ktor/sdk/api/model/Search;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Search;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Search;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lorg/litote/mastodon/ktor/sdk/api/model/Search;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Search;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Search;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAccounts ()Ljava/util/List;
+	public final fun getCollections ()Ljava/util/List;
 	public final fun getHashtags ()Ljava/util/List;
 	public final fun getStatuses ()Ljava/util/List;
 	public fun hashCode ()I
@@ -5362,10 +5662,39 @@ public final class org/litote/mastodon/ktor/sdk/api/model/ShallowQuote$Companion
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
+public final class org/litote/mastodon/ktor/sdk/api/model/ShallowTag {
+	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/ShallowTag$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class org/litote/mastodon/ktor/sdk/api/model/ShallowTag$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lorg/litote/mastodon/ktor/sdk/api/model/ShallowTag$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/litote/mastodon/ktor/sdk/api/model/ShallowTag;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/model/ShallowTag$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
 public final class org/litote/mastodon/ktor/sdk/api/model/Status : org/litote/mastodon/ktor/sdk/api/model/CreateStatusResponse {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/Status$Companion;
-	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Status$Application;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;JLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Poll;Lkotlinx/serialization/json/JsonElement;Lorg/litote/mastodon/ktor/sdk/api/model/QuoteApproval;Ljava/lang/Long;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Ljava/lang/Boolean;JJZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)V
-	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Status$Application;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;JLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Poll;Lkotlinx/serialization/json/JsonElement;Lorg/litote/mastodon/ktor/sdk/api/model/QuoteApproval;Ljava/lang/Long;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Ljava/lang/Boolean;JJZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Status$Application;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;JLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Poll;Lkotlinx/serialization/json/JsonElement;Lorg/litote/mastodon/ktor/sdk/api/model/QuoteApproval;Ljava/lang/Long;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Ljava/lang/Boolean;JJZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Status$Application;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;JLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Poll;Lkotlinx/serialization/json/JsonElement;Lorg/litote/mastodon/ktor/sdk/api/model/QuoteApproval;Ljava/lang/Long;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Ljava/lang/Boolean;JJZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
 	public final fun component10 ()J
 	public final fun component11 ()Ljava/util/List;
@@ -5390,18 +5719,19 @@ public final class org/litote/mastodon/ktor/sdk/api/model/Status : org/litote/ma
 	public final fun component29 ()Ljava/lang/String;
 	public final fun component3 ()Ljava/lang/Boolean;
 	public final fun component30 ()Ljava/util/List;
-	public final fun component31 ()Ljava/lang/String;
+	public final fun component31 ()Ljava/util/List;
 	public final fun component32 ()Ljava/lang/String;
 	public final fun component33 ()Ljava/lang/String;
-	public final fun component34 ()Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;
+	public final fun component34 ()Ljava/lang/String;
+	public final fun component35 ()Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;
 	public final fun component4 ()Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;
 	public final fun component5 ()Ljava/lang/String;
 	public final fun component6 ()Ljava/lang/String;
 	public final fun component7 ()Ljava/lang/String;
 	public final fun component8 ()Ljava/util/List;
 	public final fun component9 ()Ljava/lang/Boolean;
-	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Status$Application;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;JLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Poll;Lkotlinx/serialization/json/JsonElement;Lorg/litote/mastodon/ktor/sdk/api/model/QuoteApproval;Ljava/lang/Long;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Ljava/lang/Boolean;JJZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)Lorg/litote/mastodon/ktor/sdk/api/model/Status;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Status$Application;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;JLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Poll;Lkotlinx/serialization/json/JsonElement;Lorg/litote/mastodon/ktor/sdk/api/model/QuoteApproval;Ljava/lang/Long;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Ljava/lang/Boolean;JJZLjava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;IILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Status;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Status$Application;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;JLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Poll;Lkotlinx/serialization/json/JsonElement;Lorg/litote/mastodon/ktor/sdk/api/model/QuoteApproval;Ljava/lang/Long;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Ljava/lang/Boolean;JJZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)Lorg/litote/mastodon/ktor/sdk/api/model/Status;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/Status;Lorg/litote/mastodon/ktor/sdk/api/model/Account;Lorg/litote/mastodon/ktor/sdk/api/model/Status$Application;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/PreviewCard;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/Boolean;JLjava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/Boolean;Ljava/lang/Boolean;Lorg/litote/mastodon/ktor/sdk/api/model/Poll;Lkotlinx/serialization/json/JsonElement;Lorg/litote/mastodon/ktor/sdk/api/model/QuoteApproval;Ljava/lang/Long;Lorg/litote/mastodon/ktor/sdk/api/model/Status;Ljava/lang/Boolean;JJZLjava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;IILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/Status;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAccount ()Lorg/litote/mastodon/ktor/sdk/api/model/Account;
 	public final fun getApplication ()Lorg/litote/mastodon/ktor/sdk/api/model/Status$Application;
@@ -5432,6 +5762,7 @@ public final class org/litote/mastodon/ktor/sdk/api/model/Status : org/litote/ma
 	public final fun getRepliesCount ()J
 	public final fun getSensitive ()Z
 	public final fun getSpoilerText ()Ljava/lang/String;
+	public final fun getTaggedCollections ()Ljava/util/List;
 	public final fun getTags ()Ljava/util/List;
 	public final fun getText ()Ljava/lang/String;
 	public final fun getUri ()Ljava/lang/String;
@@ -5726,19 +6057,19 @@ public final class org/litote/mastodon/ktor/sdk/api/model/ValidationError$Compan
 
 public final class org/litote/mastodon/ktor/sdk/api/model/WebPushSubscription {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Companion;
-	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)V
-	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;JLjava/lang/String;Ljava/lang/Boolean;)V
+	public synthetic fun <init> (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;JLjava/lang/String;Ljava/lang/Boolean;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun component1 ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;
 	public final fun component2 ()Ljava/lang/String;
-	public final fun component3 ()Ljava/lang/String;
+	public final fun component3 ()J
 	public final fun component4 ()Ljava/lang/String;
 	public final fun component5 ()Ljava/lang/Boolean;
-	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
-	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public final fun copy (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;JLjava/lang/String;Ljava/lang/Boolean;)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
+	public static synthetic fun copy$default (Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;Ljava/lang/String;JLjava/lang/String;Ljava/lang/Boolean;ILjava/lang/Object;)Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAlerts ()Lorg/litote/mastodon/ktor/sdk/api/model/WebPushSubscription$Alerts;
 	public final fun getEndpoint ()Ljava/lang/String;
-	public final fun getId ()Ljava/lang/String;
+	public final fun getId ()J
 	public final fun getServerKey ()Ljava/lang/String;
 	public final fun getStandard ()Ljava/lang/Boolean;
 	public fun hashCode ()I

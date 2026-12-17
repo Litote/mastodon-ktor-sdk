@@ -20,6 +20,8 @@ public data class Relationship(
   public val id: String,
   public val languages: List<String>? = null,
   public val muting: Boolean,
+  @SerialName("muting_expires_at")
+  public val mutingExpiresAt: String? = null,
   @SerialName("muting_notifications")
   public val mutingNotifications: Boolean,
   public val note: String,

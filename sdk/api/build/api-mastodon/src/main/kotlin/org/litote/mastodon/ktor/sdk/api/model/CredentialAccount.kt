@@ -11,6 +11,8 @@ import kotlinx.serialization.Serializable
 public data class CredentialAccount(
   public val acct: String,
   public val avatar: String,
+  @SerialName("avatar_description")
+  public val avatarDescription: String? = null,
   @SerialName("avatar_static")
   public val avatarStatic: String,
   public val bot: Boolean,
@@ -20,6 +22,8 @@ public data class CredentialAccount(
   @SerialName("display_name")
   public val displayName: String,
   public val emojis: List<CustomEmoji>,
+  @SerialName("feature_approval")
+  public val featureApproval: FeatureApproval? = null,
   public val fields: List<Field>,
   @SerialName("followers_count")
   public val followersCount: Long,
@@ -27,12 +31,14 @@ public data class CredentialAccount(
   public val followingCount: Long,
   public val group: Boolean,
   public val `header`: String,
+  @SerialName("header_description")
+  public val headerDescription: String? = null,
   @SerialName("header_static")
   public val headerStatic: String,
   @SerialName("hide_collections")
   public val hideCollections: Boolean? = null,
   public val id: String,
-  public val indexable: Boolean? = null,
+  public val indexable: Boolean,
   @SerialName("last_status_at")
   public val lastStatusAt: String? = null,
   public val limited: Boolean? = null,
@@ -43,7 +49,14 @@ public data class CredentialAccount(
   public val note: String,
   public val role: Role,
   public val roles: List<AccountRole>? = null,
+  @SerialName("show_featured")
+  public val showFeatured: Boolean? = null,
+  @SerialName("show_media")
+  public val showMedia: Boolean? = null,
+  @SerialName("show_media_replies")
+  public val showMediaReplies: Boolean? = null,
   public val source: Source,
+  public val state: AccountState? = null,
   @SerialName("statuses_count")
   public val statusesCount: Long,
   public val suspended: Boolean? = null,
@@ -61,12 +74,14 @@ public data class CredentialAccount(
     public val followRequestsCount: Long,
     @SerialName("hide_collections")
     public val hideCollections: Boolean? = null,
-    public val indexable: Boolean? = null,
+    public val indexable: Boolean,
     public val language: String? = null,
     public val note: String,
     public val privacy: StatusVisibilityEnum = StatusVisibilityEnum.UNKNOWN_,
     @SerialName("quote_policy")
-    public val quotePolicy: CredentialAccountSourceQuotePolicyEnum? = null,
+    public val quotePolicy: ScheduledStatusParamsQuoteApprovalPolicyEnum? = null,
     public val sensitive: Boolean,
+    @SerialName("spoiler_field")
+    public val spoilerField: Boolean? = null,
   )
 }

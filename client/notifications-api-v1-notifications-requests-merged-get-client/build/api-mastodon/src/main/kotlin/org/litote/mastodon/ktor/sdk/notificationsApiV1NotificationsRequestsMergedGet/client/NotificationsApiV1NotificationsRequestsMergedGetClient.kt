@@ -16,26 +16,26 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.MergedResponse
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 
 public interface NotificationsApiV1NotificationsRequestsMergedGetClient {
   /**
    * Check if accepted notification requests have been merged
    */
-  public suspend fun getNotificationsRequestsMerged(): GetNotificationsRequestsMergedResponse
+  public suspend fun getNotificationRequestMerged(): GetNotificationRequestMergedResponse
 
   @Serializable
-  public sealed class GetNotificationsRequestsMergedResponse : OperationResponse<MergedResponse> {
+  public sealed class GetNotificationRequestMergedResponse : OperationResponse<MergedResponse> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetNotificationsRequestsMergedResponseSuccess(
+  public data class GetNotificationRequestMergedResponseSuccess(
     override val body: MergedResponse,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsMergedResponse(),
+  ) : GetNotificationRequestMergedResponse(),
       OperationResponseSuccess<MergedResponse> {
     /**
      * Number of requests permitted per time period
@@ -57,37 +57,37 @@ public interface NotificationsApiV1NotificationsRequestsMergedGetClient {
   }
 
   @Serializable
-  public data class GetNotificationsRequestsMergedResponseFailure401(
+  public data class GetNotificationRequestMergedResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsMergedResponse(),
+  ) : GetNotificationRequestMergedResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetNotificationsRequestsMergedResponseFailure410(
+  public data class GetNotificationRequestMergedResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsMergedResponse(),
+  ) : GetNotificationRequestMergedResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetNotificationsRequestsMergedResponseFailure(
+  public data class GetNotificationRequestMergedResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsMergedResponse(),
+  ) : GetNotificationRequestMergedResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class GetNotificationsRequestsMergedResponseUnknownFailure(
+  public data class GetNotificationRequestMergedResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetNotificationsRequestsMergedResponse(),
+  ) : GetNotificationRequestMergedResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -96,16 +96,16 @@ public fun NotificationsApiV1NotificationsRequestsMergedGetClient(configuration:
 public class DefaultNotificationsApiV1NotificationsRequestsMergedGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : NotificationsApiV1NotificationsRequestsMergedGetClient {
-  override suspend fun getNotificationsRequestsMerged(): NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationsRequestsMergedResponse {
+  override suspend fun getNotificationRequestMerged(): NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationRequestMergedResponse {
     try {
       val response = configuration.client.`get`("api/v1/notifications/requests/merged") {
       }
       return when (response.status.value) {
-        200 -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationsRequestsMergedResponseSuccess(response.body<MergedResponse>(), response.headers)
-        401, 404, 429, 503 -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationsRequestsMergedResponseFailure401(response.body<Error>(), response.headers)
-        410 -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationsRequestsMergedResponseFailure410(response.headers)
-        422 -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationsRequestsMergedResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationsRequestsMergedResponseUnknownFailure(response.status.value, response.headers)
+        200 -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationRequestMergedResponseSuccess(response.body<MergedResponse>(), response.headers)
+        401, 404, 429, 503 -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationRequestMergedResponseFailure401(response.body<Error>(), response.headers)
+        410 -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationRequestMergedResponseFailure410(response.headers)
+        422 -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationRequestMergedResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationRequestMergedResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -113,7 +113,7 @@ public class DefaultNotificationsApiV1NotificationsRequestsMergedGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationsRequestsMergedResponseUnknownFailure(500)
+      return NotificationsApiV1NotificationsRequestsMergedGetClient.GetNotificationRequestMergedResponseUnknownFailure(500)
     }
   }
 }

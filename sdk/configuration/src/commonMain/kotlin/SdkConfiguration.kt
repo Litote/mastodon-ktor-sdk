@@ -28,7 +28,7 @@ public data class SdkConfiguration(
  * The resulting configuration:
  * - Sets the base URL to `https://<server>/`
  * - Installs JSON content negotiation with lenient deserialization (unknown keys ignored, input values coerced, and
- *   unquoted values read as strings: Mastodon sends the id of a Web Push subscription as a JSON number)
+ *   unquoted values read as strings, should Mastodon send a JSON number where the spec declares a string)
  * - Adds an `Authorization: Bearer <token>` header to every request via 'BasicAuthModule'
  * - Enables Ktor logging
  */

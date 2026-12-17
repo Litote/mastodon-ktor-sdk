@@ -16,27 +16,27 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 import org.litote.mastodon.ktor.sdk.sharedFeaturedtagsapiv1featuredtagssuggestionsget1c497d1f.model.Tag
 
 public interface TagsApiV1TagsNameGetClient {
   /**
    * View information about a single tag
    */
-  public suspend fun getTagsByName(name: String): GetTagsByNameResponse
+  public suspend fun getTag(name: String): GetTagResponse
 
   @Serializable
-  public sealed class GetTagsByNameResponse : OperationResponse<Tag> {
+  public sealed class GetTagResponse : OperationResponse<Tag> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetTagsByNameResponseSuccess(
+  public data class GetTagResponseSuccess(
     override val body: Tag,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTagsByNameResponse(),
+  ) : GetTagResponse(),
       OperationResponseSuccess<Tag> {
     /**
      * Number of requests permitted per time period
@@ -58,37 +58,37 @@ public interface TagsApiV1TagsNameGetClient {
   }
 
   @Serializable
-  public data class GetTagsByNameResponseFailure401(
+  public data class GetTagResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTagsByNameResponse(),
+  ) : GetTagResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetTagsByNameResponseFailure410(
+  public data class GetTagResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTagsByNameResponse(),
+  ) : GetTagResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetTagsByNameResponseFailure(
+  public data class GetTagResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTagsByNameResponse(),
+  ) : GetTagResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class GetTagsByNameResponseUnknownFailure(
+  public data class GetTagResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetTagsByNameResponse(),
+  ) : GetTagResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -97,16 +97,16 @@ public fun TagsApiV1TagsNameGetClient(configuration: ClientConfiguration = defau
 public class DefaultTagsApiV1TagsNameGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : TagsApiV1TagsNameGetClient {
-  override suspend fun getTagsByName(name: String): TagsApiV1TagsNameGetClient.GetTagsByNameResponse {
+  override suspend fun getTag(name: String): TagsApiV1TagsNameGetClient.GetTagResponse {
     try {
       val response = configuration.client.`get`("api/v1/tags/{name}".replace("/{name}", "/${name.encodeURLPathPart()}")) {
       }
       return when (response.status.value) {
-        200 -> TagsApiV1TagsNameGetClient.GetTagsByNameResponseSuccess(response.body<Tag>(), response.headers)
-        401, 404, 429, 503 -> TagsApiV1TagsNameGetClient.GetTagsByNameResponseFailure401(response.body<Error>(), response.headers)
-        410 -> TagsApiV1TagsNameGetClient.GetTagsByNameResponseFailure410(response.headers)
-        422 -> TagsApiV1TagsNameGetClient.GetTagsByNameResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> TagsApiV1TagsNameGetClient.GetTagsByNameResponseUnknownFailure(response.status.value, response.headers)
+        200 -> TagsApiV1TagsNameGetClient.GetTagResponseSuccess(response.body<Tag>(), response.headers)
+        401, 404, 429, 503 -> TagsApiV1TagsNameGetClient.GetTagResponseFailure401(response.body<Error>(), response.headers)
+        410 -> TagsApiV1TagsNameGetClient.GetTagResponseFailure410(response.headers)
+        422 -> TagsApiV1TagsNameGetClient.GetTagResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> TagsApiV1TagsNameGetClient.GetTagResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -114,7 +114,7 @@ public class DefaultTagsApiV1TagsNameGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return TagsApiV1TagsNameGetClient.GetTagsByNameResponseUnknownFailure(500)
+      return TagsApiV1TagsNameGetClient.GetTagResponseUnknownFailure(500)
     }
   }
 }

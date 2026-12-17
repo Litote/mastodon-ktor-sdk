@@ -51,9 +51,9 @@ class SdkConfigurationTest {
     }
 
     // Mastodon serializes the id of a Web Push subscription as a JSON number (REST::WebPushSubscriptionSerializer),
-    // unlike the ids of the other entities: the response of POST /api/v1/push/subscription must still be read
+    // unlike the ids of the other entities: the OpenAPI spec 5.0.0 types it as an integer
     @Test
-    fun `GIVEN a subscription whose id is a JSON number WHEN decoded with the client JSON THEN the id is read as a string`() {
+    fun `GIVEN a subscription whose id is a JSON number WHEN decoded with the client JSON THEN the id is read as a number`() {
         val json = SdkConfiguration(server = "mastodon.social", token = "mytoken").toClientConfiguration().json
         val body =
             """
@@ -65,6 +65,23 @@ class SdkConfigurationTest {
 
         val subscription = json.decodeFromString(WebPushSubscription.serializer(), body)
 
-        assertEquals("328183", subscription.id)
+        assertEquals(328183L, subscription.id)
+    }
+
+    // isLenient: a JSON number sent where the spec declares a string must still be read
+    @Test
+    fun `GIVEN a JSON number for a string property WHEN decoded with the client JSON THEN the value is read as a string`() {
+        val json = SdkConfiguration(server = "mastodon.social", token = "mytoken").toClientConfiguration().json
+        val body =
+            """
+            {"id":328183,"endpoint":42,"standard":true,"policy":"all",
+             "alerts":{"mention":true,"status":false,"reblog":false,"follow":false,"follow_request":false,
+             "favourite":false,"poll":false,"update":false,"admin.sign_up":false,"admin.report":false},
+             "server_key":"BCk-QqERU0q"}
+            """.trimIndent()
+
+        val subscription = json.decodeFromString(WebPushSubscription.serializer(), body)
+
+        assertEquals("42", subscription.endpoint)
     }
 }

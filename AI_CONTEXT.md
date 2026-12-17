@@ -18,7 +18,7 @@ Kotlin Multiplatform SDK for the [Mastodon API](https://docs.joinmastodon.org/me
 ```
 mastodon-ktor-sdk/
 ├── src/main/openapi/
-│   └── mastodon.json          → Mastodon OpenAPI spec (source of truth for client/)
+│   └── mastodon.json          → Mastodon OpenAPI spec (source of truth for client/): abraham/mastodon-openapi 5.0.0, servers 4.3+
 ├── client/                    → Generated API clients (do NOT edit manually, sources committed under */build/api-mastodon) — NOT published
 │   ├── shared/                → Shared ClientConfiguration (generated)
 │   ├── shared-*/              → Shared model groups (generated)

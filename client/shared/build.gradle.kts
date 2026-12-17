@@ -18,6 +18,7 @@ apiClientGenerator {
             splitByClient.set(true)
             splitGranularity.set("BY_TAG_AND_OPERATION")
             sharedModelGranularity.set("SHARED_PER_GROUP")
+            engine = "platform"
             modulesIds.add("UnknownEnumValueModule")
             modulesIds.add("LoggingKotlinModule")
             modulesIds.add("BasicAuthModule")

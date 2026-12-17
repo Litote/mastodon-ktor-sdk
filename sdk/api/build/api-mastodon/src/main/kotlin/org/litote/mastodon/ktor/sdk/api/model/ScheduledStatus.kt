@@ -6,6 +6,7 @@ import kotlin.String
 import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 @Serializable
 public data class ScheduledStatus(
@@ -25,8 +26,12 @@ public data class ScheduledStatus(
     @SerialName("media_ids")
     public val mediaIds: List<String>? = null,
     public val poll: Poll? = null,
+    @SerialName("quote_approval_policy")
+    public val quoteApprovalPolicy: ScheduledStatusParamsQuoteApprovalPolicyEnum? = null,
+    @SerialName("quoted_status_id")
+    public val quotedStatusId: String? = null,
     @SerialName("scheduled_at")
-    public val scheduledAt: String? = null,
+    public val scheduledAt: JsonElement? = null,
     public val sensitive: Boolean? = null,
     @SerialName("spoiler_text")
     public val spoilerText: String? = null,

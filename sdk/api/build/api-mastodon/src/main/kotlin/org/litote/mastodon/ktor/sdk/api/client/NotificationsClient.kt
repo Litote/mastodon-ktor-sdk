@@ -32,13 +32,14 @@ public interface NotificationsClient {
     maxId: String? = null,
     minId: String? = null,
     sinceId: String? = null,
+    supportedTypes: List<String>? = null,
     types: List<NotificationTypeEnum>? = null,
   ): GetNotificationsResponse
 
   /**
    * Get a single notification
    */
-  public suspend fun getNotification(id: String): GetNotificationResponse
+  public suspend fun getNotification(id: String, supportedTypes: List<String>? = null): GetNotificationResponse
 
   /**
    * Dismiss a single notification
@@ -262,6 +263,7 @@ public class DefaultNotificationsClient(
     maxId: String?,
     minId: String?,
     sinceId: String?,
+    supportedTypes: List<String>?,
     types: List<NotificationTypeEnum>?,
   ): NotificationsClient.GetNotificationsResponse {
     try {
@@ -288,6 +290,9 @@ public class DefaultNotificationsClient(
           if (sinceId != null) {
             parameters.append("since_id", sinceId)
           }
+          if (supportedTypes != null) {
+            parameters.appendAll("supported_types", supportedTypes)
+          }
           if (types != null) {
             parameters.appendAll("types", types.map { it.serialName() })
           }
@@ -310,9 +315,14 @@ public class DefaultNotificationsClient(
     }
   }
 
-  override suspend fun getNotification(id: String): NotificationsClient.GetNotificationResponse {
+  override suspend fun getNotification(id: String, supportedTypes: List<String>?): NotificationsClient.GetNotificationResponse {
     try {
       val response = configuration.client.`get`("api/v1/notifications/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        url {
+          if (supportedTypes != null) {
+            parameters.appendAll("supported_types", supportedTypes)
+          }
+        }
       }
       return when (response.status.value) {
         200 -> NotificationsClient.GetNotificationResponseSuccess(response.body<Notification>(), response.headers)

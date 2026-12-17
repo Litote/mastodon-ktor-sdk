@@ -10,7 +10,7 @@ public data class Tag(
   public val featuring: Boolean? = null,
   public val following: Boolean? = null,
   public val history: List<TagHistory>,
-  public val id: String? = null,
+  public val id: String,
   public val name: String,
   public val url: String,
 )

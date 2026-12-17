@@ -16,26 +16,26 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.Application
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 
 public interface AppsApiV1AppsVerifyCredentialsGetClient {
   /**
    * Verify your app works
    */
-  public suspend fun getAppsVerifyCredentials(): GetAppsVerifyCredentialsResponse
+  public suspend fun getAppVerifyCredentials(): GetAppVerifyCredentialsResponse
 
   @Serializable
-  public sealed class GetAppsVerifyCredentialsResponse : OperationResponse<Application> {
+  public sealed class GetAppVerifyCredentialsResponse : OperationResponse<Application> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class GetAppsVerifyCredentialsResponseSuccess(
+  public data class GetAppVerifyCredentialsResponseSuccess(
     override val body: Application,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAppsVerifyCredentialsResponse(),
+  ) : GetAppVerifyCredentialsResponse(),
       OperationResponseSuccess<Application> {
     /**
      * Number of requests permitted per time period
@@ -57,37 +57,37 @@ public interface AppsApiV1AppsVerifyCredentialsGetClient {
   }
 
   @Serializable
-  public data class GetAppsVerifyCredentialsResponseFailure401(
+  public data class GetAppVerifyCredentialsResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAppsVerifyCredentialsResponse(),
+  ) : GetAppVerifyCredentialsResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class GetAppsVerifyCredentialsResponseFailure410(
+  public data class GetAppVerifyCredentialsResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAppsVerifyCredentialsResponse(),
+  ) : GetAppVerifyCredentialsResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class GetAppsVerifyCredentialsResponseFailure(
+  public data class GetAppVerifyCredentialsResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAppsVerifyCredentialsResponse(),
+  ) : GetAppVerifyCredentialsResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class GetAppsVerifyCredentialsResponseUnknownFailure(
+  public data class GetAppVerifyCredentialsResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : GetAppsVerifyCredentialsResponse(),
+  ) : GetAppVerifyCredentialsResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -96,16 +96,16 @@ public fun AppsApiV1AppsVerifyCredentialsGetClient(configuration: ClientConfigur
 public class DefaultAppsApiV1AppsVerifyCredentialsGetClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : AppsApiV1AppsVerifyCredentialsGetClient {
-  override suspend fun getAppsVerifyCredentials(): AppsApiV1AppsVerifyCredentialsGetClient.GetAppsVerifyCredentialsResponse {
+  override suspend fun getAppVerifyCredentials(): AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponse {
     try {
       val response = configuration.client.`get`("api/v1/apps/verify_credentials") {
       }
       return when (response.status.value) {
-        200 -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppsVerifyCredentialsResponseSuccess(response.body<Application>(), response.headers)
-        401, 404, 429, 503 -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppsVerifyCredentialsResponseFailure401(response.body<Error>(), response.headers)
-        410 -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppsVerifyCredentialsResponseFailure410(response.headers)
-        422 -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppsVerifyCredentialsResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppsVerifyCredentialsResponseUnknownFailure(response.status.value, response.headers)
+        200 -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponseSuccess(response.body<Application>(), response.headers)
+        401, 404, 429, 503 -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponseFailure401(response.body<Error>(), response.headers)
+        410 -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponseFailure410(response.headers)
+        422 -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -113,7 +113,7 @@ public class DefaultAppsApiV1AppsVerifyCredentialsGetClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return AppsApiV1AppsVerifyCredentialsGetClient.GetAppsVerifyCredentialsResponseUnknownFailure(500)
+      return AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponseUnknownFailure(500)
     }
   }
 }

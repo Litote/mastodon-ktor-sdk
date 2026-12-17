@@ -1,11 +1,15 @@
 package org.litote.mastodon.ktor.sdk.api.model
 
 import kotlin.Boolean
+import kotlin.Long
 import kotlin.String
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 public data class Role(
+  @SerialName("collection_limit")
+  public val collectionLimit: Long? = null,
   public val color: String,
   public val highlighted: Boolean,
   public val id: String,

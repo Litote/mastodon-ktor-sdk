@@ -15,25 +15,25 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 
 public interface NotificationsApiV1NotificationsRequestsAcceptPostClient {
   /**
    * Accept multiple notification requests
    */
-  public suspend fun createNotificationsRequestsAccept(): CreateNotificationsRequestsAcceptResponse
+  public suspend fun createNotificationRequestAccept(): CreateNotificationRequestAcceptResponse
 
   @Serializable
-  public sealed class CreateNotificationsRequestsAcceptResponse : OperationResponse<Unit> {
+  public sealed class CreateNotificationRequestAcceptResponse : OperationResponse<Unit> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class CreateNotificationsRequestsAcceptResponseSuccess(
+  public data class CreateNotificationRequestAcceptResponseSuccess(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : CreateNotificationsRequestsAcceptResponse(),
+  ) : CreateNotificationRequestAcceptResponse(),
       OperationResponseSuccess<Unit> {
     override val body: Unit
       get() = Unit
@@ -58,37 +58,37 @@ public interface NotificationsApiV1NotificationsRequestsAcceptPostClient {
   }
 
   @Serializable
-  public data class CreateNotificationsRequestsAcceptResponseFailure401(
+  public data class CreateNotificationRequestAcceptResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : CreateNotificationsRequestsAcceptResponse(),
+  ) : CreateNotificationRequestAcceptResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class CreateNotificationsRequestsAcceptResponseFailure410(
+  public data class CreateNotificationRequestAcceptResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : CreateNotificationsRequestsAcceptResponse(),
+  ) : CreateNotificationRequestAcceptResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class CreateNotificationsRequestsAcceptResponseFailure(
+  public data class CreateNotificationRequestAcceptResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : CreateNotificationsRequestsAcceptResponse(),
+  ) : CreateNotificationRequestAcceptResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class CreateNotificationsRequestsAcceptResponseUnknownFailure(
+  public data class CreateNotificationRequestAcceptResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : CreateNotificationsRequestsAcceptResponse(),
+  ) : CreateNotificationRequestAcceptResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -97,16 +97,16 @@ public fun NotificationsApiV1NotificationsRequestsAcceptPostClient(configuration
 public class DefaultNotificationsApiV1NotificationsRequestsAcceptPostClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : NotificationsApiV1NotificationsRequestsAcceptPostClient {
-  override suspend fun createNotificationsRequestsAccept(): NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationsRequestsAcceptResponse {
+  override suspend fun createNotificationRequestAccept(): NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationRequestAcceptResponse {
     try {
       val response = configuration.client.post("api/v1/notifications/requests/accept") {
       }
       return when (response.status.value) {
-        200 -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationsRequestsAcceptResponseSuccess(response.headers)
-        401, 404, 429, 503 -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationsRequestsAcceptResponseFailure401(response.body<Error>(), response.headers)
-        410 -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationsRequestsAcceptResponseFailure410(response.headers)
-        422 -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationsRequestsAcceptResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationsRequestsAcceptResponseUnknownFailure(response.status.value, response.headers)
+        200 -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationRequestAcceptResponseSuccess(response.headers)
+        401, 404, 429, 503 -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationRequestAcceptResponseFailure401(response.body<Error>(), response.headers)
+        410 -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationRequestAcceptResponseFailure410(response.headers)
+        422 -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationRequestAcceptResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationRequestAcceptResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -114,7 +114,7 @@ public class DefaultNotificationsApiV1NotificationsRequestsAcceptPostClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationsRequestsAcceptResponseUnknownFailure(500)
+      return NotificationsApiV1NotificationsRequestsAcceptPostClient.CreateNotificationRequestAcceptResponseUnknownFailure(500)
     }
   }
 }

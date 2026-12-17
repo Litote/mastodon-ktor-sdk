@@ -16,25 +16,25 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 
 public interface SuggestionsApiV1SuggestionsAccountIdDeleteClient {
   /**
    * Remove a suggestion
    */
-  public suspend fun deleteSuggestionsByAccountId(accountId: String): DeleteSuggestionsByAccountIdResponse
+  public suspend fun deleteSuggestion(accountId: String): DeleteSuggestionResponse
 
   @Serializable
-  public sealed class DeleteSuggestionsByAccountIdResponse : OperationResponse<Unit> {
+  public sealed class DeleteSuggestionResponse : OperationResponse<Unit> {
     abstract override val headers: Headers
   }
 
   @Serializable
-  public data class DeleteSuggestionsByAccountIdResponseSuccess(
+  public data class DeleteSuggestionResponseSuccess(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteSuggestionsByAccountIdResponse(),
+  ) : DeleteSuggestionResponse(),
       OperationResponseSuccess<Unit> {
     override val body: Unit
       get() = Unit
@@ -59,37 +59,37 @@ public interface SuggestionsApiV1SuggestionsAccountIdDeleteClient {
   }
 
   @Serializable
-  public data class DeleteSuggestionsByAccountIdResponseFailure401(
+  public data class DeleteSuggestionResponseFailure401(
     override val body: Error,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteSuggestionsByAccountIdResponse(),
+  ) : DeleteSuggestionResponse(),
       OperationResponseFailure<Error>
 
   @Serializable
-  public data class DeleteSuggestionsByAccountIdResponseFailure410(
+  public data class DeleteSuggestionResponseFailure410(
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteSuggestionsByAccountIdResponse(),
+  ) : DeleteSuggestionResponse(),
       OperationResponseFailure<Unit> {
     override val body: Unit
       get() = Unit
   }
 
   @Serializable
-  public data class DeleteSuggestionsByAccountIdResponseFailure(
+  public data class DeleteSuggestionResponseFailure(
     override val body: ValidationError,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteSuggestionsByAccountIdResponse(),
+  ) : DeleteSuggestionResponse(),
       OperationResponseFailure<ValidationError>
 
   @Serializable
-  public data class DeleteSuggestionsByAccountIdResponseUnknownFailure(
+  public data class DeleteSuggestionResponseUnknownFailure(
     override val statusCode: Int,
     @Transient
     override val headers: Headers = Headers.Empty,
-  ) : DeleteSuggestionsByAccountIdResponse(),
+  ) : DeleteSuggestionResponse(),
       OperationResponseUnknownFailure
 }
 
@@ -98,16 +98,16 @@ public fun SuggestionsApiV1SuggestionsAccountIdDeleteClient(configuration: Clien
 public class DefaultSuggestionsApiV1SuggestionsAccountIdDeleteClient(
   private val configuration: ClientConfiguration = defaultClientConfiguration,
 ) : SuggestionsApiV1SuggestionsAccountIdDeleteClient {
-  override suspend fun deleteSuggestionsByAccountId(accountId: String): SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionsByAccountIdResponse {
+  override suspend fun deleteSuggestion(accountId: String): SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionResponse {
     try {
       val response = configuration.client.delete("api/v1/suggestions/{account_id}".replace("/{account_id}", "/${accountId.encodeURLPathPart()}")) {
       }
       return when (response.status.value) {
-        200 -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionsByAccountIdResponseSuccess(response.headers)
-        401, 404, 429, 503 -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionsByAccountIdResponseFailure401(response.body<Error>(), response.headers)
-        410 -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionsByAccountIdResponseFailure410(response.headers)
-        422 -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionsByAccountIdResponseFailure(response.body<ValidationError>(), response.headers)
-        else -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionsByAccountIdResponseUnknownFailure(response.status.value, response.headers)
+        200 -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionResponseSuccess(response.headers)
+        401, 404, 429, 503 -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionResponseFailure401(response.body<Error>(), response.headers)
+        410 -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionResponseFailure410(response.headers)
+        422 -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionResponseFailure(response.body<ValidationError>(), response.headers)
+        else -> SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionResponseUnknownFailure(response.status.value, response.headers)
       }
     }
     catch(e: CancellationException) {
@@ -115,7 +115,7 @@ public class DefaultSuggestionsApiV1SuggestionsAccountIdDeleteClient(
     }
     catch(e: Exception) {
       configuration.exceptionLogger(e)
-      return SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionsByAccountIdResponseUnknownFailure(500)
+      return SuggestionsApiV1SuggestionsAccountIdDeleteClient.DeleteSuggestionResponseUnknownFailure(500)
     }
   }
 }

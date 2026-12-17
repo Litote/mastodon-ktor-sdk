@@ -9,6 +9,8 @@ import kotlinx.serialization.Serializable
 public data class PartialAccountWithAvatar(
   public val acct: String,
   public val avatar: String,
+  @SerialName("avatar_description")
+  public val avatarDescription: String? = null,
   @SerialName("avatar_static")
   public val avatarStatic: String,
   public val bot: Boolean,

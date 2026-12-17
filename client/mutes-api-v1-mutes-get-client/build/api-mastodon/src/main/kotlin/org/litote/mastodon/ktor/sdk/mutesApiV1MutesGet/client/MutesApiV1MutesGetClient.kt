@@ -17,9 +17,9 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget162656ba.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersgetB7d593a6.model.Account
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsgetF0eb0b5e.model.ValidationError
+import org.litote.mastodon.ktor.sdk.model.MutedAccount
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
 
 public interface MutesApiV1MutesGetClient {
   /**
@@ -32,17 +32,17 @@ public interface MutesApiV1MutesGetClient {
   ): GetMutesResponse
 
   @Serializable
-  public sealed class GetMutesResponse : OperationResponse<List<Account>> {
+  public sealed class GetMutesResponse : OperationResponse<List<MutedAccount>> {
     abstract override val headers: Headers
   }
 
   @Serializable
   public data class GetMutesResponseSuccess(
-    override val body: List<Account>,
+    override val body: List<MutedAccount>,
     @Transient
     override val headers: Headers = Headers.Empty,
   ) : GetMutesResponse(),
-      OperationResponseSuccess<List<Account>> {
+      OperationResponseSuccess<List<MutedAccount>> {
     /**
      * Pagination links for browsing older or newer results. Format: Link: <https://mastodon.example/api/v1/endpoint?max_id=7163058>; rel="next", <https://mastodon.example/api/v1/endpoint?min_id=7275607>; rel="prev". See [RFC 8288](https://www.rfc-editor.org/rfc/rfc8288) for more information.
      */
@@ -128,7 +128,7 @@ public class DefaultMutesApiV1MutesGetClient(
         }
       }
       return when (response.status.value) {
-        200 -> MutesApiV1MutesGetClient.GetMutesResponseSuccess(response.body<List<Account>>(), response.headers)
+        200 -> MutesApiV1MutesGetClient.GetMutesResponseSuccess(response.body<List<MutedAccount>>(), response.headers)
         401, 404, 429, 503 -> MutesApiV1MutesGetClient.GetMutesResponseFailure401(response.body<Error>(), response.headers)
         410 -> MutesApiV1MutesGetClient.GetMutesResponseFailure410(response.headers)
         422 -> MutesApiV1MutesGetClient.GetMutesResponseFailure(response.body<ValidationError>(), response.headers)
