@@ -105,6 +105,18 @@ class VapidVerifierTest {
         }
 
     @Test
+    fun `GIVEN signature that is not 64 bytes long WHEN verify THEN returns false`() =
+        runTest {
+            val server = server()
+            val unsigned = token(server.keys).substringBeforeLast('.')
+
+            listOf(0, 61, 63, 65).forEach { size ->
+                val token = "$unsigned.${ByteArray(size).encodeBase64Url()}"
+                assertFalse(server.verifier.verify(server.authorization(token), audience, now), "$size bytes")
+            }
+        }
+
+    @Test
     fun `GIVEN server key outside the curve WHEN verify THEN returns false`() =
         runTest {
             val server = server()

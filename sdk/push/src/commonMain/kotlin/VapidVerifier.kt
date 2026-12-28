@@ -14,6 +14,9 @@ import kotlin.time.Instant
 
 private const val JWT_PARTS = 3
 
+/** Size of a raw ES256 signature: `r || s`. */
+private const val ES256_SIGNATURE_SIZE = 2 * P256_FIELD_SIZE
+
 /** Longest validity RFC 8292 allows for a VAPID token. */
 private val MAX_VALIDITY = 24.hours
 
@@ -60,10 +63,13 @@ public class VapidVerifier(
     // false for a key outside the curve, a signature that is not base64url or not 64 bytes long
     private suspend fun signatureIsValid(parts: List<String>): Boolean =
         catchingCryptoError {
+            val signature = parts[2].decodeBase64Url()
+            // checked here: the CryptoKit provider crashes the process on another size, instead of throwing
+            require(signature.size == ES256_SIGNATURE_SIZE) { "Not an ES256 signature" }
             serverKeyBytes
                 .toEcdsaPublicKey()
                 .signatureVerifier(SHA256, ECDSA.SignatureFormat.RAW)
-                .tryVerifySignature("${parts[0]}.${parts[1]}".encodeToByteArray(), parts[2].decodeBase64Url())
+                .tryVerifySignature("${parts[0]}.${parts[1]}".encodeToByteArray(), signature)
         }.getOrDefault(false)
 }
 
