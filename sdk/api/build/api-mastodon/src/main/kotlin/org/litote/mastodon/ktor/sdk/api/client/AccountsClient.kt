@@ -7,6 +7,8 @@ import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -91,6 +93,7 @@ public class DefaultAccountsClient(
             parameters.append("allow_nonfunctional", allowNonfunctional.toString())
           }
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> AccountsClient.GetAccountVerifyCredentialsResponseSuccess(response.body<CredentialAccount>(), response.headers)
@@ -106,5 +109,10 @@ public class DefaultAccountsClient(
       configuration.exceptionLogger(e)
       return AccountsClient.GetAccountVerifyCredentialsResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

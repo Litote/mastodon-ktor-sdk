@@ -10,6 +10,7 @@ import kotlin.Long
 import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -182,6 +183,7 @@ public class DefaultTimelinesClient(
             parameters.append("since_id", sinceId)
           }
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> TimelinesClient.GetTimelineHomeResponseSuccess200(response.body<List<Status>>(), response.headers)
@@ -199,5 +201,10 @@ public class DefaultTimelinesClient(
       configuration.exceptionLogger(e)
       return TimelinesClient.GetTimelineHomeResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

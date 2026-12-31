@@ -1,0 +1,3 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/instanceApiV1InstanceDomainBlocksGet/client/InstanceApiV1InstanceDomainBlocksGetClient.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/DomainBlock.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/DomainBlockSeverityEnum.kt

@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/domainBlocksApiV1DomainBlocksDelete/client/DomainBlocksApiV1DomainBlocksDeleteClient.kt

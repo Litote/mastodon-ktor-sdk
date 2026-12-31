@@ -7,6 +7,8 @@ import io.ktor.http.encodeURLPathPart
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -16,8 +18,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 import org.litote.mastodon.ktor.sdk.sharedConversationsapiv1conversationsget8e9e61a3.model.Conversation
 
 public interface ConversationsApiV1ConversationsIdReadPostClient {
@@ -100,6 +102,7 @@ public class DefaultConversationsApiV1ConversationsIdReadPostClient(
   override suspend fun postConversationRead(id: String): ConversationsApiV1ConversationsIdReadPostClient.PostConversationReadResponse {
     try {
       val response = configuration.client.post("api/v1/conversations/{id}/read".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> ConversationsApiV1ConversationsIdReadPostClient.PostConversationReadResponseSuccess(response.body<Conversation>(), response.headers)
@@ -116,5 +119,10 @@ public class DefaultConversationsApiV1ConversationsIdReadPostClient(
       configuration.exceptionLogger(e)
       return ConversationsApiV1ConversationsIdReadPostClient.PostConversationReadResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

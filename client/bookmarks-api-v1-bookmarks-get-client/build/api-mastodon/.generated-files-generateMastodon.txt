@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/bookmarksApiV1BookmarksGet/client/BookmarksApiV1BookmarksGetClient.kt

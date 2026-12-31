@@ -2,7 +2,7 @@ package org.litote.mastodon.ktor.sdk.model
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetD66e20cd.model.CollectionItem
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetA06e6de0.model.CollectionItem
 
 @Serializable
 public data class WrappedCollectionItem(

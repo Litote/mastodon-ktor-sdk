@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedCollectionsapiv1collectionsidpatch654d9ab6/model/CustomError422.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedCollectionsapiv1collectionsidpatch654d9ab6/model/WrappedCollection.kt

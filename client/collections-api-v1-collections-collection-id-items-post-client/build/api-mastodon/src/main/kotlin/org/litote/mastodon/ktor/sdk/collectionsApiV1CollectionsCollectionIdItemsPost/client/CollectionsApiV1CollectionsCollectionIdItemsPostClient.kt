@@ -10,6 +10,8 @@ import io.ktor.http.encodeURLPathPart
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -21,7 +23,7 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.WrappedCollectionItem
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 
 public interface CollectionsApiV1CollectionsCollectionIdItemsPostClient {
   /**
@@ -101,6 +103,7 @@ public class DefaultCollectionsApiV1CollectionsCollectionIdItemsPostClient(
   override suspend fun postCollectionItems(request: CollectionsApiV1CollectionsCollectionIdItemsPostClient.PostCollectionItemsRequest?, collectionId: String): CollectionsApiV1CollectionsCollectionIdItemsPostClient.PostCollectionItemsResponse {
     try {
       val response = configuration.client.post("api/v1/collections/{collection_id}/items".replace("/{collection_id}", "/${collectionId.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         if (request != null) {
           setBody(request)
           contentType(ContentType.Application.Json)
@@ -120,5 +123,10 @@ public class DefaultCollectionsApiV1CollectionsCollectionIdItemsPostClient(
       configuration.exceptionLogger(e)
       return CollectionsApiV1CollectionsCollectionIdItemsPostClient.PostCollectionItemsResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

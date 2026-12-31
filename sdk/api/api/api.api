@@ -155,7 +155,8 @@ public final class org/litote/mastodon/ktor/sdk/api/client/ClientConfiguration {
 	public fun <init> ()V
 	public fun <init> (Ljava/util/Map;Ljava/lang/String;Lio/ktor/client/plugins/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Lio/ktor/client/engine/HttpClientEngineFactory;Lkotlinx/serialization/json/Json;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;)V
 	public synthetic fun <init> (Ljava/util/Map;Ljava/lang/String;Lio/ktor/client/plugins/logging/LogLevel;Ljava/lang/String;Ljava/lang/String;Lio/ktor/client/engine/HttpClientEngineFactory;Lkotlinx/serialization/json/Json;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getAccessToken ()Ljava/lang/String;
+	public final fun authenticate (Lio/ktor/client/request/HttpRequestBuilder;Ljava/util/List;)V
+	public static synthetic fun authenticate$default (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;Lio/ktor/client/request/HttpRequestBuilder;Ljava/util/List;ILjava/lang/Object;)V
 	public final fun getBaseUrl ()Ljava/lang/String;
 	public final fun getClient ()Lio/ktor/client/HttpClient;
 	public final fun getEngine ()Lio/ktor/client/engine/HttpClientEngineFactory;
@@ -164,6 +165,7 @@ public final class org/litote/mastodon/ktor/sdk/api/client/ClientConfiguration {
 	public final fun getHttpClientConfig ()Lkotlin/jvm/functions/Function1;
 	public final fun getJson ()Lkotlinx/serialization/json/Json;
 	public final fun getLogLevel ()Lio/ktor/client/plugins/logging/LogLevel;
+	public final fun getOauth2 ()Ljava/lang/String;
 	public final fun getServerVariables ()Ljava/util/Map;
 	public final fun getUserAgent ()Ljava/lang/String;
 }
@@ -175,6 +177,13 @@ public final class org/litote/mastodon/ktor/sdk/api/client/ClientConfiguration$C
 	public final fun getDefaultClientConfiguration ()Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration;
 	public final fun serverUrl (Ljava/util/Map;)Ljava/lang/String;
 	public static synthetic fun serverUrl$default (Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration$Companion;Ljava/util/Map;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class org/litote/mastodon/ktor/sdk/api/client/ClientConfiguration$SecurityScheme : java/lang/Enum {
+	public static final field OAUTH2 Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration$SecurityScheme;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration$SecurityScheme;
+	public static fun values ()[Lorg/litote/mastodon/ktor/sdk/api/client/ClientConfiguration$SecurityScheme;
 }
 
 public final class org/litote/mastodon/ktor/sdk/api/client/DefaultAccountsClient : org/litote/mastodon/ktor/sdk/api/client/AccountsClient {
@@ -4116,17 +4125,15 @@ public final class org/litote/mastodon/ktor/sdk/api/model/CollectionItemStateEnu
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public abstract class org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest {
+public abstract interface class org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest$Companion;
-	public synthetic fun <init> (ILkotlinx/serialization/internal/SerializationConstructorMarker;)V
-	public static final synthetic fun write$Self (Lorg/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest$Companion {
+public final class org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest$Companion : kotlinx/serialization/json/JsonContentPolymorphicSerializer {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public abstract class org/litote/mastodon/ktor/sdk/api/model/CreateStatusResponse {
+public abstract interface class org/litote/mastodon/ktor/sdk/api/model/CreateStatusResponse {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/CreateStatusResponse$Companion;
 }
 
@@ -4744,7 +4751,7 @@ public final class org/litote/mastodon/ktor/sdk/api/model/MediaAttachmentTypeEnu
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/model/MediaStatus : org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest, org/litote/mastodon/ktor/sdk/api/model/BaseStatus {
+public final class org/litote/mastodon/ktor/sdk/api/model/MediaStatus : org/litote/mastodon/ktor/sdk/api/model/BaseStatus, org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/MediaStatus$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -5014,7 +5021,7 @@ public final class org/litote/mastodon/ktor/sdk/api/model/PollOption$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/model/PollStatus : org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest, org/litote/mastodon/ktor/sdk/api/model/BaseStatus {
+public final class org/litote/mastodon/ktor/sdk/api/model/PollStatus : org/litote/mastodon/ktor/sdk/api/model/BaseStatus, org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/PollStatus$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/PollStatus$Poll;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/PollStatus$Poll;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -5965,7 +5972,7 @@ public final class org/litote/mastodon/ktor/sdk/api/model/TagHistory$Companion {
 	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
-public final class org/litote/mastodon/ktor/sdk/api/model/TextStatus : org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest, org/litote/mastodon/ktor/sdk/api/model/BaseStatus {
+public final class org/litote/mastodon/ktor/sdk/api/model/TextStatus : org/litote/mastodon/ktor/sdk/api/model/BaseStatus, org/litote/mastodon/ktor/sdk/api/model/CreateStatusRequest {
 	public static final field Companion Lorg/litote/mastodon/ktor/sdk/api/model/TextStatus$Companion;
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;)V
 	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;Ljava/lang/String;Ljava/lang/String;Lorg/litote/mastodon/ktor/sdk/api/model/StatusVisibilityEnum;ILkotlin/jvm/internal/DefaultConstructorMarker;)V

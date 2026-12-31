@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedFeaturedtagsapiv1featuredtagssuggestionsget1c497d1f/model/Tag.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedFeaturedtagsapiv1featuredtagssuggestionsget1c497d1f/model/TagHistory.kt

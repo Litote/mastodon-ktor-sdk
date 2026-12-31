@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/mediaApiV2MediaPost/client/MediaApiV2MediaPostClient.kt

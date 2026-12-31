@@ -1,5 +1,8 @@
 package org.litote.mastodon.ktor.sdk.configuration
 
+import io.ktor.client.request.HttpRequestBuilder
+import io.ktor.http.HttpHeaders
+import org.litote.mastodon.ktor.sdk.api.client.ClientConfiguration
 import org.litote.mastodon.ktor.sdk.api.model.WebPushSubscription
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -38,6 +41,16 @@ class SdkConfigurationTest {
         val clientConfig = config.toClientConfiguration()
 
         assertEquals("https://fosstodon.org/", clientConfig.baseUrl)
+    }
+
+    @Test
+    fun `GIVEN a token WHEN a request is authenticated THEN it is sent as a Bearer token`() {
+        val clientConfig = SdkConfiguration(server = "mastodon.social", token = "mytoken").toClientConfiguration()
+        val request = HttpRequestBuilder()
+
+        clientConfig.authenticate(request, listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2)))
+
+        assertEquals(listOf("Bearer mytoken"), request.headers.getAll(HttpHeaders.Authorization))
     }
 
     // CIO has no TLS on Kotlin/Native: the engine of each platform is used instead (Curl, WinHttp, Darwin, OkHttp, Js)

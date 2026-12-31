@@ -9,6 +9,8 @@ import io.ktor.http.contentType
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -20,8 +22,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.CreateStatusRequest
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.CreateStatusResponse
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetCfbe95ad.model.CreateStatusResponse
 import io.ktor.client.request.`header` as setHeader
 
 public interface StatusesApiV1StatusesPostClient {
@@ -31,18 +33,18 @@ public interface StatusesApiV1StatusesPostClient {
   public suspend fun createStatus(request: CreateStatusRequest, idempotencyKey: JsonElement? = null): CreateStatusResponse
 
   @Serializable
-  public sealed class CreateStatusResponse : OperationResponse<org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.CreateStatusResponse> {
+  public sealed class CreateStatusResponse : OperationResponse<org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetCfbe95ad.model.CreateStatusResponse> {
     abstract override val headers: Headers
   }
 
   @Serializable
   public data class CreateStatusResponseSuccess(
     override val body:
-        org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.CreateStatusResponse,
+        org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetCfbe95ad.model.CreateStatusResponse,
     @Transient
     override val headers: Headers = Headers.Empty,
   ) : CreateStatusResponse(),
-      OperationResponseSuccess<org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA67b1111.model.CreateStatusResponse> {
+      OperationResponseSuccess<org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetCfbe95ad.model.CreateStatusResponse> {
     /**
      * Number of requests permitted per time period
      */
@@ -100,6 +102,7 @@ public class DefaultStatusesApiV1StatusesPostClient(
         if (idempotencyKey != null) {
           setHeader("Idempotency-Key", idempotencyKey)
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
         setBody(request)
         contentType(ContentType.Application.Json)
       }
@@ -117,5 +120,10 @@ public class DefaultStatusesApiV1StatusesPostClient(
       configuration.exceptionLogger(e)
       return StatusesApiV1StatusesPostClient.CreateStatusResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

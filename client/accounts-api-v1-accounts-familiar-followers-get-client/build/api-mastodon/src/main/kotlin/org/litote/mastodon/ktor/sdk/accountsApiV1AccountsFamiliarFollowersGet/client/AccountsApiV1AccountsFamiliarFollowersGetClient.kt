@@ -7,6 +7,7 @@ import kotlin.Int
 import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -17,7 +18,7 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.FamiliarFollowers
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 
 public interface AccountsApiV1AccountsFamiliarFollowersGetClient {
   /**
@@ -96,6 +97,7 @@ public class DefaultAccountsApiV1AccountsFamiliarFollowersGetClient(
             parameters.appendAll("id", id)
           }
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountFamiliarFollowersResponseSuccess(response.body<List<FamiliarFollowers>>(), response.headers)
@@ -111,5 +113,10 @@ public class DefaultAccountsApiV1AccountsFamiliarFollowersGetClient(
       configuration.exceptionLogger(e)
       return AccountsApiV1AccountsFamiliarFollowersGetClient.GetAccountFamiliarFollowersResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

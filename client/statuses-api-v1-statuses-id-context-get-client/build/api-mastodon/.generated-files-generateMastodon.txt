@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/Context.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/statusesApiV1StatusesIdContextGet/client/StatusesApiV1StatusesIdContextGetClient.kt

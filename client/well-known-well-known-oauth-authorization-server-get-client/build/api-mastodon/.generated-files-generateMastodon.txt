@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/DiscoverOauthServerConfigurationResponse.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/wellKnownWellKnownOauthAuthorizationServerGet/client/WellKnownWellKnownOauthAuthorizationServerGetClient.kt

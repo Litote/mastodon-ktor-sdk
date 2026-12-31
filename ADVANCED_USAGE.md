@@ -14,7 +14,7 @@ implementation("org.litote.mastodon.ktor.sdk:api:<version>")
 ```kotlin
 val config = ClientConfiguration(
     baseUrl = "https://mastodon.example.com/",
-    accessToken = accessToken,
+    oauth2 = accessToken,
 )
 
 val client = StatusesClient(config)

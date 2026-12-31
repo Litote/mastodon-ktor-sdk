@@ -4,6 +4,8 @@ import io.ktor.client.plugins.sse.ClientSSESession
 import io.ktor.client.plugins.sse.sse
 import kotlin.Boolean
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import org.litote.mastodon.ktor.sdk.client.ClientConfiguration
 import org.litote.mastodon.ktor.sdk.client.ClientConfiguration.Companion.defaultClientConfiguration
@@ -28,6 +30,7 @@ public class DefaultStreamingApiV1StreamingPublicLocalGetClient(
             parameters.append("only_media", onlyMedia.toString())
           }
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       ) {
         block()
@@ -39,5 +42,10 @@ public class DefaultStreamingApiV1StreamingPublicLocalGetClient(
     catch(e: Exception) {
       configuration.exceptionLogger(e)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

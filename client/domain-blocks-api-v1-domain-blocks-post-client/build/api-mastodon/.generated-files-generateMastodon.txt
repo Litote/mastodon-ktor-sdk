@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/domainBlocksApiV1DomainBlocksPost/client/DomainBlocksApiV1DomainBlocksPostClient.kt

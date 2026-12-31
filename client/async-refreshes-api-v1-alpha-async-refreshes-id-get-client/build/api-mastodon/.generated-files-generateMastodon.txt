@@ -1,0 +1,4 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/asyncRefreshesApiV1AlphaAsyncRefreshesIdGet/client/AsyncRefreshesApiV1AlphaAsyncRefreshesIdGetClient.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/AsyncRefresh.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/AsyncRefreshResponse.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/AsyncRefreshStatusEnum.kt

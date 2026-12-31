@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsfamiliarfollowersget72b82adc/model/CustomEmoji.kt

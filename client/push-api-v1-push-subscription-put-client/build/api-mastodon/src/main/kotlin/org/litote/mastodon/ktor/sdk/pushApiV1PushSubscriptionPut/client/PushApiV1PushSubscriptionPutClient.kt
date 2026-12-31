@@ -10,6 +10,8 @@ import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -20,8 +22,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 import org.litote.mastodon.ktor.sdk.sharedPushapiv1pushsubscriptiongetEbb17244.model.WebPushSubscription
 
 public interface PushApiV1PushSubscriptionPutClient {
@@ -132,6 +134,7 @@ public class DefaultPushApiV1PushSubscriptionPutClient(
   override suspend fun putPushSubscription(request: PushApiV1PushSubscriptionPutClient.PutPushSubscriptionRequest?): PushApiV1PushSubscriptionPutClient.PutPushSubscriptionResponse {
     try {
       val response = configuration.client.put("api/v1/push/subscription") {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         if (request != null) {
           setBody(request)
           contentType(ContentType.Application.Json)
@@ -152,5 +155,10 @@ public class DefaultPushApiV1PushSubscriptionPutClient(
       configuration.exceptionLogger(e)
       return PushApiV1PushSubscriptionPutClient.PutPushSubscriptionResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

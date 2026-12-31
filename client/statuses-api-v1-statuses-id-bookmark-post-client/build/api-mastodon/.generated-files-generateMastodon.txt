@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/statusesApiV1StatusesIdBookmarkPost/client/StatusesApiV1StatusesIdBookmarkPostClient.kt

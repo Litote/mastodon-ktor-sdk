@@ -12,6 +12,8 @@ import kotlin.ByteArray
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -21,8 +23,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget5d6b4622.model.MediaAttachment
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetBadbcd7a.model.MediaAttachment
 
 public interface MediaApiV2MediaPostClient {
   /**
@@ -109,6 +111,7 @@ public class DefaultMediaApiV2MediaPostClient(
   override suspend fun createMediaV2(form: MediaApiV2MediaPostClient.CreateMediaV2Form): MediaApiV2MediaPostClient.CreateMediaV2Response {
     try {
       val response = configuration.client.post("api/v2/media") {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         setBody(MultiPartFormDataContent(formData {
         append("file", form.file.bytes, Headers.build {
           append(HttpHeaders.ContentType, form.file.contentType.toString())
@@ -142,5 +145,10 @@ public class DefaultMediaApiV2MediaPostClient(
       configuration.exceptionLogger(e)
       return MediaApiV2MediaPostClient.CreateMediaV2ResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/Search.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/searchApiV2SearchGet/client/SearchApiV2SearchGetClient.kt

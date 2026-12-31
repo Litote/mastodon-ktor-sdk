@@ -11,6 +11,8 @@ import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -21,8 +23,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetCd65f97e.model.FilterKeyword
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA62bde0c.model.FilterKeyword
 
 public interface FiltersApiV2FiltersKeywordsIdPutClient {
   /**
@@ -103,6 +105,7 @@ public class DefaultFiltersApiV2FiltersKeywordsIdPutClient(
   override suspend fun updateFilterKeywordV2(request: FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2Request, id: String): FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2Response {
     try {
       val response = configuration.client.put("api/v2/filters/keywords/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         setBody(request)
         contentType(ContentType.Application.Json)
       }
@@ -120,5 +123,10 @@ public class DefaultFiltersApiV2FiltersKeywordsIdPutClient(
       configuration.exceptionLogger(e)
       return FiltersApiV2FiltersKeywordsIdPutClient.UpdateFilterKeywordV2ResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

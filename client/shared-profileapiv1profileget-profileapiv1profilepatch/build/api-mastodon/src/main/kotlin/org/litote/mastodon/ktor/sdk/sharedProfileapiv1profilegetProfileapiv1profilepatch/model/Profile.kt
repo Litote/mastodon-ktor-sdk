@@ -5,7 +5,7 @@ import kotlin.String
 import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersgetA03ced3c.model.Field
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget54e0fda9.model.Field
 
 @Serializable
 public data class Profile(

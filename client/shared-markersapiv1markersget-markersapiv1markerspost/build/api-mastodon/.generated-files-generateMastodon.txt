@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedMarkersapiv1markersgetMarkersapiv1markerspost/model/Marker.kt

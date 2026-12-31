@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/blocksApiV1BlocksGet/client/BlocksApiV1BlocksGetClient.kt

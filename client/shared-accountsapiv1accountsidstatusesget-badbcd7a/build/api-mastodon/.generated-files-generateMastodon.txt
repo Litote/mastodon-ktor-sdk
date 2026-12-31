@@ -1,0 +1,3 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetBadbcd7a/model/MediaAttachment.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetBadbcd7a/model/MediaAttachmentTypeEnum.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetBadbcd7a/model/MetaDetails.kt

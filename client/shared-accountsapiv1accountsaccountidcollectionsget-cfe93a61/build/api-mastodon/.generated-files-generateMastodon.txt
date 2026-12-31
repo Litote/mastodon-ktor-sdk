@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61/model/Error.kt

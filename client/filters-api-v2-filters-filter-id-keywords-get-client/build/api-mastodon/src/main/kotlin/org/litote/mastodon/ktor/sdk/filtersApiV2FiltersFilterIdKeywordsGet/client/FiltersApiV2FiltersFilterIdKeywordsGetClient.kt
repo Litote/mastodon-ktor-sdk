@@ -8,6 +8,7 @@ import kotlin.Int
 import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -17,9 +18,9 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetCd65f97e.model.FilterKeyword
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA62bde0c.model.FilterKeyword
 
 public interface FiltersApiV2FiltersFilterIdKeywordsGetClient {
   /**
@@ -101,6 +102,7 @@ public class DefaultFiltersApiV2FiltersFilterIdKeywordsGetClient(
   override suspend fun getFilterKeywordsV2(filterId: String): FiltersApiV2FiltersFilterIdKeywordsGetClient.GetFilterKeywordsV2Response {
     try {
       val response = configuration.client.`get`("api/v2/filters/{filter_id}/keywords".replace("/{filter_id}", "/${filterId.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> FiltersApiV2FiltersFilterIdKeywordsGetClient.GetFilterKeywordsV2ResponseSuccess(response.body<List<FilterKeyword>>(), response.headers)
@@ -117,5 +119,10 @@ public class DefaultFiltersApiV2FiltersFilterIdKeywordsGetClient(
       configuration.exceptionLogger(e)
       return FiltersApiV2FiltersFilterIdKeywordsGetClient.GetFilterKeywordsV2ResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

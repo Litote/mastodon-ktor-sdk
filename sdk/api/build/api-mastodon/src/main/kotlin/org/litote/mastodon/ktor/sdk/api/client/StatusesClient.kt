@@ -16,6 +16,7 @@ import kotlin.Long
 import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -404,6 +405,7 @@ public class DefaultStatusesClient(
             parameters.appendAll("id", id)
           }
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> StatusesClient.GetStatusesResponseSuccess(response.body<List<Status>>(), response.headers)
@@ -428,6 +430,7 @@ public class DefaultStatusesClient(
         if (idempotencyKey != null) {
           setHeader("Idempotency-Key", idempotencyKey)
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
         setBody(request)
         contentType(ContentType.Application.Json)
       }
@@ -450,6 +453,7 @@ public class DefaultStatusesClient(
   override suspend fun getStatus(id: String): StatusesClient.GetStatusResponse {
     try {
       val response = configuration.client.`get`("api/v1/statuses/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> StatusesClient.GetStatusResponseSuccess(response.body<Status>(), response.headers)
@@ -471,6 +475,7 @@ public class DefaultStatusesClient(
   override suspend fun updateStatus(request: StatusesClient.UpdateStatusRequest?, id: String): StatusesClient.UpdateStatusResponse {
     try {
       val response = configuration.client.put("api/v1/statuses/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         if (request != null) {
           setBody(request)
           contentType(ContentType.Application.Json)
@@ -500,6 +505,7 @@ public class DefaultStatusesClient(
             parameters.append("delete_media", deleteMedia.toString())
           }
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> StatusesClient.DeleteStatusResponseSuccess(response.body<Status>(), response.headers)
@@ -516,5 +522,10 @@ public class DefaultStatusesClient(
       configuration.exceptionLogger(e)
       return StatusesClient.DeleteStatusResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

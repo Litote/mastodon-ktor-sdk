@@ -7,6 +7,7 @@ import kotlin.Int
 import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -17,8 +18,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.DomainBlock
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 
 public interface InstanceApiV1InstanceDomainBlocksGetClient {
   /**
@@ -100,6 +101,7 @@ public class DefaultInstanceApiV1InstanceDomainBlocksGetClient(
   override suspend fun getInstanceDomainBlocks(): InstanceApiV1InstanceDomainBlocksGetClient.GetInstanceDomainBlocksResponse {
     try {
       val response = configuration.client.`get`("api/v1/instance/domain_blocks") {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> InstanceApiV1InstanceDomainBlocksGetClient.GetInstanceDomainBlocksResponseSuccess(response.body<List<DomainBlock>>(), response.headers)
@@ -116,5 +118,10 @@ public class DefaultInstanceApiV1InstanceDomainBlocksGetClient(
       configuration.exceptionLogger(e)
       return InstanceApiV1InstanceDomainBlocksGetClient.GetInstanceDomainBlocksResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

@@ -11,6 +11,8 @@ import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -21,8 +23,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetCd65f97e.model.FilterKeyword
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA62bde0c.model.FilterKeyword
 
 public interface FiltersApiV2FiltersFilterIdKeywordsPostClient {
   /**
@@ -103,6 +105,7 @@ public class DefaultFiltersApiV2FiltersFilterIdKeywordsPostClient(
   override suspend fun postFilterKeywordsV2(request: FiltersApiV2FiltersFilterIdKeywordsPostClient.PostFilterKeywordsV2Request, filterId: String): FiltersApiV2FiltersFilterIdKeywordsPostClient.PostFilterKeywordsV2Response {
     try {
       val response = configuration.client.post("api/v2/filters/{filter_id}/keywords".replace("/{filter_id}", "/${filterId.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         setBody(request)
         contentType(ContentType.Application.Json)
       }
@@ -120,5 +123,10 @@ public class DefaultFiltersApiV2FiltersFilterIdKeywordsPostClient(
       configuration.exceptionLogger(e)
       return FiltersApiV2FiltersFilterIdKeywordsPostClient.PostFilterKeywordsV2ResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

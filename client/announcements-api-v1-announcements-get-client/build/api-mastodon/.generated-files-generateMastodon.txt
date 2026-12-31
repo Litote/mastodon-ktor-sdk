@@ -1,0 +1,5 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/announcementsApiV1AnnouncementsGet/client/AnnouncementsApiV1AnnouncementsGetClient.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/Announcement.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/AnnouncementAccount.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/AnnouncementStatus.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/Reaction.kt

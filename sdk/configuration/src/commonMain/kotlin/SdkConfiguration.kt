@@ -29,7 +29,8 @@ public data class SdkConfiguration(
  * - Sets the base URL to `https://<server>/`
  * - Installs JSON content negotiation with lenient deserialization (unknown keys ignored, input values coerced, and
  *   unquoted values read as strings, should Mastodon send a JSON number where the spec declares a string)
- * - Adds an `Authorization: Bearer <token>` header to every request via 'BasicAuthModule'
+ * - Adds an `Authorization: Bearer <token>` header to the requests of the generated clients (`OAuth2` scheme of the spec);
+ *   a request sent directly with [ClientConfiguration.client] carries no token
  * - Enables Ktor logging
  */
 public fun SdkConfiguration.toClientConfiguration(): ClientConfiguration {
@@ -42,6 +43,6 @@ public fun SdkConfiguration.toClientConfiguration(): ClientConfiguration {
     return ClientConfiguration(
         baseUrl = "https://$server/",
         json = json,
-        accessToken = token,
+        oauth2 = token,
     )
 }

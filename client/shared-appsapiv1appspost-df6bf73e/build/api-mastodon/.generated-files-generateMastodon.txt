@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAppsapiv1appspostDf6bf73e/model/OAuthScope.kt

@@ -7,6 +7,7 @@ import io.ktor.http.encodeURLPathPart
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -16,7 +17,7 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 import kotlin.collections.List as CollectionsList
 import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidlistsgetDaf64318.model.List as ModelList
 
@@ -92,6 +93,7 @@ public class DefaultAccountsApiV1AccountsIdListsGetClient(
   override suspend fun getAccountLists(id: String): AccountsApiV1AccountsIdListsGetClient.GetAccountListsResponse {
     try {
       val response = configuration.client.`get`("api/v1/accounts/{id}/lists".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> AccountsApiV1AccountsIdListsGetClient.GetAccountListsResponseSuccess(response.body<CollectionsList<ModelList>>(), response.headers)
@@ -107,5 +109,10 @@ public class DefaultAccountsApiV1AccountsIdListsGetClient(
       configuration.exceptionLogger(e)
       return AccountsApiV1AccountsIdListsGetClient.GetAccountListsResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: CollectionsList<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

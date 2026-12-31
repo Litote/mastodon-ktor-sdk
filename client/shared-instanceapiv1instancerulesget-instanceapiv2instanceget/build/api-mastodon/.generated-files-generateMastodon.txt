@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedInstanceapiv1instancerulesgetInstanceapiv2instanceget/model/Rule.kt

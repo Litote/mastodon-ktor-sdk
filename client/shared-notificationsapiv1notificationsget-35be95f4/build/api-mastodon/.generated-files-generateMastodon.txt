@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget35be95f4/model/Report.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget35be95f4/model/ReportCategoryEnum.kt

@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/featuredTagsApiV1FeaturedTagsSuggestionsGet/client/FeaturedTagsApiV1FeaturedTagsSuggestionsGetClient.kt

@@ -12,6 +12,7 @@ import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
 import kotlin.collections.Map
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -23,8 +24,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetC5ac0936.model.StatusVisibilityEnum
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA0d1426e.model.StatusVisibilityEnum
 import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsupdatecredentialspatch14e2dc5b.model.CredentialAccount
 
 public interface AccountsApiV1AccountsUpdateCredentialsPatchClient {
@@ -134,6 +135,7 @@ public class DefaultAccountsApiV1AccountsUpdateCredentialsPatchClient(
   override suspend fun patchAccountUpdateCredentials(request: AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsRequest?): AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsResponse {
     try {
       val response = configuration.client.patch("api/v1/accounts/update_credentials") {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         if (request != null) {
           setBody(request)
           contentType(ContentType.Application.Json)
@@ -153,5 +155,10 @@ public class DefaultAccountsApiV1AccountsUpdateCredentialsPatchClient(
       configuration.exceptionLogger(e)
       return AccountsApiV1AccountsUpdateCredentialsPatchClient.PatchAccountUpdateCredentialsResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

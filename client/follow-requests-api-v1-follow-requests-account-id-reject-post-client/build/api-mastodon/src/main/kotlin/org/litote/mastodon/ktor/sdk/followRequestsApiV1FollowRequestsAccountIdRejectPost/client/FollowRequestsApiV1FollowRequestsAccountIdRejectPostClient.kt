@@ -7,6 +7,8 @@ import io.ktor.http.encodeURLPathPart
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -16,9 +18,9 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidblockpostBcce5a7a.model.Relationship
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidblockpost7aa9fb15.model.Relationship
 
 public interface FollowRequestsApiV1FollowRequestsAccountIdRejectPostClient {
   /**
@@ -100,6 +102,7 @@ public class DefaultFollowRequestsApiV1FollowRequestsAccountIdRejectPostClient(
   override suspend fun postFollowRequestReject(accountId: String): FollowRequestsApiV1FollowRequestsAccountIdRejectPostClient.PostFollowRequestRejectResponse {
     try {
       val response = configuration.client.post("api/v1/follow_requests/{account_id}/reject".replace("/{account_id}", "/${accountId.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> FollowRequestsApiV1FollowRequestsAccountIdRejectPostClient.PostFollowRequestRejectResponseSuccess(response.body<Relationship>(), response.headers)
@@ -116,5 +119,10 @@ public class DefaultFollowRequestsApiV1FollowRequestsAccountIdRejectPostClient(
       configuration.exceptionLogger(e)
       return FollowRequestsApiV1FollowRequestsAccountIdRejectPostClient.PostFollowRequestRejectResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

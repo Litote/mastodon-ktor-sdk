@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/tagsApiV1TagsNameFollowPost/client/TagsApiV1TagsNameFollowPostClient.kt

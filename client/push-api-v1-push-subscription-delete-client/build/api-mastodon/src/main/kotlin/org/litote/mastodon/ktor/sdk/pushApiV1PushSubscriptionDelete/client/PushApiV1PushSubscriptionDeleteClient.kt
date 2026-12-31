@@ -6,6 +6,8 @@ import io.ktor.http.Headers
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -15,8 +17,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 
 public interface PushApiV1PushSubscriptionDeleteClient {
   /**
@@ -100,6 +102,7 @@ public class DefaultPushApiV1PushSubscriptionDeleteClient(
   override suspend fun deletePushSubscription(): PushApiV1PushSubscriptionDeleteClient.DeletePushSubscriptionResponse {
     try {
       val response = configuration.client.delete("api/v1/push/subscription") {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> PushApiV1PushSubscriptionDeleteClient.DeletePushSubscriptionResponseSuccess(response.headers)
@@ -116,5 +119,10 @@ public class DefaultPushApiV1PushSubscriptionDeleteClient(
       configuration.exceptionLogger(e)
       return PushApiV1PushSubscriptionDeleteClient.DeletePushSubscriptionResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

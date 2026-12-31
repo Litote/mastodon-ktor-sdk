@@ -50,8 +50,8 @@ mastodon-ktor-sdk/
 | `signing-convention` | GPG signing via `gpg` command |
 
 Version catalogs: `openapi` (imported from the generator's `version-catalog` artifact in `settings.gradle.kts`) provides
-Kotlin / Ktor / coroutines / serialization versions; `ktor-client-mock` and `coroutines-test` are added to it there via
-`versionRef` so tests run on the same Ktor / coroutines versions as the generated clients. Never redeclare those
+Kotlin / Ktor / coroutines / serialization versions and `coroutines-test`; `ktor-client-mock` and
+`ktor-client-engine-defaults` are added to it there via `versionRef` so they follow the Ktor version of the generated clients. Never redeclare those
 versions in `gradle/libs.versions.toml` (it holds the other dependencies only).
 
 All modules (generated and hand-written) apply `kotlin-convention`, except `gradle-plugin` which uses `kotlin("jvm")` directly (Gradle plugin constraints), `openapi` (`java-library`, publishes the spec) and `samples/*` (`kotlin("jvm")`, not published).
@@ -97,7 +97,8 @@ restores previous versions from the `dokka-versions` branch (`versions/<version>
 
 ### `sdk/configuration`
 
-Provides `SdkConfiguration` (server, token, visibility, language) and `toClientConfiguration()` which builds the Ktor `ClientConfiguration` with auth headers and JSON setup.
+Provides `SdkConfiguration` (server, token, visibility, language) and `toClientConfiguration()` which builds the Ktor `ClientConfiguration` with the token (`oauth2`) and JSON setup.
+The generated operations add the token themselves (`ClientConfiguration.authenticate`, `OAuth2` scheme of the spec): a request sent directly with `ClientConfiguration.client` carries none.
 
 ### `sdk/send`
 

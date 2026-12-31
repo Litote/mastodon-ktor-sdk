@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/timelinesApiV1TimelinesPublicGet/client/TimelinesApiV1TimelinesPublicGetClient.kt

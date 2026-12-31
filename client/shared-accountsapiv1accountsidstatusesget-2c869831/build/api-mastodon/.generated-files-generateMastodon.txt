@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesget2c869831/model/PreviewCardAuthor.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesget2c869831/model/TrendsLinkTypeEnum.kt

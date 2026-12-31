@@ -7,6 +7,8 @@ import io.ktor.http.encodeURLPathPart
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -17,8 +19,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.AsyncRefreshResponse
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 
 public interface AsyncRefreshesApiV1AlphaAsyncRefreshesIdGetClient {
   /**
@@ -100,6 +102,7 @@ public class DefaultAsyncRefreshesApiV1AlphaAsyncRefreshesIdGetClient(
   override suspend fun getAsyncRefreshV1Alpha(id: String): AsyncRefreshesApiV1AlphaAsyncRefreshesIdGetClient.GetAsyncRefreshV1AlphaResponse {
     try {
       val response = configuration.client.`get`("api/v1_alpha/async_refreshes/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> AsyncRefreshesApiV1AlphaAsyncRefreshesIdGetClient.GetAsyncRefreshV1AlphaResponseSuccess(response.body<AsyncRefreshResponse>(), response.headers)
@@ -116,5 +119,10 @@ public class DefaultAsyncRefreshesApiV1AlphaAsyncRefreshesIdGetClient(
       configuration.exceptionLogger(e)
       return AsyncRefreshesApiV1AlphaAsyncRefreshesIdGetClient.GetAsyncRefreshV1AlphaResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

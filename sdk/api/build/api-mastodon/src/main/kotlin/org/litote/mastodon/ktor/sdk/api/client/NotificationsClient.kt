@@ -11,6 +11,7 @@ import kotlin.Long
 import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -297,6 +298,7 @@ public class DefaultNotificationsClient(
             parameters.appendAll("types", types.map { it.serialName() })
           }
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> NotificationsClient.GetNotificationsResponseSuccess(response.body<List<Notification>>(), response.headers)
@@ -323,6 +325,7 @@ public class DefaultNotificationsClient(
             parameters.appendAll("supported_types", supportedTypes)
           }
         }
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> NotificationsClient.GetNotificationResponseSuccess(response.body<Notification>(), response.headers)
@@ -344,6 +347,7 @@ public class DefaultNotificationsClient(
   override suspend fun postNotificationDismiss(id: String): NotificationsClient.PostNotificationDismissResponse {
     try {
       val response = configuration.client.post("api/v1/notifications/{id}/dismiss".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> NotificationsClient.PostNotificationDismissResponseSuccess(response.headers)
@@ -360,5 +364,10 @@ public class DefaultNotificationsClient(
       configuration.exceptionLogger(e)
       return NotificationsClient.PostNotificationDismissResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

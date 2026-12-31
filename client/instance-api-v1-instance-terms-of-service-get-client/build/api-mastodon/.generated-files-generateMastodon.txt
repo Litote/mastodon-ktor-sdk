@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/instanceApiV1InstanceTermsOfServiceGet/client/InstanceApiV1InstanceTermsOfServiceGetClient.kt

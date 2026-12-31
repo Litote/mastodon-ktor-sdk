@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/conversationsApiV1ConversationsIdDelete/client/ConversationsApiV1ConversationsIdDeleteClient.kt

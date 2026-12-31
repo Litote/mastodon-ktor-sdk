@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidlistsgetDaf64318/model/List.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidlistsgetDaf64318/model/ListRepliesPolicyEnum.kt

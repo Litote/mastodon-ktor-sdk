@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidfeaturedtagsgetB2ed9160/model/FeaturedTag.kt

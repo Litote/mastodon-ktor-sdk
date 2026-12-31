@@ -7,8 +7,8 @@ import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.serializer
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersgetBd1e5bee.model.Account
-import org.litote.mastodon.ktor.sdk.sharedInstanceapiv1instanceget2050c4cc.model.Rule
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsfamiliarfollowersget274d0c67.model.Account
+import org.litote.mastodon.ktor.sdk.sharedInstanceapiv1instancerulesgetInstanceapiv2instanceget.model.Rule
 
 @Serializable
 public data class Instance(

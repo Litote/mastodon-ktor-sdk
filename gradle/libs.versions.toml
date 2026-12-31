@@ -2,7 +2,7 @@
 clikt = "5.2.1"
 cryptography = "0.6.0"
 dokka = "2.3.1"
-generator = "0.11.0"
+generator = "0.12.0"
 kotlinx-io = "0.9.3"
 mcp = "0.16.0"
 mordant = "3.1.1"
