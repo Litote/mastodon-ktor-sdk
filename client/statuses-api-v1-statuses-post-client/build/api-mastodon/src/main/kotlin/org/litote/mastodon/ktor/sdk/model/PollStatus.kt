@@ -6,7 +6,7 @@ import kotlin.String
 import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetC5ac0936.model.StatusVisibilityEnum
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA0d1426e.model.StatusVisibilityEnum
 
 @Serializable
 public data class PollStatus(
@@ -25,7 +25,7 @@ public data class PollStatus(
   override val spoilerText: String? = null,
   public val status: String? = null,
   override val visibility: StatusVisibilityEnum? = null,
-) : CreateStatusRequest(),
+) : CreateStatusRequest,
     BaseStatus {
   @Serializable
   public data class Poll(

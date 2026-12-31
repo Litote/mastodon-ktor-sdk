@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/announcementsApiV1AnnouncementsIdReactionsNamePut/client/AnnouncementsApiV1AnnouncementsIdReactionsNamePutClient.kt

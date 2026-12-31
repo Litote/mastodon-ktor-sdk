@@ -6,6 +6,8 @@ import io.ktor.http.Headers
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -16,8 +18,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
 import org.litote.mastodon.ktor.sdk.model.Application
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 
 public interface AppsApiV1AppsVerifyCredentialsGetClient {
   /**
@@ -99,6 +101,7 @@ public class DefaultAppsApiV1AppsVerifyCredentialsGetClient(
   override suspend fun getAppVerifyCredentials(): AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponse {
     try {
       val response = configuration.client.`get`("api/v1/apps/verify_credentials") {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponseSuccess(response.body<Application>(), response.headers)
@@ -115,5 +118,10 @@ public class DefaultAppsApiV1AppsVerifyCredentialsGetClient(
       configuration.exceptionLogger(e)
       return AppsApiV1AppsVerifyCredentialsGetClient.GetAppVerifyCredentialsResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

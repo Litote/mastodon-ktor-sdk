@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/pushApiV1PushSubscriptionPut/client/PushApiV1PushSubscriptionPutClient.kt

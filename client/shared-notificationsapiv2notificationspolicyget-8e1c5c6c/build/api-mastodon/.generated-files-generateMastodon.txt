@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv2notificationspolicyget8e1c5c6c/model/NotificationPolicy.kt

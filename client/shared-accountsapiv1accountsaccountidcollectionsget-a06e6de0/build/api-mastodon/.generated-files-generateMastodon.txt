@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsaccountidcollectionsgetA06e6de0/model/CollectionItem.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsaccountidcollectionsgetA06e6de0/model/CollectionItemStateEnum.kt

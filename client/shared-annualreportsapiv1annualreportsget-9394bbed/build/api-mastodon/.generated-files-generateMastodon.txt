@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAnnualreportsapiv1annualreportsget9394bbed/model/AnnualReport.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAnnualreportsapiv1annualreportsget9394bbed/model/WrappedAnnualReports.kt

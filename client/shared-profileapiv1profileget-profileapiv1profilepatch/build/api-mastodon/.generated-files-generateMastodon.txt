@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedProfileapiv1profilegetProfileapiv1profilepatch/model/Profile.kt

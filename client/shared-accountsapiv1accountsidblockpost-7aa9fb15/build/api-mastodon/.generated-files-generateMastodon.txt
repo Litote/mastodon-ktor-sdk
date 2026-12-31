@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidblockpost7aa9fb15/model/Relationship.kt

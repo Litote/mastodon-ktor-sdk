@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/collectionsApiV1CollectionsIdPatch/client/CollectionsApiV1CollectionsIdPatchClient.kt

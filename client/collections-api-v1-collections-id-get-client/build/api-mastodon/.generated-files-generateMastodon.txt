@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/collectionsApiV1CollectionsIdGet/client/CollectionsApiV1CollectionsIdGetClient.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/CollectionWithAccounts.kt

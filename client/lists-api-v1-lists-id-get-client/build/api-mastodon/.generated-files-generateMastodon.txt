@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/listsApiV1ListsIdGet/client/ListsApiV1ListsIdGetClient.kt

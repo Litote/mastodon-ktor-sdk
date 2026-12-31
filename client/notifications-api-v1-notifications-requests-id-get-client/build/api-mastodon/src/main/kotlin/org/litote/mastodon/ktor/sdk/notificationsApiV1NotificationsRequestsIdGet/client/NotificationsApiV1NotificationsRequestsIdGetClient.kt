@@ -7,6 +7,8 @@ import io.ktor.http.encodeURLPathPart
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -16,8 +18,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 import org.litote.mastodon.ktor.sdk.sharedNotificationsapiv1notificationsrequestsget7fa167cd.model.NotificationRequest
 
 public interface NotificationsApiV1NotificationsRequestsIdGetClient {
@@ -100,6 +102,7 @@ public class DefaultNotificationsApiV1NotificationsRequestsIdGetClient(
   override suspend fun getNotificationRequest(id: String): NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponse {
     try {
       val response = configuration.client.`get`("api/v1/notifications/requests/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponseSuccess(response.body<NotificationRequest>(), response.headers)
@@ -116,5 +119,10 @@ public class DefaultNotificationsApiV1NotificationsRequestsIdGetClient(
       configuration.exceptionLogger(e)
       return NotificationsApiV1NotificationsRequestsIdGetClient.GetNotificationRequestResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

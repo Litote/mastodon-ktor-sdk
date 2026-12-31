@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574/model/ValidationError.kt

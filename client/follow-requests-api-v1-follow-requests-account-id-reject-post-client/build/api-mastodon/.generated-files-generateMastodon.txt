@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/followRequestsApiV1FollowRequestsAccountIdRejectPost/client/FollowRequestsApiV1FollowRequestsAccountIdRejectPostClient.kt

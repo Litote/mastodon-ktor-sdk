@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/listsApiV1ListsIdAccountsDelete/client/ListsApiV1ListsIdAccountsDeleteClient.kt

@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/MergedResponse.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/notificationsApiV1NotificationsRequestsMergedGet/client/NotificationsApiV1NotificationsRequestsMergedGetClient.kt

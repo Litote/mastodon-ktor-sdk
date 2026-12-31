@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/statusesApiV1StatusesIdGet/client/StatusesApiV1StatusesIdGetClient.kt

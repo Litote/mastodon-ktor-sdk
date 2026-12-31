@@ -1,0 +1,6 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsfamiliarfollowersget274d0c67/model/Account.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsfamiliarfollowersget274d0c67/model/AccountRole.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsfamiliarfollowersget274d0c67/model/FeatureApproval.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsfamiliarfollowersget274d0c67/model/FeatureApprovalAutomaticEnum.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsfamiliarfollowersget274d0c67/model/FeatureApprovalCurrentUserEnum.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsfamiliarfollowersget274d0c67/model/QuoteApprovalAutomaticEnum.kt

@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/notificationsApiV2NotificationsPolicyGet/client/NotificationsApiV2NotificationsPolicyGetClient.kt

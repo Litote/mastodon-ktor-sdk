@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/streamingApiV1StreamingHashtagLocalGet/client/StreamingApiV1StreamingHashtagLocalGetClient.kt

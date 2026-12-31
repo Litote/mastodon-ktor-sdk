@@ -11,6 +11,7 @@ import kotlin.Int
 import kotlin.String
 import kotlin.Unit
 import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -21,7 +22,7 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 import org.litote.mastodon.ktor.sdk.sharedCollectionsapiv1collectionsidpatch654d9ab6.model.CustomError422
 import org.litote.mastodon.ktor.sdk.sharedCollectionsapiv1collectionsidpatch654d9ab6.model.WrappedCollection
 
@@ -118,6 +119,7 @@ public class DefaultCollectionsApiV1CollectionsPostClient(
   override suspend fun createCollection(request: CollectionsApiV1CollectionsPostClient.CreateCollectionRequest): CollectionsApiV1CollectionsPostClient.CreateCollectionResponse {
     try {
       val response = configuration.client.post("api/v1/collections") {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         setBody(request)
         contentType(ContentType.Application.Json)
       }
@@ -136,5 +138,10 @@ public class DefaultCollectionsApiV1CollectionsPostClient(
       configuration.exceptionLogger(e)
       return CollectionsApiV1CollectionsPostClient.CreateCollectionResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

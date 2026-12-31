@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/oauthOauthRevokePost/client/OauthOauthRevokePostClient.kt

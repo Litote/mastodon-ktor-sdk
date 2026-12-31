@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/favouritesApiV1FavouritesGet/client/FavouritesApiV1FavouritesGetClient.kt

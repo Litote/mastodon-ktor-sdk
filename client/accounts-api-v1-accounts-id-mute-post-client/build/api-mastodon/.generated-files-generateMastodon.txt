@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/accountsApiV1AccountsIdMutePost/client/AccountsApiV1AccountsIdMutePostClient.kt

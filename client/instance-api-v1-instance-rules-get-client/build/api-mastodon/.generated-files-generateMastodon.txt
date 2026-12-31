@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/instanceApiV1InstanceRulesGet/client/InstanceApiV1InstanceRulesGetClient.kt

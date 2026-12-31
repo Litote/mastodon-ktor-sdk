@@ -1,0 +1,3 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsupdatecredentialspatch14e2dc5b/model/AccountState.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsupdatecredentialspatch14e2dc5b/model/CredentialAccount.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsupdatecredentialspatch14e2dc5b/model/Role.kt

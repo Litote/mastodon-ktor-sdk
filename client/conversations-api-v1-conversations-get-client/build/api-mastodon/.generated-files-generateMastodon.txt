@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/conversationsApiV1ConversationsGet/client/ConversationsApiV1ConversationsGetClient.kt

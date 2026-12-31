@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedConversationsapiv1conversationsget8e9e61a3/model/Conversation.kt

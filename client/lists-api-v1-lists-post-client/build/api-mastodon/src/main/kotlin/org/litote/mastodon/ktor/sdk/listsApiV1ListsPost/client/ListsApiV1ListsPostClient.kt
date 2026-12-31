@@ -10,6 +10,7 @@ import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -20,9 +21,10 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidlistsgetDaf64318.model.List
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidlistsgetDaf64318.model.ListRepliesPolicyEnum
+import kotlin.collections.List as CollectionsList
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidlistsgetDaf64318.model.List as ModelList
 
 public interface ListsApiV1ListsPostClient {
   /**
@@ -39,17 +41,17 @@ public interface ListsApiV1ListsPostClient {
   )
 
   @Serializable
-  public sealed class CreateListResponse : OperationResponse<List> {
+  public sealed class CreateListResponse : OperationResponse<ModelList> {
     abstract override val headers: Headers
   }
 
   @Serializable
   public data class CreateListResponseSuccess(
-    override val body: List,
+    override val body: ModelList,
     @Transient
     override val headers: Headers = Headers.Empty,
   ) : CreateListResponse(),
-      OperationResponseSuccess<List> {
+      OperationResponseSuccess<ModelList> {
     /**
      * Number of requests permitted per time period
      */
@@ -104,11 +106,12 @@ public class DefaultListsApiV1ListsPostClient(
   override suspend fun createList(request: ListsApiV1ListsPostClient.CreateListRequest): ListsApiV1ListsPostClient.CreateListResponse {
     try {
       val response = configuration.client.post("api/v1/lists") {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         setBody(request)
         contentType(ContentType.Application.Json)
       }
       return when (response.status.value) {
-        200 -> ListsApiV1ListsPostClient.CreateListResponseSuccess(response.body<List>(), response.headers)
+        200 -> ListsApiV1ListsPostClient.CreateListResponseSuccess(response.body<ModelList>(), response.headers)
         401, 404, 422, 429, 503 -> ListsApiV1ListsPostClient.CreateListResponseFailure401(response.body<Error>(), response.headers)
         410 -> ListsApiV1ListsPostClient.CreateListResponseFailure(response.headers)
         else -> ListsApiV1ListsPostClient.CreateListResponseUnknownFailure(response.status.value, response.headers)
@@ -121,5 +124,10 @@ public class DefaultListsApiV1ListsPostClient(
       configuration.exceptionLogger(e)
       return ListsApiV1ListsPostClient.CreateListResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: CollectionsList<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

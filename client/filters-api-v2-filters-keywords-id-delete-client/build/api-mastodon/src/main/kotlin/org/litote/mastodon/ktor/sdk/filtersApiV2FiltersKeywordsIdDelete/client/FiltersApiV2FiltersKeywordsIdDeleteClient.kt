@@ -7,6 +7,8 @@ import io.ktor.http.encodeURLPathPart
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -16,8 +18,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 
 public interface FiltersApiV2FiltersKeywordsIdDeleteClient {
   /**
@@ -101,6 +103,7 @@ public class DefaultFiltersApiV2FiltersKeywordsIdDeleteClient(
   override suspend fun deleteFilterKeywordV2(id: String): FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2Response {
     try {
       val response = configuration.client.delete("api/v2/filters/keywords/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2ResponseSuccess(response.headers)
@@ -117,5 +120,10 @@ public class DefaultFiltersApiV2FiltersKeywordsIdDeleteClient(
       configuration.exceptionLogger(e)
       return FiltersApiV2FiltersKeywordsIdDeleteClient.DeleteFilterKeywordV2ResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

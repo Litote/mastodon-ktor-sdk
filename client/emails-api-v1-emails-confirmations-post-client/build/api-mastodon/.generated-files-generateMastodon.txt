@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/emailsApiV1EmailsConfirmationsPost/client/EmailsApiV1EmailsConfirmationsPostClient.kt

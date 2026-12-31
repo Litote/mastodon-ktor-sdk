@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/TrendsLink.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/trendsApiV1TrendsLinksGet/client/TrendsApiV1TrendsLinksGetClient.kt

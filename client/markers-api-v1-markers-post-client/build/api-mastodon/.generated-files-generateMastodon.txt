@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/markersApiV1MarkersPost/client/MarkersApiV1MarkersPostClient.kt

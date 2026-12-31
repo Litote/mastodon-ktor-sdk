@@ -1,0 +1,3 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/instanceApiV2InstanceGet/client/InstanceApiV2InstanceGetClient.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/Instance.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/InstanceIcon.kt

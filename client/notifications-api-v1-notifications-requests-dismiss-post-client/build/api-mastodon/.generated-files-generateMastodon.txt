@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/notificationsApiV1NotificationsRequestsDismissPost/client/NotificationsApiV1NotificationsRequestsDismissPostClient.kt

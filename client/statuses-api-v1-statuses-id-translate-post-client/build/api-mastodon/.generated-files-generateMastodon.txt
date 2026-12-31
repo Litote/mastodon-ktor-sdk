@@ -1,0 +1,5 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/Translation.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/TranslationAttachment.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/TranslationPoll.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/TranslationPollOption.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/statusesApiV1StatusesIdTranslatePost/client/StatusesApiV1StatusesIdTranslatePostClient.kt

@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/filtersApiV2FiltersFilterIdStatusesPost/client/FiltersApiV2FiltersFilterIdStatusesPostClient.kt

@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/instanceApiV1InstancePrivacyPolicyGet/client/InstanceApiV1InstancePrivacyPolicyGetClient.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/PrivacyPolicy.kt

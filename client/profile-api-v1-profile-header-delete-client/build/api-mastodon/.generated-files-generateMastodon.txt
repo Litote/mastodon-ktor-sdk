@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/profileApiV1ProfileHeaderDelete/client/ProfileApiV1ProfileHeaderDeleteClient.kt

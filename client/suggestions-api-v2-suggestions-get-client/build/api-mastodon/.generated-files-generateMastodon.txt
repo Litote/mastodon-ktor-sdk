@@ -1,0 +1,3 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/Suggestion.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/SuggestionSourcesEnum.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/suggestionsApiV2SuggestionsGet/client/SuggestionsApiV2SuggestionsGetClient.kt

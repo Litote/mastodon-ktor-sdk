@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/appsApiV1AppsPost/client/AppsApiV1AppsPostClient.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/CredentialApplication.kt

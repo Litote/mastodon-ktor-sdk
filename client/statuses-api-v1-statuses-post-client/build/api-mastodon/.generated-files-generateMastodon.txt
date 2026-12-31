@@ -1,0 +1,6 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/BaseStatus.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/CreateStatusRequest.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/MediaStatus.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/PollStatus.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/model/TextStatus.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/statusesApiV1StatusesPost/client/StatusesApiV1StatusesPostClient.kt

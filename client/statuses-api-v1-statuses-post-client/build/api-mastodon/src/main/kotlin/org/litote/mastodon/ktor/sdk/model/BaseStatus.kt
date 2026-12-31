@@ -2,7 +2,7 @@ package org.litote.mastodon.ktor.sdk.model
 
 import kotlin.Boolean
 import kotlin.String
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetC5ac0936.model.StatusVisibilityEnum
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesgetA0d1426e.model.StatusVisibilityEnum
 
 public interface BaseStatus {
   public val inReplyToId: String?

@@ -11,6 +11,7 @@ import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -21,9 +22,10 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidlistsgetDaf64318.model.List
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidlistsgetDaf64318.model.ListRepliesPolicyEnum
+import kotlin.collections.List as CollectionsList
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidlistsgetDaf64318.model.List as ModelList
 
 public interface ListsApiV1ListsIdPutClient {
   /**
@@ -40,17 +42,17 @@ public interface ListsApiV1ListsIdPutClient {
   )
 
   @Serializable
-  public sealed class UpdateListResponse : OperationResponse<List> {
+  public sealed class UpdateListResponse : OperationResponse<ModelList> {
     abstract override val headers: Headers
   }
 
   @Serializable
   public data class UpdateListResponseSuccess(
-    override val body: List,
+    override val body: ModelList,
     @Transient
     override val headers: Headers = Headers.Empty,
   ) : UpdateListResponse(),
-      OperationResponseSuccess<List> {
+      OperationResponseSuccess<ModelList> {
     /**
      * Number of requests permitted per time period
      */
@@ -105,11 +107,12 @@ public class DefaultListsApiV1ListsIdPutClient(
   override suspend fun updateList(request: ListsApiV1ListsIdPutClient.UpdateListRequest, id: String): ListsApiV1ListsIdPutClient.UpdateListResponse {
     try {
       val response = configuration.client.put("api/v1/lists/{id}".replace("/{id}", "/${id.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         setBody(request)
         contentType(ContentType.Application.Json)
       }
       return when (response.status.value) {
-        200 -> ListsApiV1ListsIdPutClient.UpdateListResponseSuccess(response.body<List>(), response.headers)
+        200 -> ListsApiV1ListsIdPutClient.UpdateListResponseSuccess(response.body<ModelList>(), response.headers)
         401, 404, 422, 429, 503 -> ListsApiV1ListsIdPutClient.UpdateListResponseFailure401(response.body<Error>(), response.headers)
         410 -> ListsApiV1ListsIdPutClient.UpdateListResponseFailure(response.headers)
         else -> ListsApiV1ListsIdPutClient.UpdateListResponseUnknownFailure(response.status.value, response.headers)
@@ -122,5 +125,10 @@ public class DefaultListsApiV1ListsIdPutClient(
       configuration.exceptionLogger(e)
       return ListsApiV1ListsIdPutClient.UpdateListResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: CollectionsList<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedPushapiv1pushsubscriptiongetEbb17244/model/WebPushSubscription.kt

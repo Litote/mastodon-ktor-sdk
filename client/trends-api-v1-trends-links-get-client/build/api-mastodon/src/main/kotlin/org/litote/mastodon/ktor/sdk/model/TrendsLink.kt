@@ -7,8 +7,8 @@ import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget2a501cc2.model.PreviewCardAuthor
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget2a501cc2.model.TrendsLinkTypeEnum
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget2c869831.model.PreviewCardAuthor
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsidstatusesget2c869831.model.TrendsLinkTypeEnum
 
 @Serializable
 public data class TrendsLink(

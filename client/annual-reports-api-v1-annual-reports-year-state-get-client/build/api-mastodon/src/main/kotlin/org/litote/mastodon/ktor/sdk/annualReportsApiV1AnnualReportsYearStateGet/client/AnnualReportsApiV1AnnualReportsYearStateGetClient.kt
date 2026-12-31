@@ -7,6 +7,8 @@ import io.ktor.http.encodeURLPathPart
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -16,8 +18,8 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetE187bee5.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetBfe3e574.model.ValidationError
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 
 public interface AnnualReportsApiV1AnnualReportsYearStateGetClient {
   /**
@@ -101,6 +103,7 @@ public class DefaultAnnualReportsApiV1AnnualReportsYearStateGetClient(
   override suspend fun getAnnualReportState(year: String): AnnualReportsApiV1AnnualReportsYearStateGetClient.GetAnnualReportStateResponse {
     try {
       val response = configuration.client.`get`("api/v1/annual_reports/{year}/state".replace("/{year}", "/${year.encodeURLPathPart()}")) {
+        configuration.authenticate(this, OAUTH2_SECURITY)
       }
       return when (response.status.value) {
         200 -> AnnualReportsApiV1AnnualReportsYearStateGetClient.GetAnnualReportStateResponseSuccess(response.headers)
@@ -117,5 +120,10 @@ public class DefaultAnnualReportsApiV1AnnualReportsYearStateGetClient(
       configuration.exceptionLogger(e)
       return AnnualReportsApiV1AnnualReportsYearStateGetClient.GetAnnualReportStateResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

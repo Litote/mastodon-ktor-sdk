@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/mediaApiV1MediaIdPut/client/MediaApiV1MediaIdPutClient.kt

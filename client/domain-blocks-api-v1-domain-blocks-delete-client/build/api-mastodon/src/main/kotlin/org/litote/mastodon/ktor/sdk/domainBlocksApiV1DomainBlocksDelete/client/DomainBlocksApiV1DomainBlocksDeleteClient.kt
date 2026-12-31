@@ -9,6 +9,8 @@ import io.ktor.http.contentType
 import kotlin.Int
 import kotlin.String
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
@@ -18,7 +20,7 @@ import org.litote.mastodon.ktor.sdk.client.OperationResponse
 import org.litote.mastodon.ktor.sdk.client.OperationResponseFailure
 import org.litote.mastodon.ktor.sdk.client.OperationResponseSuccess
 import org.litote.mastodon.ktor.sdk.client.OperationResponseUnknownFailure
-import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsget3725d373.model.Error
+import org.litote.mastodon.ktor.sdk.sharedAccountsapiv1accountsaccountidcollectionsgetCfe93a61.model.Error
 
 public interface DomainBlocksApiV1DomainBlocksDeleteClient {
   /**
@@ -99,6 +101,7 @@ public class DefaultDomainBlocksApiV1DomainBlocksDeleteClient(
   override suspend fun deleteDomainBlocks(request: DomainBlocksApiV1DomainBlocksDeleteClient.DeleteDomainBlocksRequest): DomainBlocksApiV1DomainBlocksDeleteClient.DeleteDomainBlocksResponse {
     try {
       val response = configuration.client.delete("api/v1/domain_blocks") {
+        configuration.authenticate(this, OAUTH2_SECURITY)
         setBody(request)
         contentType(ContentType.Application.Json)
       }
@@ -116,5 +119,10 @@ public class DefaultDomainBlocksApiV1DomainBlocksDeleteClient(
       configuration.exceptionLogger(e)
       return DomainBlocksApiV1DomainBlocksDeleteClient.DeleteDomainBlocksResponseUnknownFailure(500)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

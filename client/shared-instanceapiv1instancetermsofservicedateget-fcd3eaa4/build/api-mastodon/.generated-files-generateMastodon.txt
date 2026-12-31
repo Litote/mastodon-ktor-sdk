@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedInstanceapiv1instancetermsofservicedategetFcd3eaa4/model/TermsOfService.kt

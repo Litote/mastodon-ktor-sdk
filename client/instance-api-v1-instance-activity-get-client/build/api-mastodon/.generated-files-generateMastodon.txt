@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/instanceApiV1InstanceActivityGet/client/InstanceApiV1InstanceActivityGetClient.kt

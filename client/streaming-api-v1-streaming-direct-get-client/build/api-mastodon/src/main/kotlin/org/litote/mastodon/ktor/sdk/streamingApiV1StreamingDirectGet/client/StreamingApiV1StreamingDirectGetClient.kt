@@ -3,6 +3,8 @@ package org.litote.mastodon.ktor.sdk.streamingApiV1StreamingDirectGet.client
 import io.ktor.client.plugins.sse.ClientSSESession
 import io.ktor.client.plugins.sse.sse
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import org.litote.mastodon.ktor.sdk.client.ClientConfiguration
 import org.litote.mastodon.ktor.sdk.client.ClientConfiguration.Companion.defaultClientConfiguration
@@ -21,7 +23,10 @@ public class DefaultStreamingApiV1StreamingDirectGetClient(
 ) : StreamingApiV1StreamingDirectGetClient {
   override suspend fun getStreamingDirect(block: suspend ClientSSESession.() -> Unit) {
     try {
-      configuration.client.sse(urlString = "api/v1/streaming/direct") {
+      configuration.client.sse(urlString = "api/v1/streaming/direct", request = {
+        configuration.authenticate(this, OAUTH2_SECURITY)
+      }
+      ) {
         block()
       }
     }
@@ -31,5 +36,10 @@ public class DefaultStreamingApiV1StreamingDirectGetClient(
     catch(e: Exception) {
       configuration.exceptionLogger(e)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

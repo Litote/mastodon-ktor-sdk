@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/scheduledStatusesApiV1ScheduledStatusesIdDelete/client/ScheduledStatusesApiV1ScheduledStatusesIdDeleteClient.kt

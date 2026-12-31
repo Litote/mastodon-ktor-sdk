@@ -1,0 +1,8 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget1a339ee3/model/AccountWarning.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget1a339ee3/model/AccountWarningActionEnum.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget1a339ee3/model/Appeal.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget1a339ee3/model/AppealStateEnum.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget1a339ee3/model/NotificationFallback.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget1a339ee3/model/NotificationTypeEnum.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget1a339ee3/model/RelationshipSeveranceEvent.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv1notificationsget1a339ee3/model/RelationshipSeveranceEventTypeEnum.kt

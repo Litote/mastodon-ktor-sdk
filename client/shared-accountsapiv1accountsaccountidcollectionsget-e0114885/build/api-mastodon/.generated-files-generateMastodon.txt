@@ -1,0 +1,2 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsaccountidcollectionsgetE0114885/model/Collection.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsaccountidcollectionsgetE0114885/model/ShallowTag.kt

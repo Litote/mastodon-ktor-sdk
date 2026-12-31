@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/annualReportsApiV1AnnualReportsYearGet/client/AnnualReportsApiV1AnnualReportsYearGetClient.kt

@@ -3,6 +3,8 @@ package org.litote.mastodon.ktor.sdk.streamingApiV1StreamingUserNotificationGet.
 import io.ktor.client.plugins.sse.ClientSSESession
 import io.ktor.client.plugins.sse.sse
 import kotlin.Unit
+import kotlin.collections.List
+import kotlin.collections.Set
 import kotlin.coroutines.cancellation.CancellationException
 import org.litote.mastodon.ktor.sdk.client.ClientConfiguration
 import org.litote.mastodon.ktor.sdk.client.ClientConfiguration.Companion.defaultClientConfiguration
@@ -21,7 +23,10 @@ public class DefaultStreamingApiV1StreamingUserNotificationGetClient(
 ) : StreamingApiV1StreamingUserNotificationGetClient {
   override suspend fun getStreamingUserNotification(block: suspend ClientSSESession.() -> Unit) {
     try {
-      configuration.client.sse(urlString = "api/v1/streaming/user/notification") {
+      configuration.client.sse(urlString = "api/v1/streaming/user/notification", request = {
+        configuration.authenticate(this, OAUTH2_SECURITY)
+      }
+      ) {
         block()
       }
     }
@@ -31,5 +36,10 @@ public class DefaultStreamingApiV1StreamingUserNotificationGetClient(
     catch(e: Exception) {
       configuration.exceptionLogger(e)
     }
+  }
+
+  private companion object {
+    private val OAUTH2_SECURITY: List<Set<ClientConfiguration.SecurityScheme>> =
+        listOf(setOf(ClientConfiguration.SecurityScheme.OAUTH2))
   }
 }

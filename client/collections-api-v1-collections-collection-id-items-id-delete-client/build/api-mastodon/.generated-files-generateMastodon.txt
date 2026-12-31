@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/collectionsApiV1CollectionsCollectionIdItemsIdDelete/client/CollectionsApiV1CollectionsCollectionIdItemsIdDeleteClient.kt

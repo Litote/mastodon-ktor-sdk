@@ -1,0 +1,8 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetCfbe95ad/model/CreateStatusResponse.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetCfbe95ad/model/FilterResult.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetCfbe95ad/model/PreviewCard.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetCfbe95ad/model/QuoteApproval.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetCfbe95ad/model/QuoteApprovalCurrentUserEnum.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetCfbe95ad/model/ScheduledStatus.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetCfbe95ad/model/Status.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsidstatusesgetCfbe95ad/model/StatusMention.kt

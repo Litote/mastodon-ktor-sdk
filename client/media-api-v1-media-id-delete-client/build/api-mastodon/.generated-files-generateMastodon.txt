@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/mediaApiV1MediaIdDelete/client/MediaApiV1MediaIdDeleteClient.kt

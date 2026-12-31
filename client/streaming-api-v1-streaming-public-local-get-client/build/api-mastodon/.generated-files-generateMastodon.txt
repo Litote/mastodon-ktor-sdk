@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/streamingApiV1StreamingPublicLocalGet/client/StreamingApiV1StreamingPublicLocalGetClient.kt

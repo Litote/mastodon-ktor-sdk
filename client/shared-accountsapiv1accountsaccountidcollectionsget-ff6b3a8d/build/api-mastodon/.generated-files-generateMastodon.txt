@@ -1,0 +1,1 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedAccountsapiv1accountsaccountidcollectionsgetFf6b3a8d/model/Collections.kt

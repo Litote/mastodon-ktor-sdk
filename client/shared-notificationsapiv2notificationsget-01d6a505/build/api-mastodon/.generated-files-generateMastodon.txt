@@ -1,0 +1,3 @@
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv2notificationsget01d6a505/model/GroupedNotificationsResults.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv2notificationsget01d6a505/model/NotificationGroup.kt
+src/main/kotlin/org/litote/mastodon/ktor/sdk/sharedNotificationsapiv2notificationsget01d6a505/model/PartialAccountWithAvatar.kt
