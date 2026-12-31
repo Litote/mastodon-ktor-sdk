@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.5.0](https://github.com/Litote/mastodon-ktor-sdk/compare/v0.4.0...v0.5.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* bump openapi-ktor-client-generator to 0.12.0 ([#142](https://github.com/Litote/mastodon-ktor-sdk/issues/142))
+* the Mastodon OpenAPI spec 5.0.0 (servers 4.3 or later) ([#134](https://github.com/Litote/mastodon-ktor-sdk/issues/134))
+
+### Features
+
+* bump openapi-ktor-client-generator to 0.12.0 ([#142](https://github.com/Litote/mastodon-ktor-sdk/issues/142)) ([8eec78a](https://github.com/Litote/mastodon-ktor-sdk/commit/8eec78a8a7cf14cb54af66ffca6bff715670be86))
+* the Mastodon OpenAPI spec 5.0.0 (servers 4.3 or later) ([#134](https://github.com/Litote/mastodon-ktor-sdk/issues/134)) ([3e0d8c5](https://github.com/Litote/mastodon-ktor-sdk/commit/3e0d8c533d8e997577524c98158aa75613645c22))
+* warn in simulate mode about images too narrow for Mastodon ([#132](https://github.com/Litote/mastodon-ktor-sdk/issues/132)) ([1a9f45c](https://github.com/Litote/mastodon-ktor-sdk/commit/1a9f45cf3a4a338433d547216ee29ce0592e0979))
+
+
+### Bug Fixes
+
+* a VAPID signature of the wrong size no longer crashes the process on Apple targets ([#140](https://github.com/Litote/mastodon-ktor-sdk/issues/140)) ([c41ae8a](https://github.com/Litote/mastodon-ktor-sdk/commit/c41ae8a80c2ff19aef859c94ccdeb529650e1764))
+* merge duplicate service files and Kotlin module metadata in the fat jars ([#130](https://github.com/Litote/mastodon-ktor-sdk/issues/130)) ([2ae5555](https://github.com/Litote/mastodon-ktor-sdk/commit/2ae5555f94ee5e259e805929b2d74f896e10a318))
+* the Web Push subscription read when Mastodon sends its id as a JSON number ([#133](https://github.com/Litote/mastodon-ktor-sdk/issues/133)) ([d229bbd](https://github.com/Litote/mastodon-ktor-sdk/commit/d229bbd424f603fb37f7bbe2be9d423a23e197ff))
+
 ## [0.4.0](https://github.com/Litote/mastodon-ktor-sdk/compare/v0.3.0...v0.4.0) (2026-12-13)
 
 
